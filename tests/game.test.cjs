@@ -1,0 +1,115 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const vm=require('node:vm');
+const fs=require('node:fs');
+const path=require('node:path');
+const T=require('three');
+const root=path.join(__dirname,'..');
+function boot(saved){
+ const map=new Map(),storage=new Map();if(saved)storage.set('bistroV3',JSON.stringify(saved));
+ const listener=()=>{};
+ function elem(tag='div'){
+  return {tagName:tag.toUpperCase(),style:{},hidden:true,innerHTML:'',textContent:'',value:'',firstChild:{style:{}},addEventListener:listener,setPointerCapture:listener,append:listener,prepend:listener,remove:listener,querySelector:()=>elem(),querySelectorAll:()=>[],getContext:()=>({fillRect:listener,clearRect:listener,strokeRect:listener,strokeText:listener,fillText:listener})};
+ }
+ const doc={getElementById:id=>{if(!map.has(id))map.set(id,elem());return map.get(id);},createElement:elem,body:elem(),addEventListener:listener,hidden:false};
+ class Renderer{constructor(){this.domElement=elem('canvas');this.shadowMap={};}setPixelRatio(){}setSize(){}render(){}}
+ const context=vm.createContext({THREE:{...T,WebGLRenderer:Renderer},document:doc,window:{devicePixelRatio:1,innerWidth:1000,innerHeight:650,addEventListener:listener},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},performance:{now:()=>0},requestAnimationFrame:listener,setTimeout:()=>0,clearTimeout:listener,console});
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ for(const m of html.matchAll(/src="(src\/[^"]+\.js)"/g))vm.runInContext(fs.readFileSync(path.join(root,m[1]),'utf8'),context,{filename:m[1]});
+ return {run:source=>vm.runInContext(source,context),storage,doc};
+}
+test('first boot renders entire scene and runs game loop without GPU',()=>{
+ const {run}=boot();run('loop(16);start();loop(32);loop(48)');
+ assert.equal(run('mode'),'play');assert.equal(run('tables.length'),9);assert.equal(run('padVisuals.length'),12);
+ assert.ok(run('scene.children.length')>100);
+});
+test('migration preserves existing money and upgrades and fills missing fields',()=>{
+ const {run}=boot({cfg:{name:'Dávid',color:1},p:{money:4321,rep:17,stock:7,price:2,up:{tables:2,terrace:1}}});
+ assert.equal(run('S.money'),4321);assert.equal(run('S.up.tables'),2);assert.equal(run('S.up.brand'),0);assert.equal(run('S.day'),1);assert.equal(run('cfg.name'),'Dávid');
+});
+test('full world progress survives reload; guest food recovered',()=>{
+ const g=boot();g.run("S.money=890;S.up.brand=3;S.day=12;S.bin=4;S.br=1;S.ready[1]=2;S.hold[0]='coffee';S.hold[1]='pizza';S.t[0]={s:4,f:'burger',k:1,w:0,pay:26,dirty:false};store(1)");
+ const h=boot(JSON.parse(g.storage.get('bistroV3')));
+ assert.equal(h.run('S.money'),890);assert.equal(h.run('S.up.brand'),3);assert.equal(h.run('S.day'),12);assert.equal(h.run('S.bin'),4);assert.equal(h.run('S.br'),1);assert.equal(h.run('S.t[0].s'),4);assert.equal(h.run('S.ready[1]'),3);assert.equal(h.run('S.hold[0]'),'coffee');assert.equal(h.run('S.hold[1]'),'');
+});
+test('bad save values cannot corrupt new fields or spawn inactive tables',()=>{
+ const {run}=boot({p:{money:-20,up:{tables:999,terrace:0},price:99,t:Array.from({length:9},()=>({s:4,f:'coffee',pay:100}))}});
+ assert.equal(run('S.money'),0);assert.equal(run('S.up.tables'),3);assert.equal(run('S.price'),2);assert.equal(run('S.t[8].s'),0);
+});
+test('all build plates are physically reachable at their centers before any upgrades',()=>{
+ const {run}=boot();assert.equal(run('Object.values(PADS).every(([x,z])=>!blocked(x,z))'),true);
+});
+test('remote or off-pad purchase is rejected, exact purchase deducts once',()=>{
+ const {run}=boot();run('S.money=1000');
+ assert.equal(run("buy('tables',{x:0,z:0})"),false);
+ assert.equal(run("buy('tables',{x:PADS.tables[0],z:PADS.tables[1]})"),true);
+ assert.equal(run('S.money'),860);assert.equal(run('S.up.tables'),1);
+});
+test('locked and unaffordable purchases cannot deduct money',()=>{
+ const {run}=boot();
+ assert.equal(run("buy('tables',{x:PADS.tables[0],z:PADS.tables[1]})"),false);
+ run('S.money=10000');
+ assert.equal(run("buy('terrace',{x:PADS.terrace[0],z:PADS.terrace[1]})"),false);
+ assert.equal(run('S.money'),10000);
+});
+test('repeatable permanent development raises level and price without reset',()=>{
+ const {run}=boot();run('S.money=100000000;S.rep=100;S.up.tables=3');
+ for(let i=0;i<50;i++)assert.equal(run("buy('brand',{x:PADS.brand[0],z:PADS.brand[1]})"),true);
+ assert.equal(run('S.up.brand'),50);assert.equal(run('S.up.tables'),3);assert.equal(run("upPrice('brand')"),30600);
+});
+test('standing on a purchase plate buys once; re-entry is required',()=>{
+ const {run}=boot();run("S.money=10000;players[0].position.set(PADS.tables[0],0,PADS.tables[1]);for(let i=0;i<80;i++)interactPlayer(0,.05,false,false)");
+ assert.equal(run('S.up.tables'),1);
+ run("players[0].position.set(0,0,9);interactPlayer(0,.05,false,false);players[0].position.set(PADS.tables[0],0,PADS.tables[1]);for(let i=0;i<30;i++)interactPlayer(0,.05,false,false)");
+ assert.equal(run('S.up.tables'),2);
+});
+test('interaction progress cannot transfer to another station',()=>{
+ const {run}=boot();assert.equal(run("(()=>{const c=newInteraction();advanceInteraction(c,{id:'grill',dur:2},1.9,false);return advanceInteraction(c,{id:'oven',dur:2},.2,false)})()"),false);
+});
+test('moving cancels station progress; pad progress can start on entry',()=>{
+ const {run}=boot();assert.equal(run("(()=>{const c=newInteraction();advanceInteraction(c,{id:'grill',dur:1},.9,false);advanceInteraction(c,{id:'grill',dur:1},.1,true);return advanceInteraction(c,{id:'grill',dur:1},.2,false)})()"),false);
+ assert.equal(run("advanceInteraction(newInteraction(),{id:'U:tables',dur:1,pad:'tables'},1,true)"),true);
+});
+test('invalid station and inactive table IDs cannot crash or mutate state',()=>{
+ const {run}=boot();assert.equal(run("getAction('T99','')"),undefined);assert.equal(run("getAction('T8','')"),undefined);assert.equal(run("doAct('__proto__',0)"),false);
+});
+test('station actions require proximity and preserve stock on invalid request',()=>{
+ const {run}=boot();assert.equal(run("doAct('grill',0)"),false);assert.equal(run('S.stock'),14);
+ run('players[0].position.set(-6,0,-5.6)');
+ assert.equal(run("doAct('grill',0)"),true);assert.equal(run('S.stock'),13);assert.equal(run('S.hold[0]'),'burger');
+ assert.equal(run("doAct('grill',0)"),false);assert.equal(run('S.stock'),13);
+});
+test('customer starts at entrance walkway and ends at each unique table in world coordinates',()=>{
+ const {run}=boot();for(let i=0;i<9;i++){
+  assert.equal(run(`customerPos(${i},0).x`),-4.5);
+  assert.equal(run(`Math.abs(customerPos(${i},1).x-TP[${i}][0])<1e-8`),true);
+  assert.equal(run(`Math.abs(customerPos(${i},1).z-(TP[${i}][1]-1.12))<1e-8`),true);
+ }
+ run("S.t[2]={s:2,f:'coffee',k:1,w:20,pay:0};loop(16)");
+ assert.equal(run('tables[2].c.position.x'),run('TP[2][0]'));
+});
+test('paid customer leaves and table becomes dirty; payment is credited once',()=>{
+ const {run}=boot();run("players[0].position.set(TP[0][0]+1.2,0,TP[0][1]);S.t[0]={s:4,f:'coffee',k:1,w:0,pay:26,dirty:false};simulate(.1)");
+ assert.equal(run('S.money'),146);assert.equal(run('S.t[0].s'),6);
+ run('simulate(3.3)');assert.equal(run('S.t[0].s'),5);assert.equal(run('S.money'),146);
+});
+test('power outage blocks manual and AI food production',()=>{
+ const {run}=boot();run("S.br=2;S.up.waiter=1;S.t[0]={s:2,f:'burger',k:1,w:60,pay:0};players[0].position.set(-6,0,-5.6);simulate(.05)");
+ assert.equal(run("getAction('grill','')"),undefined);assert.equal(run('aiTarget'),-1);assert.equal(run('S.stock'),14);
+});
+test('host ignores unauthorized guest buy and station RPC',()=>{
+ const {run}=boot();run("S.money=1000;applyRemote({buy:'tables',a:'grill',pos:[1.2,2.5,0]})");
+ assert.equal(run('S.money'),1000);assert.equal(run('S.up.tables'),0);assert.equal(run('S.stock'),14);
+});
+test('day rolls forward without resetting funds or buildings',()=>{
+ const {run}=boot();run('S.day=20;S.time=239.99;S.money=1234;S.up.tables=2;simulate(.05)');
+ assert.equal(run('S.day'),21);assert.equal(run('S.money'),1234);assert.equal(run('S.up.tables'),2);
+});
+test('guest local settings cannot overwrite saved restaurant',()=>{
+ const g=boot({p:{money:777,up:{tables:2}}});g.run('isClient=true;S.money=999999;cfg.name="Guest";store(1)');
+ assert.equal(JSON.parse(g.storage.get('bistroV3')).p.money,777);
+});
+test('no prestige, reset or shop purchase button in interface',()=>{
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),ui=fs.readFileSync(path.join(root,'src/ui.js'),'utf8');
+ assert.doesNotMatch(html,/data-p="shop"/);assert.doesNotMatch(ui,/id="rs"|Postup vymazaný|openShop|\.send\(\{ buy/);
+});

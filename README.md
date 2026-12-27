@@ -1,1 +1,18 @@
-# Restaurant
+# Restaurant — Bistro vo dvoch
+Mobilná 3D reštaurácia pre sólo a dvoch hráčov cez PeerJS. Jedna mapa, trvalý postup, bez prestige a bez resetovania.
+
+## Spustenie
+Statický web, bez bundlera. Otvor cez lokálny HTTP server (`python -m http.server 8080`) alebo GitHub Pages; Three.js r128 a PeerJS 1.5.2 sú pôvodné pripnuté CDN závislosti. Na mobile joystick, na PC WASD/šípky. Vylepšenia: ostan na sivom nákupnom boxe pred bistrom približne 1,15 s; ďalšia kúpa až po vystúpení a návrate. Hostiteľ uchováva spoločný progres v localStorage. Sólo nepotrebuje funkčné PeerJS spojenie. Bez serverovej databázy sa spoločný svet zatiaľ nespúšťa bez hostiteľa.
+## Štruktúra
+- `index.html`: kostra UI a zoradené deferred skripty.
+- `css/game.css`: mobilné UI.
+- `src/state.js`: uloženia, konfigurácia, ekonomika a nákupné plochy.
+- `src/scene.js`, `materials.js`, `world.js`, `upgrades-world.js`, `characters.js`: 3D prezentácia.
+- `src/gameplay.js`, `customers.js`, `input.js`: simulačná logika, trasy a ovládanie.
+- `src/ui.js`, `feedback.js`, `network.js`, `main.js`: rozhranie, komunikácia, hlavný cyklus.
+Ide o samostatné klasické JS skripty so zdieľaným kontextom, bez komplikácie bundlerom; načítavajú sa v deklarovanom poradí.
+
+## Vývoj
+[40 nápadov a roadmapa](docs/ROADMAP.md). Prvý blok opravuje potvrdené zdrojové chyby v polohe zákazníkov, objednávkach, ukladaní, interakciách a nákupoch. Progres zo starého kľúča `bistroV3` sa migruje na rovnakom origin; prechod zo súboru na inú doménu automaticky nepresunie údaje prehliadača. Žiadny reset v UI. Po dosiahnutí jednorazových upgradov funguje opakovaný trvalý rozvoj podniku.
+## Testy
+`npm install --ignore-scripts` a `npm test`. Node testuje herné pravidlá, reálne objekty Three.js so stubom GPU rendereru, nie fyzický WebGL výkon alebo živé PeerJS spojenie.

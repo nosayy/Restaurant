@@ -1,0 +1,109 @@
+/* --- TEXTÚRY & MATERIÁLY --- */
+function makeTex(base, type = 'plain', rx = 4, ry = 4) {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d'); g.fillStyle = base; g.fillRect(0, 0, 256, 256);
+  if (type === 'wood') {
+    for (let y = 0; y < 256; y += 32) {
+      g.fillStyle = y % 64 === 0 ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+      g.fillRect(0, y, 256, 30); g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0, y + 30, 256, 2);
+      for (let i = 0; i < 36; i++) {
+        g.fillStyle = i % 2 ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.05)';
+        g.fillRect(Math.random() * 256, y + Math.random() * 28, 30 + Math.random() * 40, 2);
+      }
+    }
+  } else if (type === 'tile') {
+    for (let y = 0; y < 256; y += 64) for (let x = 0; x < 256; x += 64) {
+      g.fillStyle = ((x + y) / 64) % 2 === 0 ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)';
+      g.fillRect(x, y, 64, 64); g.strokeStyle = 'rgba(0,0,0,0.16)'; g.lineWidth = 3; g.strokeRect(x, y, 64, 64);
+    }
+  } else if (type === 'brick') {
+    for (let y = 0; y < 256; y += 32) {
+      const off = (y / 32) % 2 ? 32 : 0;
+      for (let x = -32; x < 256; x += 64) {
+        g.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.09)';
+        g.fillRect(x + off + 2, y + 2, 60, 28);
+      }
+    }
+  } else if (type === 'grass') {
+    for (let i = 0; i < 900; i++) {
+      g.fillStyle = i % 2 ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)';
+      g.fillRect(Math.random() * 256, Math.random() * 256, 3, 7);
+    }
+  } else {
+    for (let i = 0; i < 600; i++) {
+      g.fillStyle = i % 2 ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)';
+      g.fillRect(Math.random() * 256, Math.random() * 256, 4, 4);
+    }
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return t;
+}
+
+const matCache = {};
+function mat(color, rough = 0.78, metal = 0.05) {
+  if (color && color.isMaterial) return color;
+  const key = `${color}_${rough}_${metal}`;
+  if (!matCache[key]) matCache[key] = new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
+  return matCache[key];
+}
+function addMesh(geo, material, x, y, z, parent = scene, cast = true) {
+  const m = new THREE.Mesh(geo, material && material.isMaterial ? material : mat(material));
+  m.position.set(x, y, z); m.castShadow = cast; m.receiveShadow = true; parent.add(m); return m;
+}
+const box = (w, h, d, m, x, y, z, p = scene, c = true) => addMesh(new THREE.BoxGeometry(w, h, d), m, x, y, z, p, c);
+const cyl = (rTop, rBot, h, seg, m, x, y, z, p = scene, c = true) => addMesh(new THREE.CylinderGeometry(rTop, rBot, h, seg), m, x, y, z, p, c);
+const ball = (r, m, x, y, z, p = scene, c = true) => addMesh(new THREE.SphereGeometry(r, 12, 10), m, x, y, z, p, c);
+const grp = (x = 0, z = 0, p = scene) => { const g = new THREE.Group(); g.position.set(x, 0, z); p.add(g); return g; };
+
+function makeSprite(text, scaleW = 1.8, parent = scene, x = 0, y = 2.2, z = 0) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 64;
+  const tex = new THREE.CanvasTexture(c);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
+  s.scale.set(scaleW, scaleW / 4, 1); s.position.set(x, y, z); parent.add(s);
+  s.set = txt => {
+    if (s._t === txt) return; s._t = txt;
+    const g = c.getContext('2d'); g.clearRect(0, 0, 256, 64);
+    if (!txt) { s.visible = false; return; }
+    s.visible = true; g.font = 'bold 36px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.lineWidth = 7; g.strokeStyle = 'rgba(20,16,26,0.9)'; g.strokeText(txt, 128, 34);
+    g.fillStyle = '#fff'; g.fillText(txt, 128, 34); tex.needsUpdate = true;
+  };
+  s.set(text); return s;
+}
+
+const mSteel = new THREE.MeshStandardMaterial({ color: '#c8cfd6', roughness: 0.25, metalness: 0.85 });
+const mDarkMetal = new THREE.MeshStandardMaterial({ color: '#393f48', roughness: 0.4, metalness: 0.65 });
+const mWoodFloor = new THREE.MeshStandardMaterial({ map: makeTex('#b98253', 'wood', 6, 4), roughness: 0.72, metalness: 0.02 });
+const mKitchenTile = new THREE.MeshStandardMaterial({ map: makeTex('#dfdbd0', 'tile', 8, 4), roughness: 0.48, metalness: 0.05 });
+const mWallPlaster = new THREE.MeshStandardMaterial({ map: makeTex('#f2dfc6', 'plain', 3, 2), roughness: 0.85 });
+const mBrick = new THREE.MeshStandardMaterial({ map: makeTex('#a84d38', 'brick', 2, 2), roughness: 0.88 });
+const mGlowWin = new THREE.MeshStandardMaterial({ color: '#b8dff5', emissive: '#ffbb5c', emissiveIntensity: 0.08, roughness: 0.12, metalness: 0.15, transparent: true, opacity: 0.48 });
+const mLampBulb = new THREE.MeshStandardMaterial({ color: '#fff6cc', emissive: '#ffcc66', emissiveIntensity: 0.1, roughness: 0.3 });
+const mFire = new THREE.MeshStandardMaterial({ color: '#ff7b29', emissive: '#ff5500', emissiveIntensity: 1.4, roughness: 0.5 });
+
+/* --- 3D MINIATÚRY JEDÁL A PREDMETOV (pre ruky, stoly a výdajný pult) --- */
+function makeItemMesh(type) {
+  const g = new THREE.Group();
+  if (type === 'burger') {
+    cyl(0.24, 0.24, 0.04, 10, mat('#f4f4f6', 0.4), 0, 0.02, 0, g); // tanier
+    cyl(0.14, 0.14, 0.05, 10, mat('#e09f4c', 0.75), 0, 0.06, 0, g); // žemľa
+    cyl(0.15, 0.15, 0.04, 10, mat('#592d19', 0.85), 0, 0.10, 0, g); // mäso
+    cyl(0.15, 0.15, 0.02, 10, mat('#58b847', 0.8), 0, 0.13, 0, g);  // šalát
+    ball(0.14, mat('#e09f4c', 0.75), 0, 0.14, 0, g).scale.y = 0.6;
+  } else if (type === 'pizza') {
+    cyl(0.26, 0.26, 0.03, 12, mat('#f4f4f6', 0.4), 0, 0.02, 0, g);
+    cyl(0.22, 0.22, 0.04, 12, mat('#e5b25d', 0.78), 0, 0.05, 0, g);
+    cyl(0.19, 0.19, 0.02, 12, mat('#d94e3b', 0.65), 0, 0.075, 0, g);
+    for (let i = 0; i < 4; i++) cyl(0.035, 0.035, 0.015, 8, mat('#8f2018', 0.7), Math.cos(i*1.6)*0.09, 0.09, Math.sin(i*1.6)*0.09, g);
+  } else if (type === 'coffee') {
+    cyl(0.14, 0.12, 0.03, 10, mat('#f4f4f6', 0.4), 0, 0.02, 0, g);
+    cyl(0.09, 0.07, 0.16, 10, mat('#ffffff', 0.3), 0, 0.10, 0, g);
+    cyl(0.075, 0.075, 0.02, 10, mat('#4e2b18', 0.4), 0, 0.175, 0, g);
+  } else if (type === 'crate') {
+    box(0.56, 0.38, 0.44, mat('#c99a5b', 0.85), 0, 0.19, 0, g);
+    box(0.58, 0.06, 0.08, mat('#8a5a3b', 0.8), 0, 0.39, 0, g);
+  } else if (type === 'trash') {
+    ball(0.24, mat('#374151', 0.7), 0, 0.22, 0, g).scale.set(1, 1.2, 1);
+    cyl(0.08, 0.12, 0.1, 8, mat('#1f2937', 0.7), 0, 0.48, 0, g);
+  }
+  return g;
+}

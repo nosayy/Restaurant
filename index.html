@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Bistro vo dvoch — Restaurant</title>
+<link rel="stylesheet" href="css/game.css">
+
+</head>
+<body>
+
+<div id="hud" class="ui glass" hidden></div>
+<div id="clk" class="ui glass" hidden></div>
+<div id="btns" class="ui" hidden>
+  <button id="drop" title="Zahodiť predmet" hidden>✖️</button>
+  <button data-p="price" title="Ceny">📋</button>
+  <button id="emo" title="Emote">❤️</button>
+</div>
+<div id="joy" class="ui"><i></i></div>
+<div id="ring" class="ui"></div>
+<div id="pad-hint" class="ui glass" hidden></div>
+<div id="msg" class="ui glass" hidden></div>
+<div id="menu" class="ui glass modal"><h2>Bistro vo dvoch</h2><p class="sub">Načítavam 3D reštauráciu…</p></div>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.2/peerjs.min.js"></script>
+<script defer src="src/state.js"></script>
+<script defer src="src/feedback.js"></script>
+<script defer src="src/scene.js"></script>
+<script defer src="src/materials.js"></script>
+<script defer src="src/world.js"></script>
+<script defer src="src/upgrades-world.js"></script>
+<script defer src="src/characters.js"></script>
+<script defer src="src/gameplay.js"></script>
+<script defer src="src/customers.js"></script>
+<script defer src="src/input.js"></script>
+<script defer src="src/ui.js"></script>
+<script defer src="src/network.js"></script>
+<script defer src="src/main.js"></script>
+</body>
+</html>

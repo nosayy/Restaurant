@@ -1,0 +1,20 @@
+// Distance-parameterized paths use the actual entrances and table world coordinates.
+function customerPath(tableIdx){
+ const [x,z]=TP[tableIdx],seat=[x,z-1.12],path=[[-4.5,11.2],[0,9.3],[0,7.5]];
+ if(tableIdx>5)path.push([2.4,6.8],[6.5,3.5],[8.7,3.5],[10.1,z-1.12],seat);
+ else {
+  const aisle=x<0?-2.4:x>0?2.4:1.75;
+  path.push([aisle,6.8],[aisle,z-1.12],seat);
+ }
+ return path;
+}
+function customerPos(tableIdx,progress,leaving=false){
+ const path=customerPath(tableIdx);if(leaving)path.reverse();
+ const lengths=path.slice(1).map((b,i)=>Math.hypot(b[0]-path[i][0],b[1]-path[i][1]));
+ let d=Math.max(0,Math.min(1,progress))*lengths.reduce((a,b)=>a+b,0);
+ for(let i=0;i<lengths.length;i++){
+  const a=path[i],b=path[i+1],len=lengths[i];
+  if(d<=len||i===lengths.length-1){const k=len?Math.min(1,d/len):1;return {x:a[0]+(b[0]-a[0])*k,z:a[1]+(b[1]-a[1])*k,rot:Math.atan2(b[0]-a[0],b[1]-a[1])};}
+  d-=len;
+ }
+}

@@ -1,0 +1,53 @@
+# Bistro vo dvoch — trvalý rozvoj (40 nových nápadov)
+Zásady: jedna súvislá mapa, žiadny prestige, rebirth, sezónny wipe ani tlačidlo reset. Budovy sa kupujú fyzicky na sivých plošinách pri pozemku; podržanie na ploche, kontrola peňazí hostiteľom, viditeľná výstavba, uloženie. Vlastníctvo objektov je trvalé. Nič neodomyká povinný nový svet. Pri vysokej úrovni majú manuálna hra a spolupráca stále hodnotu. Nasledujúce sú návrhy, nie hotové funkcie.
+## Rozširovanie jednej mapy
+1. Rozšíriteľná hlavná jedáleň: kúpa susedného pozemku a priechod zo súčasnej budovy.
+2. Prístavba pekárne s vlastnými pecami a objednávkami pečiva.
+3. Drive-through okienko s autami na existujúcej ceste.
+4. Výdajňa donášok a parkovisko pre kuriérov.
+5. Oddelená cukráreň a chladiaci vitrínový pult.
+6. Zimná záhrada s presklenou strechou a celoročným sedením.
+7. Súkromný salónik pre skupinové rezervácie.
+8. Detský kútik, toalety a komfortné spoločné zázemie.
+## Kuchyňa a zásoby
+9. Recepty z viacerých surovín, napríklad cesto, mäso a zelenina.
+10. Samostatné stanice prípravy, varenia a finálneho servírovania.
+11. Kvalita jedla podľa správneho času prípravy, bez zbytočného mikromanažmentu.
+12. Objednávanie surovín od dodávateľov cez dodaciu zónu.
+13. Chladničky, mrazničky a regály s rôznymi kapacitami.
+14. Umyváreň riadu, čisté taniere ako opakovane použiteľné vybavenie.
+15. Plánovaná údržba spotrebičov pred ich poruchou.
+16. Separovanie odpadu, recyklácia a znižovanie nákladov na odpad.
+## Zákazníci a každodenná prevádzka
+17. Rôzne skupiny hostí: pracujúci, rodiny, turisti a stáli zákazníci.
+18. Raňajkové, obedové a večerné špičky s odlišným dopytom.
+19. Skupinové objednávky a rezervácie stolov.
+20. Čakacia zóna pri plnej reštaurácii a zrozumiteľný rad hostí.
+21. Anonymná spätná väzba hostí podľa času, kvality a čistoty.
+22. Opakované návštevy stálych hostí podľa spokojnosti.
+23. Cateringové objednávky pre externé podujatia bez zmeny mapy.
+24. Rôzne druhy objednávok: na mieste, so sebou a donáška.
+## Personál a kooperácia
+25. Zamestnanci s rôznymi rolami (barista, pekár, upratovač).
+26. Školenia zamestnancov a trvalé špecializácie.
+27. Smenný plán a férové mzdy, automatizácia sa kupuje postupne.
+28. Priradenie personálu ku konkrétnej stanici alebo zóne.
+29. Spoločný sklad a bezpečné rezervácie surovín pri súbežných akciách.
+30. Kooperatívny rozpis úloh, jednoduché odovzdávanie objednávok.
+31. Reconnect hráča s obnovením inventára a pozície, hostiteľské zálohy.
+32. Trvalý zdieľaný svet pre neskoršie hranie aj bez pôvodného hostiteľa (vyžaduje serverové úložisko; nie fingované P2P).
+## Nekonečný ekonomický a vizuálny progres
+33. Trvalé investície do značky, ktoré postupne zvyšujú výnos (základ pad Rozvoj už je v prvej verzii).
+34. Nové recepty, denné špeciality a sezónne suroviny bez straty odomknutých jedál.
+35. Vlastné cenové stratégie podľa kategórie jedál, nie len tri globálne možnosti.
+36. Priebežná renovácia kuchyne a dekorácií; pôvodné budovy ostanú vlastníctvom hráčov.
+37. Pasívne podnikateľské zmluvy a výnosy z pravidelných objednávok (vyvážené).
+38. Rozvoj okolia: parkovisko, chodníky, osvetlenie, záhrada, zastávka.
+39. Živý svet: počasie, dážď, svetlo, výklady, doprava a davy podľa dennej doby.
+40. Dlhodobé investičné projekty s rastúcimi úrovňami, štatistikami a skutočnými viditeľnými úpravami na jednej mape.
+
+## Poradie realizácie
+1. Stabilita uloženia, fyzické nákupy, ovládanie a autentický co-op; testovať na zariadení.
+2. Suroviny, stanice, ekonomika, zákazníci — manuálny cyklus zábavný pred automatizáciou.
+3. Fyzické prístavby a rozšírenia existujúcej mapy, potom personál.
+4. Dlhodobé projekty, vizuál, optimalizácia, trvalý online svet bez resetu.
