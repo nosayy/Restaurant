@@ -22,7 +22,7 @@ function simulateBaker(dt){
  const w=S.staff.baker;
  if(!S.up.baker||!S.up.bakery){w.moving=false;return;}
  if(w.stage==='idle'){
-  const f=['croissant','tart'].find(f=>S.t.filter(t=>t.s===2&&t.f===f).length>S.ready[FOOD.indexOf(f)]+S.hold.filter(h=>h===f).length+Number(S.ai.reserved&&S.ai.wi===f));
+  const f=['croissant','tart'].find(f=>outstandingFood(f)>S.ready[FOOD.indexOf(f)]+S.hold.filter(h=>h===f).length+Number(S.ai.reserved&&S.ai.wi===f));
   if(!f||S.br===2||(S.stock<2&&!S.dough)){w.moving=false;return;}
   stageWorker('baker','prep',f);
  }

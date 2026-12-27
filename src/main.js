@@ -92,6 +92,7 @@ function loop(now) {
     }
   }
   renderStaff();
+  renderChannels();
   updateStreetScenery(dt);
   updateConstructionVisuals();
   renderPads();
@@ -135,6 +136,7 @@ function loop(now) {
     <div class="row">📦 ${S.stock}/${stockCapacity(S)} surovín</div>
     <div class="row">⭐ ${S.rep} reputácia</div>
     <div class="row">🗑️ ${S.bin} odpad</div>
+    ${channelHud()}
     <div class="row">Obslúžené: ${S.served} · čaká ${S.queue.length}</div>
     ${S.debt?'<div class="row">Faktúra: '+S.debt+' €</div>':''}
     ${Object.keys(S.builds).length?'<div class="row">Výstavba: '+Object.keys(S.builds).length+'</div>':''}

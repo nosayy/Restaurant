@@ -20,7 +20,7 @@ function boot(saved){
 }
 test('first boot renders entire scene and runs game loop without GPU',()=>{
  const {run}=boot();run('loop(16);start();loop(32);loop(48)');
- assert.equal(run('mode'),'play');assert.equal(run('tables.length'),12);assert.equal(run('padVisuals.length'),19);
+ assert.equal(run('mode'),'play');assert.equal(run('tables.length'),12);assert.equal(run('padVisuals.length'),21);
  assert.ok(run('scene.children.length')>100);
 });
 test('migration preserves existing money and upgrades and fills missing fields',()=>{
@@ -310,4 +310,31 @@ test('recycling pays only actual collected waste once, including supplier debt r
 test('old garbage saves migrate without losing bag and maintenance pads are reachable',()=>{
  const {run}=boot({p:{hold:['trash','trash'],bin:2}});assert.equal(run('S.trashLoad[0]'),1);assert.equal(run('S.bin'),3);
  assert.equal(run("!blocked(...PADS.service)&&!blocked(...PADS.recycling)"),true);
+});
+test('takeaway and delivery have distinct pads, active orders only after construction and reachable handoff points',()=>{
+ const {run}=boot();run("S.money=4000;S.rep=40;buy('takeaway',{x:PADS.takeaway[0],z:PADS.takeaway[1]});buy('delivery',{x:PADS.delivery[0],z:PADS.delivery[1]});simulateChannels(20)");
+ assert.equal(run('S.channels.takeaway.order'),null);assert.equal(run('S.money'),1550);
+ run('advanceConstruction(18);simulateChannels(7)');
+ assert.equal(run('S.up.takeaway'),1);assert.equal(run('S.up.delivery'),1);
+ assert.equal(run('!!S.channels.takeaway.order&&!!S.channels.delivery.order'),true);
+ assert.equal(run("['takeawayHandoff','deliveryHandoff'].every(id=>!!findWalkPath([0,9],ST[id],.5))"),true);
+});
+test('handoff requires correct item and actual proximity and pays the fixed quote once',()=>{
+ const {run}=boot();run("S.up.takeaway=1;S.channels.takeaway.order={f:'pizza',quote:38,wait:50,guest:'local'};S.hold[0]='pizza'");
+ assert.equal(run("doAct('takeawayHandoff',0)"),false);
+ run("players[0].position.set(-16,0,5.9);S.hold[0]='burger'");assert.equal(run("doAct('takeawayHandoff',0)"),false);
+ run("S.hold[0]='pizza';S.price=2");assert.equal(run("doAct('takeawayHandoff',0)"),true);
+ assert.equal(run('S.money'),158);assert.equal(run('S.served'),1);assert.equal(run('S.channels.takeaway.served'),1);
+ assert.equal(run("doAct('takeawayHandoff',0)"),false);assert.equal(run('S.money'),158);
+});
+test('courier order and its timeout survive reload and cannot be claimed after expiration',()=>{
+ const g=boot();g.run("S.up.delivery=1;S.channels.delivery.order={f:'coffee',quote:35,wait:21,guest:'worker'};store(1)");
+ const h=boot(JSON.parse(g.storage.get('bistroV3')));assert.equal(h.run('S.channels.delivery.order.wait'),21);assert.equal(h.run('S.channels.delivery.order.quote'),35);
+ h.run("simulateChannels(22);S.hold[0]='coffee';players[0].position.set(-16,0,2.1)");
+ assert.equal(h.run("doAct('deliveryHandoff',0)"),false);assert.equal(h.run('S.lost'),1);assert.equal(h.run('S.money'),120);
+});
+test('cook counts external orders without occupying tables or fabricating food',()=>{
+ const {run}=boot();run("S.up.cook=1;S.up.delivery=1;S.channels.delivery.order={f:'burger',quote:35,wait:60,guest:'local'};cookT=10;simulate(.1)");
+ assert.equal(run('S.ready[0]'),1);assert.equal(run('S.stock'),13);assert.equal(run('S.t.every(t=>t.s===0)'),true);
+ run('cookT=10;simulate(.1)');assert.equal(run('S.stock'),13);
 });

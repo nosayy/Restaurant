@@ -19,3 +19,6 @@ Local: 20/20 Node checks passed using available Three.js 0.180.0 geometry and GP
 
 ## Blok 0.10
 50/50 lokálnych testov vrátane opotrebenia a preventívnej údržby, uloženia poruchy, presného obsahu odpadového vrecka, obnovy po odpojení a jednorazového vyplatenia recyklácie. Skutočná grafika a živé dvojzariadenie stále neoverené.
+
+## Blok 0.11
+54/54 lokálnych testov vrátane fyzickej výstavby a trasy k obom miestam, presného odovzdania jedla a jednorazovej odmeny, migrácie a časového limitu objednávok, produkcie bez obsadenia stola. Živý co-op a výsledný vizuál na mobile stále neoverené.

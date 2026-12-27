@@ -79,3 +79,6 @@ Zásady: jedna súvislá mapa, žiadny prestige, rebirth, sezónny wipe ani tla�
 ## Implementácia 0.10
 - 15: používaním rastúce opotrebenie, preventívny servis pri rozvádzači a dve úrovne investície do údržby.
 - 16: recyklačné nádoby a jednorazové vyplatenie reálneho obsahu odpadového vrecka.
+
+## Implementácia 0.11
+- 4, 24: dve samostatné trvalo kúpené výdajne so sebou a pre kuriérov, samostatné objednávky a výplaty. Kuriérsky automobil ešte nie.

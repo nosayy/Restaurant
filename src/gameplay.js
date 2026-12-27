@@ -3,6 +3,7 @@ const ST = {
   grill: [-6, -5.6], oven: [-3, -5.6], coffee: [0, -5.6], fridge: [3, -5.6],
   doughPrep:[11,-11.0],croissantOven:[13.8,-11.0],tartOven:[15.45,-8.5],
   counterIn: [-1, -3.15], counterOut: [-1, -.85],
+  takeawayHandoff:[-16,5.9],deliveryHandoff:[-16,2.1],
   bin: [-6.1, -4.0], breaker: [6.8, -4.0], shelf: [-4, -11.3], dump: [4, -11.3]
 };
 const activeTable = i => Number.isInteger(i)&&tableEnabled(S,i);
@@ -28,6 +29,7 @@ function getAction(id, h) {
     return undefined;
   }
   if(!Object.hasOwn(ST,id))return undefined;
+  const channel=channelForStation(id);if(channel)return canHandoff(channel,h)?.55:undefined;
   if(['doughPrep','croissantOven','tartOven'].includes(id)){
     if(!S.up.bakery||S.br===2)return undefined;
     if(id==='doughPrep'&&!h&&(S.dough>0||S.stock>=2))return 1.65;
@@ -62,6 +64,7 @@ function doAct(id, p) {
   const h = S.hold[p];
   const actVal = getAction(id, h);
   if (actVal === undefined || actVal === 'EMPTY_FIRST') return false;
+  const channel=channelForStation(id);if(channel)return completeHandoff(channel,p);
   if (id[0] === 'T') {
     const t = S.t[+id.slice(1)];
     if (t.s === 2) { t.s = 3; t.w = 6; S.hold[p] = ''; S.rep++; }
@@ -95,6 +98,7 @@ function simulate(dt) {
   const night = S.time > 140;
 
   updateDemand(dt);
+  simulateChannels(dt);
   S.t.forEach((t, i) => {
     if (t.s === 1) {
       t.k += dt / (i>=9?9.5:4.8);
@@ -107,7 +111,7 @@ function simulate(dt) {
       if (t.w < 0) { t.s = 4; t.pay = PRICES[S.price] + (RECIPE_BONUS[t.f]||0) + (S.up.plants ? 5 : 0) + S.up.brand*2+GUESTS[guestType(t.guest)].tip; }
     } else if (t.s === 4) {
       if (players.some(p => p.visible && Math.hypot(p.position.x - TP[i][0], p.position.z - TP[i][1]) < 2.0)) {
-        const repay=Math.min(S.debt,t.pay);S.debt-=repay;S.money+=t.pay-repay;S.revenue+=t.pay;S.served++; t.pay=0; t.s=6;t.k=0;t.dirty=true;store(1);
+        creditSale(t.pay); t.pay=0; t.s=6;t.k=0;t.dirty=true;store(1);
       }
     } else if (t.s === 6) {
       t.k += dt / (i>=9?7:3.2);
@@ -123,7 +127,7 @@ function simulate(dt) {
     S.ai.cmv = 1;
     if ((cookT += dt) > 8.5) {
       cookT = 0;
-      const f = FOOD.findIndex((n, i) => i<3&&S.t.filter(t => t.s === 2 && t.f === n).length > S.ready[i]+S.hold.filter(h=>h===n).length+Number(S.ai.reserved&&S.ai.wi===n));
+      const f = FOOD.findIndex((n, i) => i<3&&outstandingFood(n) > S.ready[i]+S.hold.filter(h=>h===n).length+Number(S.ai.reserved&&S.ai.wi===n));
       if (f >= 0 && S.stock > 0 && S.br !== 2 && !(f === 2 && S.br === 1)) {
         S.ready[f]++; S.stock--;equipmentUse(4);
       }

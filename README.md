@@ -34,3 +34,6 @@ Pekár (1 800 €, reputácia 45, hotová pekáreň) chodí k pracovisku, pripra
 
 ## Blok 0.10 — údržba a recyklácia
 Zariadenia sa opotrebujú používaním; pri 25 % sa dajú preventívne servisovať pri rozvádzači, pri 100 % nastane porucha. Dve úrovne preventívneho servisu znižujú opotrebenie. Recyklácia (420 €, reputácia 16) vypláca 1 € za jednotku skutočne odovzdaného odpadu. Obsah vrecka sa neznižuje pri odpojení hosťa alebo zahodení a pri odovzdaní sa vyplatí iba raz. Všetky nové nákupy sú fyzické sivé boxy v zadnom dvore.
+
+## Blok 0.11 — objednávky mimo stolov
+Výdajňa so sebou (850 €, reputácia 18) a donáška (1 600 €, reputácia 35) sa stavajú na západnom dvore. Každá vytvára jednu nezávislú objednávku s časovým limitom, pevnou cenou pri prijatí a vlastným miestom odovzdania. Vyžaduje správne jedlo a fyzickú blízkosť; odmena sa započíta len raz. Kuchár aj pekár zohľadňujú tieto objednávky. Viditeľný zákazník/kuriér signalizuje aktívny výdaj. Nevyžaduje obsadenie stola.
