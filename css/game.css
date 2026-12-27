@@ -91,3 +91,46 @@ button.sec{background:#34544c;border-color:#58736a}button.active{outline-color:v
 #pad-hint{left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:10px 14px;color:#ffe4ad;max-width:62vw;text-align:center;font-size:13px;pointer-events:none}
 #ring{width:53px;height:53px;margin:-26px 0 0 -26px}
 @media(max-width:600px){#hud,#clk{font-size:12px;padding:8px 10px}#btns button{width:52px;height:52px;font-size:21px}#pad-hint{bottom:calc(20px + env(safe-area-inset-bottom));max-width:61vw}}
+.price-section{display:grid;gap:6px;color:var(--cream)}
+.price-section strong{font-size:13px;font-weight:650}
+.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.price-grid button{padding:9px 3px;font-size:12px;line-height:1.3}
+.price-grid button span{display:block;color:#f5dbad;font-size:11px;margin-top:3px}
+.business-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.business-summary>div{background:#ffffff0b;border:1px solid #ffffff15;border-radius:8px;padding:8px;display:grid;gap:4px}
+.business-summary span,.business-channel{font-size:11px;color:#c1d0c5}
+.business-summary strong{font-size:15px;color:#f6d69d;font-variant-numeric:tabular-nums}
+/* A compact contemporary hospitality UI; only operational information stays on the HUD. */
+:root{--ink:#182e29;--cream:#f4efe4;--gold:#e4c898;--green:#466a58}
+.glass{background:rgba(22,39,33,.93);border:1px solid rgba(220,229,210,.16);border-radius:11px;box-shadow:0 6px 26px #12201e29;backdrop-filter:blur(8px)}
+#hud{min-width:166px;padding:12px 13px;color:var(--cream)}
+.hud-top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:8px}
+.hud-top strong{font-size:21px;font-weight:760;letter-spacing:-.7px;color:#f6e3bc}
+.hud-top span{font-size:12px;color:#c7d8c6;white-space:nowrap}
+.hud-stock{display:flex;justify-content:space-between;color:#c5d0c7;font-size:11px}
+.hud-stock b{font-size:11px;color:#e8e8d8}
+.stock-meter{height:4px;background:#ffffff20;border-radius:4px;overflow:hidden;margin:5px 0 7px}
+.stock-meter i{display:block;height:100%;background:#a7c7a6;border-radius:4px}
+.hud-micro{font-size:11px;color:#c8d3c9;line-height:1.55}
+#hud .row{font-size:12px;line-height:1.4;margin-top:3px}
+#clk{padding:9px 13px;letter-spacing:.1px;font-size:12px}
+#btns{gap:7px;align-items:flex-end}
+#btns button{height:45px;width:auto;min-width:45px;padding:0 13px;border-radius:11px;font-size:12px;background:#294b40;border:1px solid #d5dac031;box-shadow:0 3px 12px #0003}
+#btns #pause{font-size:21px;width:45px;padding:0}
+#btns #drop{background:#615743;font-size:12px}
+#btns #emo{width:45px;font-size:20px;padding:0}
+.modal{background:#1b3029f7;width:min(92vw,390px);padding:24px;gap:12px;border-color:#c4cbb323;border-radius:16px;box-shadow:0 20px 70px #11221e66}
+.menu-brand{display:flex;align-items:center;gap:13px;margin:2px 0 12px}
+.brand-mark{height:54px;width:54px;border-radius:12px;display:grid;place-items:center;background:#e4d1a7;color:#335447;font:600 36px Georgia,serif;flex:none}
+.menu-brand h2{color:#f5eee0;text-align:left;font-size:24px;letter-spacing:-.8px;font-weight:700}
+.menu-brand .sub{text-align:left;margin:1px 0 0;color:#9eb8a9;font-size:12px}
+.modal button{border-radius:9px;background:#476c58;color:#f8f2e7;border:1px solid #e6e5cb22;font-weight:650}
+.modal button.primary{background:#e5cd9f;color:#243f33;border-color:#e5cd9f}
+.modal button.sec{background:#2b493e;border:1px solid #b5c5b62a}
+.modal button.active{background:#e5cd9f;color:#243f33;outline:0}
+.modal button.active span{color:#405a4b}
+.modal input{background:#f1eee4;color:#263d33;border-radius:9px;border:1px solid #e8dfc7;font-size:14px}
+.menu-help{padding:7px 4px;line-height:1.45}
+#pad-hint{background:#1b3029ef;border-radius:10px;padding:9px 13px;font-size:12px;color:#f1e4c8;max-width:68vw}
+#msg{white-space:normal;max-width:75vw;text-align:center;border-radius:9px}
+@media(max-width:600px){#hud{min-width:137px;padding:9px 10px}.hud-top strong{font-size:18px}.hud-top{gap:8px}#btns button{height:43px;min-width:43px}.modal{padding:17px}.menu-brand h2{font-size:22px}}

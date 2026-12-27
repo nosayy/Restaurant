@@ -70,7 +70,7 @@ function simulateWaiter(dt){
  }else if(aiState==='toTable'){
   if(!moveWaiter(dt,TP[aiTarget],1.45,'table'+aiTarget))return;
   if((aiTimer+=dt)<.45)return;
-  if(S.ai.reserved&&S.ai.wi===t.f){t.s=3;t.w=6;S.rep++;S.ai.reserved=false;S.ai.wi='';}
+  if(S.ai.reserved&&S.ai.wi===t.f){serveTable(t);S.ai.reserved=false;S.ai.wi='';}
   returnWaiterMeal();store(1);
  }
 }

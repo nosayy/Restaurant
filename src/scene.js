@@ -2,7 +2,7 @@ if(typeof THREE==='undefined'){ $('menu').textContent='3D knižnica sa nenačít
 const V = THREE.Vector3;
 /* --- THREE.JS SCÉNA A OSVETLENIE --- */
 const renderer = (()=>{try{return new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});}catch(e){$('menu').textContent='WebGL nie je dostupné. Otvor hru v prehliadači s podporou WebGL.';throw e;}})();
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
 renderer.shadowMap.enabled = !!cfg.shadow;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputEncoding = THREE.sRGBEncoding;
@@ -14,7 +14,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color('#a6d8f5');
 scene.fog = new THREE.FogExp2('#a6d8f5', 0.013);
 
-const cam = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 130);
+const cam = new THREE.PerspectiveCamera(43, window.innerWidth / window.innerHeight, 0.1, 130);
 function resize() {
   renderer.setSize(window.innerWidth, window.innerHeight);
   cam.aspect = window.innerWidth / window.innerHeight;
@@ -23,8 +23,8 @@ function resize() {
 window.addEventListener('resize', resize);
 resize();
 
-const hemi = new THREE.HemisphereLight(0xfff5e4, 0x5c7a57, 0.78);
-const sun = new THREE.DirectionalLight(0xffe1b5, 1.15);
+const hemi = new THREE.HemisphereLight(0xfff6e8, 0x798271, 0.82);
+const sun = new THREE.DirectionalLight(0xffebce, 1.15);
 sun.position.set(16, 26, 14);
 sun.castShadow = true;
 sun.shadow.mapSize.set(1024, 1024);

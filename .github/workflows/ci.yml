@@ -11,3 +11,20 @@ jobs:
       - run: npm install --ignore-scripts
       - run: npm test
       - run: for f in src/*.js; do node --check "$f"; done
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: restaurant-browser-qa
+          path: qa-screenshots/
+          if-no-files-found: warn

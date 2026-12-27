@@ -45,7 +45,7 @@ const interactions=[newInteraction(),newInteraction()];
 function resetInteractions(){for(const c of interactions)Object.assign(c,newInteraction());}
 function selectInteraction(index){
  const p=players[index].position;
- for(const [key,pos] of Object.entries(PADS))if(padDistance(key,p)<=PAD_RADIUS)
+ for(const [key,pos] of Object.entries(PADS))if(padVisible(key)&&padDistance(key,p)<=PAD_RADIUS)
   return {id:'U:'+key,pos,dur:canBuy(key)?PAD_SECONDS:0,pad:key};
  let best=null,bd=1.85;
  const all=[...Object.entries(ST),...TP.map((v,i)=>['T'+i,v]).filter((_,i)=>activeTable(i))];
@@ -78,8 +78,9 @@ function interactPlayer(index,dt,moving,show){
   }
   if(target&&!target.pad){
    const labels={driveHandoff:'Odovzdať do auta',takeawayHandoff:'Odovzdať objednávku so sebou',deliveryHandoff:'Odovzdať kuriérovi',doughPrep:'Príprava cesta · 2 suroviny',croissantOven:'Pečenie croissantu',tartOven:'Pečenie koláča',grill:'Gril · burger',oven:'Pec · pizza',coffee:'Kávovar',counterIn:'Odložiť hotové jedlo',counterOut:'Vyzdvihnúť jedlo',shelf:S.hold[index]==='crate'?'Vrátiť debničku':S.prepaid?'Vyzdvihnúť zaplatenú debničku':S.money<CRATE_PRICE&&canUseCredit()?'Zásoby · na faktúru':'Zásoby · '+CRATE_PRICE+' €',fridge:'Doplniť sklad',bin:'Odpad',dump:'Kontajner',breaker:S.br===2?'Opraviť istič':'Preventívna údržba'};
-   hint.textContent=(labels[target.id]||'Obsluha stola')+(ctx.progress>0?' · '+Math.round(ctx.progress*100)+' %':'');
+   hint.textContent=(labels[target.id]||(S.t[tableId(target.id)]?.s===5?'Upratať stôl':'Podaj '+(ICONS[S.t[tableId(target.id)]?.f]||'jedlo')))+(ctx.progress>0?' · '+Math.round(ctx.progress*100)+' %':'');
   }
+  if(!target&&S.served<3){const t=S.t.find(t=>t.s===2);if(t){hint.hidden=false;hint.textContent=S.hold[index]?'Podaj '+(ICONS[S.hold[index]]||'predmet')+' zákazníkovi':'Objednávka: '+ICONS[t.f]+' · zastav pri pracovisku';}}
   if(target?.dur==='EMPTY_FIRST'&&(warnLockT-=dt)<0){say('Najprv uvoľni ruky');warnLockT=2;}
   if(target&&!target.pad&&ctx.progress>0){
    const proj=new V(target.pos[0],1.5,target.pos[1]).project(cam);

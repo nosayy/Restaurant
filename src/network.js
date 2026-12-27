@@ -2,7 +2,7 @@
 // movement and explicit drop/price intentions; no remote buy/action RPC.
 let remoteMoving=false,remotePaused=false,remoteAge=Infinity,remotePositionSeen=false;
 function sendPeer(payload){if(!conn?.open)return false;try{conn.send(payload);return true;}catch(e){console.warn('Co-op send',e);return false;}}
-function start(){mode='play';panel('');['hud','clk','btns'].forEach(id=>$(id).hidden=false);chime();}
+function start(){mode='play';panel('');['hud','clk','btns'].forEach(id=>$(id).hidden=false);chime();if(S.served<3)say('Zastav pri spotrebiči, potom podaj jedlo hosťovi.');}
 function returnToMenu(){
  mode='menu';clearInput();resetInteractions();for(const id of ['hud','clk','btns','pad-hint'])$(id).hidden=true;
  $('ring').style.display='none';mainMenu();
@@ -33,13 +33,13 @@ function applyRemote(d){
   }
  }
  if(d.drop)dropHeld(1);
- if([0,1,2].includes(d.price)){S.price=d.price;store(1);}
+ if(d.price&&typeof d.price==='object')setCategoryPrice(d.price.category,d.price.level);
 }
 function hostGame(){
  if(typeof Peer==='undefined')return say('Co-op služba nie je dostupná. Sólo funguje.');
  if(peer)return say('Pripojenie už prebieha');
  code=String(1000+Math.floor(Math.random()*9000));say('Vytváram miestnosť...');
- peer=new Peer('bistrov12-'+code);
+ peer=new Peer('bistrov13-'+code);
  peer.on('open',()=>{start();say('Kód miestnosti: '+code);});
  peer.on('error',e=>{say('Chyba spojenia: '+e.type);if(!conn){cleanPeer();code='';}});
  peer.on('connection',c=>{
@@ -51,7 +51,7 @@ function hostGame(){
 }
 function validSnapshot(s){
  return !!s&&typeof s==='object'&&Number.isFinite(s.money)&&Array.isArray(s.t)&&s.t.length===TABLE_LAYOUT.length&&s.t.every(t=>t&&Number.isFinite(t.s))&&
- Array.isArray(s.hold)&&s.hold.length===2&&Array.isArray(s.ready)&&s.ready.length===FOOD.length&&s.ai&&s.channels&&Object.keys(CHANNELS).every(k=>s.channels[k]&&Number.isFinite(s.channels[k].next))&&s.staff?.baker&&s.staff?.cleaner&&Number.isFinite(s.prepaid)&&Number.isFinite(s.debt)&&Number.isFinite(s.dough)&&Number.isFinite(s.wear)&&Array.isArray(s.trashLoad)&&s.trashLoad.length===2&&Number.isFinite(s.served)&&Array.isArray(s.queue)&&s.queue.length<=QUEUE_LIMIT&&s.up&&s.builds&&Object.keys(UP).every(k=>Number.isFinite(s.up[k]));
+ Array.isArray(s.hold)&&s.hold.length===2&&Array.isArray(s.ready)&&s.ready.length===FOOD.length&&s.ai&&s.prices&&Number.isFinite(s.reviewCount)&&Number.isFinite(s.reviewStars)&&s.channels&&Object.keys(CHANNELS).every(k=>s.channels[k]&&Number.isFinite(s.channels[k].next))&&s.staff?.baker&&s.staff?.cleaner&&Number.isFinite(s.prepaid)&&Number.isFinite(s.debt)&&Number.isFinite(s.dough)&&Number.isFinite(s.wear)&&Array.isArray(s.trashLoad)&&s.trashLoad.length===2&&Number.isFinite(s.served)&&Array.isArray(s.queue)&&s.queue.length<=QUEUE_LIMIT&&s.up&&s.builds&&Object.keys(UP).every(k=>Number.isFinite(s.up[k]));
 }
 function joinGame(){
  if(typeof Peer==='undefined')return say('Co-op služba nie je dostupná. Sólo funguje.');
@@ -61,7 +61,7 @@ function joinGame(){
  peer=new Peer();
  peer.on('error',e=>{say(e.type==='peer-unavailable'?'Miestnosť neexistuje':'Chyba: '+e.type);if(!conn){cleanPeer();code='';}});
  peer.on('open',()=>{
-  const c=peer.connect('bistrov12-'+code,{reliable:true});
+  const c=peer.connect('bistrov13-'+code,{reliable:true});
   c.on('close',()=>{if(conn===c)onLost();});
   c.on('open',()=>{conn=c;isClient=true;me=1;players[0].visible=players[1].visible=true;players[1].position.set(1.2,0,2.5);start();});
   c.on('data',d=>{

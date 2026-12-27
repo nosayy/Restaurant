@@ -18,11 +18,11 @@ function loop(now) {
       p.rotation.y = Math.atan2(direction.x,direction.y);moving=Math.hypot(p.position.x-oldX,p.position.z-oldZ)>.001;
     }
     emoT = Math.max(0, emoT - dt);
-    p.u.emote.visible = emoT > 0; p.u.tag.set(cfg.name);
+    p.u.emote.visible = emoT > 0; p.u.tag.set(conn?.open?cfg.name:'');
     p.u.body.material = mat(COLORS[cfg.color], 0.65);
-    $('drop').hidden = !S.hold[me];
+    $('drop').hidden = !S.hold[me];$('emo').hidden=!conn?.open;
 
-    if (!isClient) {
+    if (!isClient && ($('menu').hidden||conn?.open)) {
       simulate(dt);
       if (S.money > lastMoney) flyCash(S.money - lastMoney);
       lastMoney = S.money;
@@ -53,7 +53,7 @@ function loop(now) {
     o.cash.visible = t.s === 4;
     o.mess.visible = t.s === 5;
     for (const f of FOOD) o.plates[f].visible = (t.s === 3 && t.f === f);
-    o.ask.set(t.s === 2 ? `${ICONS[t.f]} ${Math.ceil(t.w)}s` : '');
+    o.ask.set(t.s===2?ICONS[t.f]+(t.w<15?' '+Math.ceil(t.w)+'s':''):t.s===5?'Upratať':'');
     if (t.s === 1 || t.s === 6) {
       const wp = customerPos(i, t.k, t.s === 6);
       o.c.position.set(wp.x, 0, wp.z);
@@ -127,21 +127,21 @@ function loop(now) {
   } else {
     const far = cam.aspect < 1 ? 1.22 : 1.0;
     look.lerp(p.position, 1-Math.exp(-dt*9));
-    cam.position.set(look.x, 10.6 * far, look.z + 8.8 * far);
-    cam.lookAt(look.x, 0.4, look.z);
+    cam.position.set(look.x, 15.0 * far, look.z + 9.2 * far);
+    cam.lookAt(look.x, .6, look.z);
   }
 
   const hudText = `
-    <div class="row">💶 <b>${S.money} €</b></div>
-    <div class="row">📦 ${S.stock}/${stockCapacity(S)} surovín</div>
-    <div class="row">⭐ ${S.rep} reputácia</div>
-    <div class="row">🗑️ ${S.bin} odpad</div>
+    <div class="hud-top"><strong>${S.money.toLocaleString('sk-SK')} €</strong><span>★ ${S.rep}</span></div>
+    <div class="hud-stock"><span>Zásoby</span><b>${S.stock}/${stockCapacity(S)}</b></div>
+    <div class="stock-meter"><i style="width:${Math.min(100,S.stock/stockCapacity(S)*100)}%"></i></div>
+    <div class="hud-micro">Hostia ${S.t.filter(t=>t.s>0&&t.s<5).length}/${S.t.filter((_,i)=>activeTable(i)).length} · čaká ${S.queue.length}</div>
     ${channelHud()}
-    <div class="row">Obslúžené: ${S.served} · čaká ${S.queue.length}</div>
-    ${S.debt?'<div class="row">Faktúra: '+S.debt+' €</div>':''}
-    ${Object.keys(S.builds).length?'<div class="row">Výstavba: '+Object.keys(S.builds).length+'</div>':''}
-    ${!S.br&&S.wear>=25?'<div class="row">Servis: '+Math.floor(S.wear)+' %</div>':''}
-    ${S.br ? `<div class="warn">⚠️ ${S.br === 1 ? 'Pokazený kávovar!' : 'Vyhodený istič!'}</div>` : ''}
+    ${S.bin>0?'<div class="hud-micro">Odpad '+S.bin+'</div>':''}
+    ${S.debt?'<div class="hud-micro">Faktúra '+S.debt+' €</div>':''}
+    ${Object.keys(S.builds).length?'<div class="hud-micro">Výstavba '+Object.keys(S.builds).length+'</div>':''}
+    ${!S.br&&S.wear>=25?'<div class="hud-micro">Údržba '+Math.floor(S.wear)+' %</div>':''}
+    ${S.br?`<div class="warn">${S.br===1?'Pokazený kávovar':'Vypadol istič'}</div>`:''}
   `;
   if(hudText!==previousHud){$('hud').innerHTML=hudText;previousHud=hudText;}
   const clockText = `Deň ${S.day} · ${n > 0.45 ? '🌙 ' : '☀️ '}${demandPeriod(S.time).label}${code ? `<br><b>Kód ${code}</b>` : ''}`;

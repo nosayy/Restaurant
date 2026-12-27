@@ -85,3 +85,10 @@ Zásady: jedna súvislá mapa, žiadny prestige, rebirth, sezónny wipe ani tla�
 
 ## Implementácia 0.12
 - 3: trvalý drive-through na východe mapy s vlastnou fyzickou trasou auta, časovanou objednávkou a bezpečným peším prístupom.
+
+## Revizia 0.13 — najskôr hrateľnosť
+- 21, 35: ceny podľa kategórie a nemenná cena objednávky, hodnotenie podľa čakania, prevádzkový prehľad.
+- Opravený zásadný blokujúci cyklus: automatická platba, odchod, časované uvoľnenie stola; manuálne upratanie ostáva rýchlejšie.
+- Nákupné značky rozdelené podľa miesta použitia, hotové značky miznú, ostatné sa zobrazujú v blízkosti hráča.
+- Vizuálny smer: súčasné útulné bistro, svetlé drevo, olivová/krémová paleta, kvalitnejšia silueta, čitateľná kamera, rozdelenie kuchyne a exteriéru, stručné HUD.
+- Vývoj ďalšieho obsahu pozastaviť, kým neprejde herná slučka a vizuálny QA.

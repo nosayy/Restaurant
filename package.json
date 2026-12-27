@@ -1,1 +1,13 @@
-{"name":"bistro-vo-dvoch","version":"0.12.0","private":true,"scripts":{"test":"node --test tests/*.test.cjs"},"devDependencies":{"three":"0.128.0"}}
+{
+  "name": "bistro-vo-dvoch",
+  "version": "0.13.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "test:browser": "node tests/browser.cjs"
+  },
+  "devDependencies": {
+    "three": "0.128.0",
+    "playwright": "1.58.2"
+  }
+}

@@ -4,6 +4,14 @@ const COLORS = ['#e8534a','#3b8fd8','#43ad6c','#f0b438','#9b63d0','#ef79a8'];
 const ICONS = {burger:'🍔',pizza:'🍕',coffee:'☕',croissant:'🥐',tart:'🥧',dough:'Cesto',crate:'📦',trash:'🗑️'};
 const FOOD = ['burger','pizza','coffee','croissant','tart'];
 const PRICES = [20,26,35];
+const PRICE_CATEGORIES={main:'Hlavné jedlá',drink:'Nápoje',bakery:'Pečivo'};
+const foodCategory=f=>f==='coffee'?'drink':['croissant','tart'].includes(f)?'bakery':'main';
+const priceLevel=(s,k)=>[0,1,2].includes(s.prices?.[k])?s.prices[k]:s.price;
+const priceFor=(s,f)=>PRICES[priceLevel(s,foodCategory(f))]+(RECIPE_BONUS[f]||0);
+function orderQuote(s,f,guest,channel=null){
+ const base=priceFor(s,f)+s.up.brand*2;
+ return channel?base+CHANNELS[channel].bonus:base+(s.up.plants?5:0)+GUESTS[guestType(guest)].tip;
+}
 const RECIPE_BONUS={croissant:9,tart:15};
 const foodUnlocked=(s,f)=>FOOD.includes(f)&&(!['croissant','tart'].includes(f)||!!s.up.bakery);
 const UP = {
@@ -33,11 +41,19 @@ const UP = {
 const CRATE_PRICE=32;
 const stockCapacity=s=>34+s.up.storage*20;
 const crateSize=s=>10+s.up.storage*8;
-const PAD_RADIUS = .87;
-const PAD_SECONDS = 1.15;
-// Build yard on the public-facing apron, all reachable before unlocking anything.
-const PADS = Object.fromEntries(Object.keys(UP).filter(k=>!['annex','parking','bakery','baker','cleaner','service','recycling','takeaway','delivery','drive'].includes(k)).map((k,i)=>[k,[-15.6+(i%6)*2.65,9.7+Math.floor(i/6)*2.1]]));
-Object.assign(PADS,{annex:[-10.0,6.0],parking:[4.8,11.8],bakery:[6.5,-11.2],baker:[6.5,-13.1],cleaner:[.2,-11.3],service:[2.5,-10],recycling:[-2.2,-10],takeaway:[-16,7.25],delivery:[-13.6,6.8],drive:[17.4,12.1]});
+// Each permanent build purchase lives beside what it changes. Ground
+// markers are compact inlays, not a row of unrelated shop buttons.
+const PAD_RADIUS=.72;
+const PAD_SECONDS=1.15;
+const PADS={
+ tables:[-6.55,5.25],terrace:[6.5,3.55],storage:[-6.35,-11.2],
+ appl:[-4.45,-4.55],speed:[-3,9.7],waiter:[2.6,2.9],cook:[1.65,-4.6],
+ plants:[-4.5,8.95],lights:[6.5,6.85],sign:[6.7,9.9],fountain:[-12,5.2],
+ brand:[0,11.9],annex:[-10,6],parking:[4.8,11.8],bakery:[6.5,-11.2],
+ baker:[8.25,-10],cleaner:[-2.5,6.55],service:[6.5,-4.8],recycling:[1,-11],
+ takeaway:[-16,7.25],delivery:[-13.6,6.8],drive:[17.4,12.1]
+};
+const padVisible=k=>S.up[k]<UP[k][3]&&!(k==='baker'&&!S.up.bakery)&&!(k==='lights'&&!S.up.terrace);
 const BUILD_SECONDS={annex:18,parking:10,bakery:22,takeaway:14,delivery:18,drive:26};
 const CHANNELS={
  takeaway:{label:'So sebou',station:'takeawayHandoff',bonus:4,wait:70,interval:18},
@@ -55,11 +71,11 @@ const DEFAULT_CFG = {name:'Kuchár',color:0,sound:1,shadow:1};
 let cfg = {...DEFAULT_CFG};
 const GUESTS={local:{patience:60,tip:0},worker:{patience:45,tip:3},regular:{patience:80,tip:2},tourist:{patience:65,tip:5}};
 const QUEUE_LIMIT=3;
-const freshTable=()=>({s:0,f:'',k:0,w:0,pay:0,dirty:false,guest:'local',origin:'street'});
+const freshTable=()=>({s:0,f:'',k:0,w:0,pay:0,quote:0,patience:0,rating:0,dirty:false,guest:'local',origin:'street'});
 const guestType=v=>Object.hasOwn(GUESTS,v)?v:'local';
 const freshWorker=(x,z)=>({x,z,rot:0,moving:false,item:'',stage:'idle',target:null,timer:0});
 const freshState=()=>({
- money:120,rep:0,stock:14,prepaid:0,debt:0,dough:0,revenue:0,spent:0,served:0,lost:0,queue:[],bin:0,wear:0,recycled:0,trashLoad:[0,0],br:0,price:1,time:25,day:1,
+ money:120,rep:0,stock:14,prepaid:0,debt:0,dough:0,revenue:0,spent:0,served:0,lost:0,reviewCount:0,reviewStars:0,queue:[],bin:0,wear:0,recycled:0,trashLoad:[0,0],br:0,price:1,prices:{main:null,drink:null,bakery:null},time:25,day:1,
  hold:['',''],up:Object.fromEntries(Object.keys(UP).map(k=>[k,0])),
  channels:Object.fromEntries(Object.keys(CHANNELS).map(k=>[k,freshChannel()])),staff:{baker:freshWorker(11,-11),cleaner:freshWorker(5.7,.1)},builds:{},t:Array.from({length:TABLE_LAYOUT.length},freshTable),ready:FOOD.map(()=>0),
  ai:{wx:2,wz:-3.4,wy:0,wi:'',wmv:0,cx:-4,cz:-5,cmv:0,reserved:false}
@@ -70,8 +86,10 @@ const integer=(v,d,min=0,max=Number.MAX_SAFE_INTEGER)=>Math.floor(num(v,d,min,ma
 const validHold=v=>['',...FOOD,'dough','crate','trash'].includes(v)?v:'';
 function normalizeState(raw){
  const s=freshState();if(!raw||typeof raw!=='object')return s;
- for(const k of ['money','rep','stock','bin','day','prepaid','debt','dough','revenue','spent','served','lost','recycled'])s[k]=integer(raw[k],s[k],k==='day'?1:0);
+ for(const k of ['money','rep','stock','bin','day','prepaid','debt','dough','revenue','spent','served','lost','recycled','reviewCount','reviewStars'])s[k]=integer(raw[k],s[k],k==='day'?1:0);
  s.wear=num(raw.wear,0,0,100);s.br=integer(raw.br,0,0,2);s.price=integer(raw.price,1,0,2);s.time=num(raw.time,25,0,239.999);
+ for(const k of Object.keys(PRICE_CATEGORIES))if([0,1,2].includes(raw.prices?.[k]))s.prices[k]=raw.prices[k];
+ s.reviewStars=Math.min(s.reviewStars,s.reviewCount*5);
  for(const k of Object.keys(UP))s.up[k]=integer(raw.up?.[k],0,0,UP[k][3]===Infinity?Math.floor(Number.MAX_SAFE_INTEGER/600):UP[k][3]);
  for(const [k,duration] of Object.entries(BUILD_SECONDS)){
   if(!s.up[k]&&Number.isFinite(raw.builds?.[k])&&raw.builds[k]>0)s.builds[k]=num(raw.builds[k],duration,.01,duration);
@@ -89,7 +107,7 @@ function normalizeState(raw){
   const t=raw.t?.[i];if(!t||!FOOD.includes(t.f))return freshTable();
   const enabled=tableEnabled(s,i);
   if(!enabled)return freshTable();
-  return {s:integer(t.s,0,0,6),f:t.f,k:num(t.k,0,0,1),w:num(t.w,0,0,120),pay:integer(t.pay,0),dirty:!!t.dirty,guest:guestType(t.guest),origin:t.origin==='queue'?'queue':'street'};
+  return {s:integer(t.s,0,0,6),f:t.f,k:num(t.k,0,0,1),w:num(t.w,0,0,120),pay:integer(t.pay,0),quote:integer(t.quote,t.s>=1&&t.s<=3?orderQuote(s,t.f,t.guest):0),patience:num(t.patience,0,0,140),rating:integer(t.rating,0,0,5),dirty:!!t.dirty,guest:guestType(t.guest),origin:t.origin==='queue'?'queue':'street'};
  });
  const b=raw.staff?.baker?.item;if(b==='dough')s.dough++;else if(['croissant','tart'].includes(b))s.ready[FOOD.indexOf(b)]++;
  // Return an actually reserved waiter meal, but never synthesize old visual-only meals.
@@ -103,7 +121,7 @@ function recoverGuest(s){
 function store(save){
  try{
   if(save){
-   if(!isClient)localStorage.setItem('bistroV3',JSON.stringify({version:12,cfg,p:S}));
+   if(!isClient)localStorage.setItem('bistroV3',JSON.stringify({version:13,cfg,p:S}));
    else {const raw=JSON.parse(localStorage.getItem('bistroV3')||'{}');raw.cfg=cfg;localStorage.setItem('bistroV3',JSON.stringify(raw));}
    return true;
   }

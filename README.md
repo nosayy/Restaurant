@@ -40,3 +40,6 @@ Výdajňa so sebou (850 €, reputácia 18) a donáška (1 600 €, reputácia 3
 
 ## Blok 0.12 — drive-through
 Nákup za 2 600 € (reputácia 50) na východe parkoviska otvára priľahlý pozemok a časovanú stavbu 26 s. Auto vchádza z existujúcej ulice, dorazí k okienku po 5 s, prijme správne jedlo a odchádza. Hráč stojí na oddelenom chodníku, nie v jazdnom pruhu. Aktívna objednávka, príchod a odchod sa ukladajú. Ide o herné vozidlo a vyznačenú trasu, nie plnú dopravnú simuláciu.
+
+## Revizia 0.13 — hrateľnosť a modernizácia
+Hostia platia automaticky, odídu a uvoľnia stôl. Ak hráč alebo upratovač nezasiahne, stôl sa po 12 s uvoľní sám. Stavby kupuješ na malých zapustených značkách pri tom, čo sa mení. Hotové značky miznú, zamknuté nadväzujúce značky sa ukážu až po predpoklade. Ceny podľa kategórie ovplyvňujú dopyt; prijaté objednávky si zachovajú cenu. Prevádzka má prehľad tržieb, výdavkov, spokojnosti a objednávok. Menu umožňuje pauzu, nastavenia a bezpečný odchod. Sólo pauza pozastaví simuláciu, aktívny co-op pokračuje pre druhého hráča.

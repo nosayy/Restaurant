@@ -12,7 +12,7 @@ function makePerson(color, name, isChef = false) {
   box(0.22, 0.14, 0.3, mDarkMetal, 0, -0.49, 0.05, legR);
 
   const body = cyl(0.32, 0.38, 0.72, 12, mat(color, 0.65), 0, 0.92, 0, g);
-  box(0.44, 0.54, 0.08, mat('#fafaf7', 0.75), 0, 0.82, 0.34, g);
+  if(isChef){box(.47,.52,.055,mat('#e9e9df',.75),0,.83,.31,g);box(.45,.065,.07,mat('#b6a58d',.9),0,.62,.34,g);}
 
   const armL = grp(-0.42, 0, g); armL.position.y = 1.15;
   box(0.16, 0.46, 0.18, mat(color, 0.65), 0, -0.2, 0, armL);
@@ -32,15 +32,15 @@ function makePerson(color, name, isChef = false) {
     hand.add(handItems[k]);
   }
 
-  ball(0.32, mat('#f1c59d', 0.68), 0, 1.56, 0, g);
+  ball(.265,mat('#e4bb95',.68),0,1.55,0,g);
   if (isChef) {
     cyl(0.28, 0.26, 0.22, 12, mat('#ffffff', 0.6), 0, 1.88, 0, g);
     ball(0.3, mat('#ffffff', 0.6), 0, 2.02, 0, g);
   } else {
-    ball(0.3, mat('#593724', 0.85), 0, 1.72, -0.07, g);
+    ball(.25,mat('#593724',.85),0,1.68,-.065,g);
   }
-  ball(0.045, mDarkMetal, -0.11, 1.59, 0.28, g, false);
-  ball(0.045, mDarkMetal, 0.11, 1.59, 0.28, g, false);
+  ball(0.045, mDarkMetal, -.09, 1.59, .24, g, false);
+  ball(0.045, mDarkMetal, .09, 1.59, .24, g, false);
 
   const tag = makeSprite(name, 1.9, g, 0, 2.38, 0);
   const emote = makeSprite('❤️', 1.5, g, 0, 3.0, 0);
@@ -80,9 +80,10 @@ const cook = makePerson('#f4f4f6', 'AI Kuchár', true);
 /* --- STOLY S 3D JEDLOM --- */
 function makeChair(parent, x, z, rotY) {
   const c = grp(x, z, parent); c.rotation.y = rotY;
-  box(0.56, 0.08, 0.54, mat('#3b627a', 0.72), 0, 0.44, 0, c);
-  box(0.54, 0.52, 0.08, mat('#3b627a', 0.72), 0, 0.72, -0.23, c);
-  for (const lx of [-0.22, 0.22]) for (const lz of [-0.2, 0.2]) cyl(0.035, 0.035, 0.44, 6, mat('#4e3220', 0.8), lx, 0.22, lz, c);
+  box(.56,.10,.55,mat('#587a68',.72),0,.46,0,c);
+  box(.51,.035,.5,mat('#76927f',.8),0,.525,0,c,false);
+  box(.54,.5,.1,mat('#587a68',.72),0,.74,-.23,c);
+  for (const lx of [-0.22, 0.22]) for (const lz of [-0.2, 0.2]) cyl(0.035, 0.035, 0.44, 6, mat('#a38360',.72), lx, 0.22, lz, c);
   return c;
 }
 
@@ -93,7 +94,7 @@ const tables = TP.map(([x, z], i) => {
   cyl(0.45, 0.52, 0.08, 12, mDarkMetal, 0, 0.04, 0, g);
   cyl(0.09, 0.1, 0.78, 10, mDarkMetal, 0, 0.44, 0, g);
   cyl(0.86, 0.86, 0.09, 18, mat('#a87046', 0.65), 0, 0.85, 0, g);
-  cyl(0.62, 0.64, 0.03, 16, mat('#faf5ee', 0.78), 0, 0.905, 0, g);
+  cyl(.84,.84,.025,24,mat('#c39b6d',.62),0,.905,0,g);
   cyl(0.08, 0.06, 0.18, 8, mat('#e8eef2', 0.2), 0, 0.99, 0, g);
   ball(0.11, mat('#e86c88', 0.7), 0, 1.12, 0, g);
   makeChair(g, 0, -1.12, 0);

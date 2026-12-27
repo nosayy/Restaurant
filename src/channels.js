@@ -11,7 +11,7 @@ function completeHandoff(k,p){
  const pos=players[p].position,[x,z]=ST[CHANNELS[k].station];
  if(Math.hypot(pos.x-x,pos.z-z)>1.85)return false;
  const c=S.channels[k],o=c.order;c.order=null;c.next=CHANNELS[k].interval;c.arrival=0;c.departure=CHANNELS[k].departure||0;c.served++;
- S.hold[p]='';creditSale(o.quote);S.rep++;store(1);return true;
+ S.hold[p]='';creditSale(o.quote);recordReview(waitRating(o.wait,CHANNELS[k].wait));S.rep++;store(1);return true;
 }
 function simulateChannels(dt){
  for(const [k,def] of Object.entries(CHANNELS)){
@@ -20,9 +20,9 @@ function simulateChannels(dt){
   if(c.order){
    if(c.arrival>0){c.arrival=Math.max(0,c.arrival-dt);continue;}
    c.order.wait-=dt;
-   if(c.order.wait<=0){c.order=null;c.lost++;S.lost++;c.next=def.interval;c.departure=def.departure||0;store(1);}
+   if(c.order.wait<=0){c.order=null;c.lost++;S.lost++;recordReview(1);c.next=def.interval;c.departure=def.departure||0;store(1);}
   }else if((c.next-=dt)<=0){
-   const q=newGuest();c.order={f:q.f,guest:q.guest,wait:def.wait,quote:PRICES[S.price]+(RECIPE_BONUS[q.f]||0)+S.up.brand*2+def.bonus};
+   const q=newGuest();c.order={f:q.f,guest:q.guest,wait:def.wait,quote:orderQuote(S,q.f,q.guest,k)};
    c.next=0;c.arrival=def.arrival||0;store(1);
   }
  }

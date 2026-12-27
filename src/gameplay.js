@@ -67,7 +67,7 @@ function doAct(id, p) {
   const channel=channelForStation(id);if(channel)return completeHandoff(channel,p);
   if (id[0] === 'T') {
     const t = S.t[+id.slice(1)];
-    if (t.s === 2) { t.s = 3; t.w = 6; S.hold[p] = ''; S.rep++; }
+    if (t.s === 2) {serveTable(t);S.hold[p]='';}
     else { Object.assign(t,freshTable()); S.bin++; }
     store(1);return true;
   }
@@ -102,20 +102,25 @@ function simulate(dt) {
   S.t.forEach((t, i) => {
     if (t.s === 1) {
       t.k += dt / (i>=9?9.5:4.8);
-      if (t.k >= 1) { t.s = 2; t.w = GUESTS[guestType(t.guest)].patience + (RECIPE_BONUS[t.f]?20:0) + (night && S.up.lights ? 30 : 0); }
+      if (t.k >= 1) { t.s = 2; t.w = GUESTS[guestType(t.guest)].patience + (RECIPE_BONUS[t.f]?20:0) + (night && S.up.lights ? 30 : 0);t.patience=t.w; }
     } else if (t.s === 2) {
       t.w -= dt;
-      if (t.w < 0) { t.s = 6; t.k = 0; t.dirty=false;S.lost++; S.rep = Math.max(0, S.rep - 1); }
+      if (t.w < 0) { t.s = 6; t.k = 0; t.dirty=false;S.lost++;recordReview(1); S.rep = Math.max(0, S.rep - 1); }
     } else if (t.s === 3) {
       t.w -= dt;
-      if (t.w < 0) { t.s = 4; t.pay = PRICES[S.price] + (RECIPE_BONUS[t.f]||0) + (S.up.plants ? 5 : 0) + S.up.brand*2+GUESTS[guestType(t.guest)].tip; }
+      if (t.w < 0) { t.s = 4; t.pay=t.quote||orderQuote(S,t.f,t.guest); }
     } else if (t.s === 4) {
-      if (players.some(p => p.visible && Math.hypot(p.position.x - TP[i][0], p.position.z - TP[i][1]) < 2.0)) {
-        creditSale(t.pay); t.pay=0; t.s=6;t.k=0;t.dirty=true;store(1);
-      }
+      // Payment is automatic. No customer can reserve a table forever waiting
+      // for an invisible collection action.
+      creditSale(t.pay);recordReview(t.rating||3);t.pay=0;t.s=6;t.k=0;t.dirty=true;store(1);
     } else if (t.s === 6) {
       t.k += dt / (i>=9?7:3.2);
-      if (t.k >= 1) { if(t.dirty){t.s=5;t.k=0;}else Object.assign(t,freshTable()); }
+      if (t.k >= 1) { if(t.dirty){t.s=5;t.k=0;t.w=12;}else Object.assign(t,freshTable()); }
+    } else if(t.s===5){
+      // A slow self-clear keeps the business open; a player or cleaner
+      // can clear the table immediately and improve turnover.
+      t.w-=dt;
+      if(t.w<=0){Object.assign(t,freshTable());S.bin++;store(1);}
     }
   });
 

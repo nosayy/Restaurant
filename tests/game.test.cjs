@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const vm=require('node:vm');
 const fs=require('node:fs');
 const path=require('node:path');
-const T=require('three');
+const T=require(process.env.THREE_TEST_PATH||'three');
 const root=path.join(__dirname,'..');
 function boot(saved){
  const map=new Map(),storage=new Map();if(saved)storage.set('bistroV3',JSON.stringify(saved));
@@ -37,7 +37,7 @@ test('bad save values cannot corrupt new fields or spawn inactive tables',()=>{
  assert.equal(run('S.money'),0);assert.equal(run('S.up.tables'),3);assert.equal(run('S.price'),2);assert.equal(run('S.t[8].s'),0);
 });
 test('all build plates are physically reachable at their centers before any upgrades',()=>{
- const {run}=boot();assert.equal(run('Object.values(PADS).every(([x,z])=>!blocked(x,z))'),true);
+ const {run}=boot();assert.equal(run('Object.entries(PADS).filter(([k])=>padVisible(k)).every(([k,[x,z]])=>!blocked(x,z))'),true);
 });
 test('remote or off-pad purchase is rejected, exact purchase deducts once',()=>{
  const {run}=boot();run('S.money=1000');
@@ -275,12 +275,12 @@ test('baker pauses during power failure and recovered dough is not duplicated',(
  const h=boot(JSON.parse(g.storage.get('bistroV3')));assert.equal(h.run('S.dough'),1);assert.equal(h.run('S.staff.baker.item'),'');assert.equal(h.run('S.stock'),12);
 });
 test('cleaner routes to new dining room and cleans only once',()=>{
- const {run}=boot();run("S.up.cleaner=1;S.up.annex=1;S.up.fountain=1;S.t[9]={s:5,f:'pizza',dirty:true}");
+ const {run}=boot();run("S.up.cleaner=1;S.up.annex=1;S.up.fountain=1;S.t[9]={s:5,f:'pizza',dirty:true,w:12}");
  assert.equal(run(`(()=>{for(let i=0;i<1600&&S.t[9].s===5;i++){simulateCleaner(.05);const w=S.staff.cleaner;if(blocked(w.x,w.z))return false;}return S.t[9].s===0;})()`),true);
  assert.equal(run('S.bin'),1);run('simulateCleaner(1)');assert.equal(run('S.bin'),1);
 });
 test('cleaner cancels if another player cleans same table first',()=>{
- const {run}=boot();run("S.up.cleaner=1;S.t[0]={s:5,f:'pizza',dirty:true};simulateCleaner(.1);players[0].position.set(TP[0][0]+1.2,0,TP[0][1]);doAct('T0',0);simulateCleaner(.1)");
+ const {run}=boot();run("S.up.cleaner=1;S.t[0]={s:5,f:'pizza',dirty:true,w:12};simulateCleaner(.1);players[0].position.set(TP[0][0]+1.2,0,TP[0][1]);doAct('T0',0);simulateCleaner(.1)");
  assert.equal(run('S.bin'),1);assert.equal(run('S.staff.cleaner.stage'),'idle');
 });
 test('equipment wear follows usage, service prevents failures and purchased service reduces wear',()=>{
@@ -360,4 +360,68 @@ test('drive-through car follows the actual arrival and departure phases',()=>{
  run('simulateChannels(5);renderDriveThrough()');assert.equal(run('driveCar.position.x'),22);assert.equal(run('driveCar.position.z'),13);
  run('S.channels.drive.order.wait=.1;simulateChannels(.2);renderDriveThrough()');assert.equal(run('S.channels.drive.departure'),5);
  run('simulateChannels(5);renderDriveThrough()');assert.equal(run('driveCar.visible'),false);
+});
+test('category pricing changes only the chosen category and affects demand weights',()=>{
+ const {run}=boot();assert.equal(run("setCategoryPrice('main',2)"),true);
+ assert.equal(run("priceFor(S,'burger')"),35);assert.equal(run("priceFor(S,'coffee')"),26);
+ assert.equal(run("setCategoryPrice('bakery',2)"),false);assert.equal(run("setCategoryPrice('__proto__',0)"),false);
+ assert.ok(run("demandWeight(S,'burger')<demandWeight(S,'coffee')"));
+ run("S.up.bakery=1;setCategoryPrice('bakery',0)");assert.equal(run("priceFor(S,'croissant')"),29);
+});
+test('accepted table price is permanent across price changes, upgrades and save reload',()=>{
+ const g=boot();g.run("seatGuest({f:'burger',guest:'local'},'street');setCategoryPrice('main',2);S.up.brand=3;store(1)");
+ assert.equal(g.run('S.t[0].quote'),26);
+ const h=boot(JSON.parse(g.storage.get('bistroV3')));assert.equal(h.run('S.t[0].quote'),26);
+ h.run("S.t[0].s=3;S.t[0].w=0;simulate(.1)");assert.equal(h.run('S.t[0].pay'),26);
+});
+test('legacy saves migrate pricing; co-op validates category and tier',()=>{
+ const {run}=boot({p:{price:2,money:777}});assert.equal(run("priceFor(S,'pizza')"),35);
+ run("applyRemote({price:{category:'drink',level:0}})");assert.equal(run("priceFor(S,'coffee')"),20);
+ run("applyRemote({price:{category:'drink',level:99}})");assert.equal(run("priceFor(S,'coffee')"),20);
+ assert.equal(run('S.money'),777);
+});
+test('guest reviews are credited once at completed sale and persist; expiration adds one low review',()=>{
+ const g=boot();g.run("S.t[0]={s:2,f:'coffee',k:1,w:50,patience:60};players[0].position.set(TP[0][0]+1.2,0,TP[0][1]);S.hold[0]='coffee';doAct('T0',0);simulate(6.1);simulate(.1)");
+ assert.equal(g.run('S.reviewCount'),1);assert.equal(g.run('S.reviewStars'),5);
+ g.run('simulate(.1);S.up.delivery=1;S.channels.delivery.order={f:"coffee",quote:30,wait:.1};simulateChannels(.2);store(1)');
+ assert.equal(g.run('S.reviewCount'),2);assert.equal(g.run('S.reviewStars'),6);
+ const h=boot(JSON.parse(g.storage.get('bistroV3')));assert.equal(h.run('S.reviewCount'),2);assert.equal(h.run('S.reviewStars'),6);
+});
+test('fresh bistro never stalls after first three guests: ten paid customers through three tables without purchased automation',()=>{
+ const {run}=boot();
+ const result=run(require('./journey.cjs'));
+ assert.equal(result.active,3);assert.ok(result.served>=10,JSON.stringify(result));assert.ok(result.money>120);
+ console.log('Fresh-world journey:',JSON.stringify(result));
+});
+test('all finished guest tables automatically pay and become available even when both players stay far away',()=>{
+ const {run}=boot();run("spawnT=100;players[0].position.set(0,0,10);for(let i=0;i<3;i++)S.t[i]={...freshTable(),s:3,f:'coffee',w:.1,quote:26};for(let i=0;i<400;i++)simulate(.05)");
+ assert.equal(run('S.served'),3);assert.equal(run('S.money'),198);assert.equal(run('S.t.slice(0,3).every(t=>t.s===0)'),true);
+ run('spawnT=0;simulate(.1)');assert.equal(run('S.t.slice(0,3).some(t=>t.s===1)'),true);
+});
+test('redesigned purchase markers disappear after ownership and gated locations are reachable after unlocking',()=>{
+ const {run}=boot();run("S.money=10000;S.rep=80;S.up.terrace=1;S.up.bakery=1;S.up.drive=1;S.up.parking=1;S.up.annex=1;S.up.fountain=1;S.up.tables=3;renderPads()");
+ assert.equal(run("padVisuals.find(p=>p.key==='terrace').group.visible"),false);
+ assert.equal(run("padVisuals.find(p=>p.key==='tables').group.visible"),false);
+ assert.equal(run("Object.entries(PADS).filter(([k])=>padVisible(k)).every(([k,pos])=>!blocked(...pos))"),true);
+});
+test('full map QA: all 22 purchase markers are connected and every finite upgrade survives reload',()=>{
+ const g=boot();g.run('S.money=1000000;S.rep=100;start()');
+ const result=g.run(`(()=>{
+  const bought=[],origin=[0,9];
+  for(const k of Object.keys(UP)){
+   if(k==='brand')continue;
+   if(!padVisible(k))return {error:'hidden '+k};
+   const route=findWalkPath(origin,PADS[k],.45);
+   if(!route)return {error:'unreachable '+k};
+   const [x,z]=route.at(-1);
+   players[0].position.set(x,0,z);
+   for(let i=0;i<UP[k][3];i++)if(!buy(k,players[0].position))return {error:'purchase failed '+k};
+   advanceConstruction(BUILD_SECONDS[k]||0);bought.push(k);
+  }
+  store(1);return {count:bought.length,money:S.money};
+ })()`);
+ assert.equal(result.error,undefined,JSON.stringify(result));assert.equal(result.count,21);
+ const h=boot(JSON.parse(g.storage.get('bistroV3')));
+ assert.equal(h.run("Object.keys(UP).filter(k=>k!=='brand').every(k=>S.up[k]===UP[k][3])"),true);
+ assert.equal(h.run('S.money'),result.money);
 });

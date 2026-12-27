@@ -1,10 +1,10 @@
 /* --- 3D SVET --- */
-box(80, 0.3, 70, new THREE.MeshStandardMaterial({ map: makeTex('#6ea152', 'grass', 18, 16), roughness: 0.95 }), 0, -0.32, 0, scene, false);
-box(80, 0.12, 4.2, new THREE.MeshStandardMaterial({ map: makeTex('#d8ccb8', 'tile', 26, 2), roughness: 0.82 }), 0, -0.06, 11.2, scene, false);
-box(80, 0.12, 5.4, new THREE.MeshStandardMaterial({ map: makeTex('#454852', 'plain', 20, 2), roughness: 0.9 }), 0, -0.08, 16.0, scene, false);
-box(10, 0.12, 7.6, mat('#535661', 0.9), -14.5, -0.06, 9.5, scene, false);
+box(80, 0.3, 70, new THREE.MeshStandardMaterial({ map: makeTex('#879d70', 'grass', 18, 16), roughness: 0.95 }), 0, -0.32, 0, scene, false);
+box(80, 0.12, 4.2, new THREE.MeshStandardMaterial({ map: makeTex('#d6d1c4', 'tile', 26, 2), roughness: 0.82 }), 0, -0.06, 11.2, scene, false);
+box(80, 0.12, 5.4, new THREE.MeshStandardMaterial({ map: makeTex('#52585b', 'plain', 20, 2), roughness: 0.9 }), 0, -0.08, 16.0, scene, false);
+box(10,.12,7.6,new THREE.MeshStandardMaterial({map:makeTex('#bbb8a9','tile',5,4),roughness:.88}),-14.5,-.06,9.5,scene,false);
 for (let i = -34; i <= 34; i += 4.5) box(2.0, 0.03, 0.18, '#f0f0f0', i, -0.01, 16.0, scene, false);
-for (let i = 0; i < 4; i++) box(0.14, 0.03, 3.6, '#f0f0f0', -18 + i * 2.2, 0.01, 8.8, scene, false);
+// West pedestrian plaza replaces the old crowded parking-like upgrade yard.
 
 box(16.2, 0.16, 10.2, mWoodFloor, 0, -0.02, 3, scene, false);
 box(16.2, 0.16, 6.2, mKitchenTile, 0, -0.02, -5, scene, false);
@@ -20,19 +20,19 @@ function addWall(x1, z1, x2, z2, h, material, collide = true) {
 }
 
 addWall(-8, -8, -8, 8, 2.2, mWallPlaster);
-box(0.32, 0.8, 16.2, mat('#6f472c', 0.78), -8, 0.4, 0);
+box(0.32, 0.8, 16.2, mat('#6b5b49',0.8), -8, 0.4, 0);
 addWall(-8, -8, 5.2, -8, 2.6, mWallPlaster);
-box(13.4, 0.8, 0.32, mat('#6f472c', 0.78), -1.4, 0.4, -8);
+box(13.4, 0.8, 0.32, mat('#6b5b49',0.8), -1.4, 0.4, -8);
 
 // Predná fasáda s rozsvietiteľnými oknami (mGlowWin)
 addWall(-8, 8, -1.6, 8, 0.85, mWallPlaster);
 addWall(1.6, 8, 8, 8, 0.85, mWallPlaster);
 box(6.4, 1.8, 0.12, mGlowWin, -4.8, 1.75, 8, scene, false);
 box(6.4, 1.8, 0.12, mGlowWin, 4.8, 1.75, 8, scene, false);
-for (const x of [-8, -5.8, -3.7, -1.6, 1.6, 3.7, 5.8, 8]) box(0.28, 3.1, 0.34, mat('#4e3220', 0.7), x, 1.55, 8);
-box(16.8, 0.32, 0.46, mat('#4e3220', 0.75), 0, 3.15, 8);
-box(0.46, 0.32, 16.6, mat('#4e3220', 0.75), -8, 3.15, 0);
-box(0.46, 0.32, 16.6, mat('#4e3220', 0.75), 8, 3.15, 0);
+for (const x of [-8, -5.8, -3.7, -1.6, 1.6, 3.7, 5.8, 8]) box(0.28, 3.1, 0.34, mat('#344b43',.68), x, 1.55, 8);
+box(16.8, 0.32, 0.46, mat('#344b43',.68), 0, 3.15, 8);
+box(0.46, 0.32, 16.6, mat('#344b43',.68), -8, 3.15, 0);
+box(0.46, 0.32, 16.6, mat('#344b43',.68), 8, 3.15, 0);
 
 // Pravá stena so širším priechodom na terasu
 addWall(8, -8, 8, 1.3, 1.2, mWallPlaster);
@@ -40,7 +40,7 @@ addWall(8, 5.7, 8, 8, 1.2, mWallPlaster);
 const terraceDoor = box(0.28, 1.3, 4.4, mat('#8a5a3b', 0.7), 8, 0.65, 3.5);
 
 // Výdajný pult + viditeľné hotové jedlá (S.ready)
-addWall(-6.2, -2, 4.2, -2, 1.0, mat('#8f5630', 0.72));
+addWall(-6.2, -2, 4.2, -2, 1.0, mat('#536b5f',.68));
 box(10.6, 0.12, 0.72, mat('#f0eae0', 0.35, 0.08), -1, 1.06, -2);
 box(0.8, 0.4, 0.55, mDarkMetal, 3.1, 1.32, -2);
 box(0.6, 0.32, 0.06, mat('#1f262c', 0.2), 3.1, 1.68, -1.85);
@@ -56,10 +56,10 @@ const readyMeshes = FOOD.map((f, i) => {
 
 // Markíza
 for (let i = 0; i < 8; i++) {
-  const s = box(0.62, 0.08, 1.7, mat(i % 2 === 0 ? '#d94e3b' : '#fff7eb', 0.8), -2.18 + i * 0.62, 3.05, 8.85);
+  const s = box(0.62, 0.08, 1.7, mat(i % 2 === 0 ? '#416357' : '#e5dec7', 0.8), -2.18 + i * 0.62, 3.05, 8.85);
   s.rotation.x = 0.28;
 }
-box(3.4, 0.22, 0.3, mat('#4e3220', 0.7), 0, 2.75, 8);
+box(3.4, 0.22, 0.3, mat('#344b43',.68), 0, 2.75, 8);
 box(0.18, 2.6, 0.2, mat('#6f472c', 0.7), -1.55, 1.3, 8.15);
 box(0.18, 2.6, 0.2, mat('#6f472c', 0.7), 1.55, 1.3, 8.15);
 
@@ -153,3 +153,32 @@ box(9.4,.05,4.0,mat('#c5b7a3',.9),-11.05,.012,10.6,scene,false);
 
 makeSprite('DODÁVKY · 32 €',2.8,scene,-4,2.7,-12.6);
 makeSprite('VÝDAJ JEDÁL',2.6,scene,-1,2.05,-2);
+
+// The bistro has a continuous, coherent pedestrian network from the first day.
+const pathMat=new THREE.MeshStandardMaterial({map:makeTex('#cdc8bb','tile',8,3),roughness:.86});
+box(3.0,.07,17.4,pathMat,-9.6,.005,.4,scene,false);
+box(8.8,.07,3.8,pathMat,-13,.008,6.1,scene,false);
+box(2.4,.07,8.35,pathMat,6.1,.006,-10,scene,false);
+box(7.5,.07,2.4,pathMat,3.4,.008,9.9,scene,false);
+const brass=mat('#b4a078',.43,.55),olive=mat('#536b5f',.67),ivory=mat('#f2f0e5',.7);
+for(let z=-6.8;z<=6.8;z+=2.7){
+ box(.1,1.12,.08,brass,-7.77,.67,z,scene,false);
+}
+for(const x of [-4.8,0,4.8]){
+ // Pendant fixture high over the dining area; no extra per-table point lights.
+ cyl(.035,.035,.6,8,brass,x,2.9,1.4,scene,false);
+ cyl(.44,.16,.29,18,olive,x,2.52,1.4,scene);
+ cyl(.35,.34,.035,18,mLampBulb,x,2.36,1.4,scene,false);
+}
+// Copper trim and individual counter panels give the kitchen a distinct identity.
+for(let x=-5.85;x<=3.9;x+=1.2)box(.055,.81,.045,brass,x,.48,-1.62,scene,false);
+box(10.65,.065,.09,brass,-1,1.06,-1.57,scene,false);
+box(2.6,.72,.10,olive,-5.7,2.25,-7.8,scene,false);
+makeSprite('KUCHYŇA',2.3,scene,-5.7,2.25,-7.65);
+box(2.5,.72,.1,olive,1.15,2.25,-7.8,scene,false);
+makeSprite('KÁVA',1.8,scene,1.15,2.25,-7.65);
+for(const [x,z] of [[-7.25,4.2],[7.25,1.7],[-7.3,-1.0]]){
+ cyl(.29,.23,.46,16,ivory,x,.23,z,scene);
+ ball(.35,mat('#647d53',.85),x,.65,z,scene,false);
+ ball(.23,mat('#819b61',.85),x-.12,.87,z,scene,false);
+}

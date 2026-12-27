@@ -25,3 +25,6 @@ Local: 20/20 Node checks passed using available Three.js 0.180.0 geometry and GP
 
 ## Blok 0.12
 57/57 lokálnych testov vrátane hotovej stavby a dosiahnuteľnosti chodníka, oddelenia jazdného pruhu, zakázanej obsluhy pred príchodom vozidla, jednorazového vyplatenia a obnovy odchodu, polôh vizuálneho vozidla. GPU a živé dvojzariadenie neoverené.
+
+## Revizia 0.13
+65/65 testov s presnou Three.js r128 (lokálne získaná pôvodná CDN distribúcia). Integračný scenár: štart s 120 €, tri stoly, manuálne trasy ku kuchyni a hosťom, najmenej desať obslúžených hostí bez zakúpenia ďalšieho stola alebo zamestnanca; úspešne sa overilo uvoľnenie všetkých troch stolov aj ďalší príchod hostí. Druhý integračný scenár: 21 konečných nákupov na mape, overené dosiahnuteľné značky, trvalé uloženie. Testy zahŕňajú ostatné prevádzky a co-op autoritu, ale nie spojenie dvoch skutočných zariadení. Lokálny Chromium wrapper nemá binárku a inštalačný CDN vrátil 403; pridaný samostatný skutočný Playwright/WebGL job s päť snímkami do GitHub CI.
