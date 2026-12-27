@@ -37,9 +37,12 @@ const TABLE_LAYOUT=[
 const tableEnabled=(s,i)=>i>=0&&i<TABLE_LAYOUT.length&&(i<6?i<3+s.up.tables:i<9?!!s.up.terrace:!!s.up.annex);
 const DEFAULT_CFG = {name:'Kuchár',color:0,sound:1,shadow:1};
 let cfg = {...DEFAULT_CFG};
-const freshTable=()=>({s:0,f:'',k:0,w:0,pay:0,dirty:false});
+const GUESTS={local:{patience:60,tip:0},worker:{patience:45,tip:3},regular:{patience:80,tip:2},tourist:{patience:65,tip:5}};
+const QUEUE_LIMIT=3;
+const freshTable=()=>({s:0,f:'',k:0,w:0,pay:0,dirty:false,guest:'local',origin:'street'});
+const guestType=v=>Object.hasOwn(GUESTS,v)?v:'local';
 const freshState=()=>({
- money:120,rep:0,stock:14,prepaid:0,debt:0,revenue:0,spent:0,served:0,bin:0,br:0,price:1,time:25,day:1,
+ money:120,rep:0,stock:14,prepaid:0,debt:0,revenue:0,spent:0,served:0,lost:0,queue:[],bin:0,br:0,price:1,time:25,day:1,
  hold:['',''],up:Object.fromEntries(Object.keys(UP).map(k=>[k,0])),
  builds:{},t:Array.from({length:TABLE_LAYOUT.length},freshTable),ready:[0,0,0],
  ai:{wx:2,wz:-3.4,wy:0,wi:'',wmv:0,cx:-4,cz:-5,cmv:0,reserved:false}
@@ -50,7 +53,7 @@ const integer=(v,d,min=0,max=Number.MAX_SAFE_INTEGER)=>Math.floor(num(v,d,min,ma
 const validHold=v=>['',...FOOD,'crate','trash'].includes(v)?v:'';
 function normalizeState(raw){
  const s=freshState();if(!raw||typeof raw!=='object')return s;
- for(const k of ['money','rep','stock','bin','day','prepaid','debt','revenue','spent','served'])s[k]=integer(raw[k],s[k],k==='day'?1:0);
+ for(const k of ['money','rep','stock','bin','day','prepaid','debt','revenue','spent','served','lost'])s[k]=integer(raw[k],s[k],k==='day'?1:0);
  s.br=integer(raw.br,0,0,2);s.price=integer(raw.price,1,0,2);s.time=num(raw.time,25,0,239.999);
  for(const k of Object.keys(UP))s.up[k]=integer(raw.up?.[k],0,0,UP[k][3]===Infinity?Math.floor(Number.MAX_SAFE_INTEGER/600):UP[k][3]);
  for(const [k,duration] of Object.entries(BUILD_SECONDS)){
@@ -58,11 +61,12 @@ function normalizeState(raw){
  }
  s.hold=[validHold(raw.hold?.[0]),validHold(raw.hold?.[1])];
  s.ready=FOOD.map((_,i)=>integer(raw.ready?.[i],0));
+ s.queue=Array.isArray(raw.queue)?raw.queue.filter(q=>q&&FOOD.includes(q.f)&&Number.isFinite(q.wait)&&q.wait>0).slice(0,QUEUE_LIMIT).map(q=>({f:q.f,guest:guestType(q.guest),wait:num(q.wait,30,0,60)})):[];
  s.t=s.t.map((_,i)=>{
   const t=raw.t?.[i];if(!t||!FOOD.includes(t.f))return freshTable();
   const enabled=tableEnabled(s,i);
   if(!enabled)return freshTable();
-  return {s:integer(t.s,0,0,6),f:t.f,k:num(t.k,0,0,1),w:num(t.w,0,0,120),pay:integer(t.pay,0),dirty:!!t.dirty};
+  return {s:integer(t.s,0,0,6),f:t.f,k:num(t.k,0,0,1),w:num(t.w,0,0,120),pay:integer(t.pay,0),dirty:!!t.dirty,guest:guestType(t.guest),origin:t.origin==='queue'?'queue':'street'};
  });
  // Return an actually reserved waiter meal, but never synthesize old visual-only meals.
  if(raw.ai?.reserved===true&&FOOD.includes(raw.ai.wi))s.ready[FOOD.indexOf(raw.ai.wi)]++;
@@ -75,7 +79,7 @@ function recoverGuest(s){
 function store(save){
  try{
   if(save){
-   if(!isClient)localStorage.setItem('bistroV3',JSON.stringify({version:5,cfg,p:S}));
+   if(!isClient)localStorage.setItem('bistroV3',JSON.stringify({version:7,cfg,p:S}));
    else {const raw=JSON.parse(localStorage.getItem('bistroV3')||'{}');raw.cfg=cfg;localStorage.setItem('bistroV3',JSON.stringify(raw));}
    return true;
   }

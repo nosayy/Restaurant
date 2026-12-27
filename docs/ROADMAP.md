@@ -61,3 +61,8 @@ Zásady: jedna súvislá mapa, žiadny prestige, rebirth, sezónny wipe ani tla�
 - 12–13: platené dodávky a limit skladu; ochrana proti trvalému bankrotu.
 - 29–30: bezpečné odovzdávanie pripravených jedál cez existujúci výdajný pult.
 - Stabilita personálu: čašník používa prekážkovú navigáciu, účtuje jedno jedlo len raz a vráti ho pri zrušení.
+
+## Implementácia 0.7
+- 17–18: štyri profily hostí, päť období dopytu a výber jedál.
+- 20: viditeľný čakací rad s trvalým uložením a FIFO usádzaním.
+- 38–39: parkované vozidlá a dekoratívna doprava; ďalšia infraštruktúra a počasie ostávajú plánom.

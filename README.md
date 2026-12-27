@@ -22,3 +22,6 @@ Jedáleň (950 €, reputácia 24) pridá tri funkčné stoly na západnom pozem
 
 ## Blok 0.6 — zásobovanie a obsluha
 Debnička stojí 32 €, kapacita skladu je 34 + 20 za úroveň skladu, veľkosť dodávky je 10 + 8 za úroveň. Zaplatená debnička sa pri vrátení, zahodení alebo odpojení hosťa uloží ako predplatená. Pri nulových zásobách a nedostatku peňazí možno čerpať dodávateľský úver, ktorý sa splatí z ďalších tržieb. Výdajný pult umožňuje odložiť hotové jedlo z kuchynskej strany a vyzdvihnúť ho zo strany jedálne. Čašník prenáša len skutočne pripravené jedlo, pri zrušení objednávky alebo načítaní ho vráti do zásoby. Trasy zohľadňujú kolízie aj novú jedáleň.
+
+## Blok 0.7 — živá prevádzka
+Raňajky, obed, popoludnie, večera a noc majú odlišný dopyt. Štyri typy hostí majú rozdielne čakanie a prepitné. Pri plných stoloch čakajú maximálne traja hostia vo viditeľnom rade a postupne sa usádzajú; neobslúžení odídu bez resetu. Zákazníci využívajú navigáciu po kolíznej mape. Na ulici jazdí dekoratívne vozidlo a vybudované parkovisko má tri zaparkované autá.

@@ -31,6 +31,7 @@ function blocked(x,z){
  if(!Number.isFinite(x)||!Number.isFinite(z)||x<-17.2||x>(z>=8.75?18.4:S.up.terrace?15.05:7.45)||z<-13.6||z>12.85)return true;
  if(S.up.annex&&annexWalls.some(w=>x>w[0]&&x<w[2]&&z>w[1]&&z<w[3]))return true;
  if(!S.up.annex&&x>-16.8&&x<-9.2&&z>-8.15&&z<-1.05)return true;
+ if(S.up.parking&&Math.abs(z-11.75)<2.05&&[10.1,12.15,14.2].some(px=>Math.abs(x-px)<1.02))return true;
  if(S.up.fountain&&Math.hypot(x+12,z-2.5)<2.05)return true;
  if(walls.some(w=>x>w[0]&&x<w[2]&&z>w[1]&&z<w[3]))return true;
  if(!S.up.terrace&&x>7.4&&z>1&&z<6)return true;

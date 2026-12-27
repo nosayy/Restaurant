@@ -91,6 +91,7 @@ function loop(now) {
       g.scale.set(1, Math.max(0.01, s), 1);
     }
   }
+  updateStreetScenery(dt);
   updateConstructionVisuals();
   renderPads();
   terraceDoor.visible = !S.up.terrace;
@@ -133,13 +134,13 @@ function loop(now) {
     <div class="row">📦 ${S.stock}/${stockCapacity(S)} surovín</div>
     <div class="row">⭐ ${S.rep} reputácia</div>
     <div class="row">🗑️ ${S.bin} odpad</div>
-    <div class="row">Obslúžené: ${S.served}</div>
+    <div class="row">Obslúžené: ${S.served} · čaká ${S.queue.length}</div>
     ${S.debt?'<div class="row">Faktúra: '+S.debt+' €</div>':''}
     ${Object.keys(S.builds).length?'<div class="row">Výstavba: '+Object.keys(S.builds).length+'</div>':''}
     ${S.br ? `<div class="warn">⚠️ ${S.br === 1 ? 'Pokazený kávovar!' : 'Vyhodený istič!'}</div>` : ''}
   `;
   if(hudText!==previousHud){$('hud').innerHTML=hudText;previousHud=hudText;}
-  const clockText = `Deň ${S.day} · ${n > 0.45 ? '🌙 Večer' : '☀️ Deň'}${code ? `<br><b>Kód ${code}</b>` : ''}`;
+  const clockText = `Deň ${S.day} · ${n > 0.45 ? '🌙 ' : '☀️ '}${demandPeriod(S.time).label}${code ? `<br><b>Kód ${code}</b>` : ''}`;
   if(clockText!==previousClock){$('clk').innerHTML=clockText;previousClock=clockText;}
   renderer.render(scene, cam);
 }

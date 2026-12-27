@@ -78,25 +78,17 @@ function simulate(dt) {
   S.time += dt;if(S.time>=240){S.time-=240;S.day++;store(1);}
   const night = S.time > 140;
 
-  if ((spawnT -= dt) < 0) {
-    const free = S.t.map((_, i) => i).filter(i => activeTable(i) && S.t[i].s === 0);
-    if (free.length) {
-      const idx = free[Math.floor(Math.random() * free.length)];
-      Object.assign(S.t[idx], { ...freshTable(),s: 1, f: FOOD[Math.floor(Math.random() * 3)] });
-    }
-    spawnT = 6.8 * [0.72, 1.0, 1.4][S.price] * (S.up.sign ? 0.68 : 1.0) * (S.up.parking ? .88 : 1);
-  }
-
+  updateDemand(dt);
   S.t.forEach((t, i) => {
     if (t.s === 1) {
       t.k += dt / (i>=9?9.5:4.8);
-      if (t.k >= 1) { t.s = 2; t.w = 60 + (night && S.up.lights ? 30 : 0); }
+      if (t.k >= 1) { t.s = 2; t.w = GUESTS[guestType(t.guest)].patience + (night && S.up.lights ? 30 : 0); }
     } else if (t.s === 2) {
       t.w -= dt;
-      if (t.w < 0) { t.s = 6; t.k = 0; t.dirty=false; S.rep = Math.max(0, S.rep - 1); }
+      if (t.w < 0) { t.s = 6; t.k = 0; t.dirty=false;S.lost++; S.rep = Math.max(0, S.rep - 1); }
     } else if (t.s === 3) {
       t.w -= dt;
-      if (t.w < 0) { t.s = 4; t.pay = PRICES[S.price] + (S.up.plants ? 5 : 0) + S.up.brand*2; }
+      if (t.w < 0) { t.s = 4; t.pay = PRICES[S.price] + (S.up.plants ? 5 : 0) + S.up.brand*2+GUESTS[guestType(t.guest)].tip; }
     } else if (t.s === 4) {
       if (players.some(p => p.visible && Math.hypot(p.position.x - TP[i][0], p.position.z - TP[i][1]) < 2.0)) {
         const repay=Math.min(S.debt,t.pay);S.debt-=repay;S.money+=t.pay-repay;S.revenue+=t.pay;S.served++; t.pay=0; t.s=6;t.k=0;t.dirty=true;store(1);

@@ -1,6 +1,17 @@
 // Distance-parameterized paths use the actual entrances and table world coordinates.
+const customerRoutes=new Map();
 function customerPath(tableIdx){
- const [x,z]=TP[tableIdx],seat=[x,z-1.12],path=[[-4.5,11.2],[0,9.3],[0,7.5]];
+ const [x,z]=TP[tableIdx],seat=[x,z-1.12],origin=S.t[tableIdx]?.origin==='queue'?[2.3,9.55]:[-4.5,11.2];
+ const key=[tableIdx,...origin,S.up.tables,S.up.terrace,S.up.annex,S.up.fountain,S.up.parking].join(',');
+ if(customerRoutes.has(key))return customerRoutes.get(key).map(p=>p.slice());
+ if(activeTable(tableIdx)){
+  const route=findWalkPath(origin,seat,.34);
+  if(route&&walkLine(route.at(-1),seat)){
+   const result=[origin,...route,seat];if(customerRoutes.size>80)customerRoutes.clear();customerRoutes.set(key,result);
+   return result.map(p=>p.slice());
+  }
+ }
+ const path=[origin,[0,9.3],[0,7.5]];
  if(tableIdx>=9){
   path.splice(1);path.push([-9.7,9.3],[-9.7,-.15],[-13,-.15],[-13,-1.7]);
   const aisle=tableIdx===9?-16:tableIdx===10?-10:-15.2;
@@ -10,7 +21,8 @@ function customerPath(tableIdx){
   const aisle=x<0?-2.4:x>0?2.4:1.75;
   path.push([aisle,6.8],[aisle,z-1.12],seat);
  }
- return path;
+ if(customerRoutes.size>80)customerRoutes.clear();customerRoutes.set(key,path);
+ return path.map(p=>p.slice());
 }
 function customerPos(tableIdx,progress,leaving=false){
  const path=customerPath(tableIdx);if(leaving)path.reverse();

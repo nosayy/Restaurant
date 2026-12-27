@@ -194,3 +194,30 @@ test('bankruptcy cannot permanently lock the restaurant; supplier credit is repa
  assert.equal(run('S.debt'),6);assert.equal(run('S.money'),0);assert.equal(run('S.revenue'),26);assert.equal(run('S.served'),1);
  run("S.t[0]={s:4,f:'coffee',k:1,w:0,pay:26};simulate(.1)");assert.equal(run('S.debt'),0);assert.equal(run('S.money'),20);assert.equal(run('S.served'),2);
 });
+test('full dining room queues customers, seats FIFO and preserves queue across reload',()=>{
+ const g=boot();g.run("S.t.slice(0,3).forEach(t=>Object.assign(t,{s:2,f:'coffee',w:60}));spawnT=0;updateDemand(.1)");
+ assert.equal(g.run('S.queue.length'),1);g.run("S.queue[0].f='pizza';S.queue[0].guest='tourist';store(1)");
+ const h=boot(JSON.parse(g.storage.get('bistroV3')));assert.equal(h.run('S.queue.length'),1);assert.equal(h.run('S.queue[0].f'),'pizza');
+ h.run('S.t[1]=freshTable();spawnT=10;updateDemand(.1)');
+ assert.equal(h.run('S.queue.length'),0);assert.equal(h.run('S.t[1].f'),'pizza');assert.equal(h.run('S.t[1].guest'),'tourist');assert.equal(h.run('S.t[1].origin'),'queue');
+ assert.equal(h.run('customerPos(1,0).x'),2.3);
+});
+test('queue is bounded; expired guests leave without erasing progress or cash',()=>{
+ const {run}=boot();run("S.money=500;S.up.tables=2;S.t.forEach(t=>Object.assign(t,{s:2,f:'coffee',w:60}));for(let i=0;i<5;i++){spawnT=0;updateDemand(.1)}");
+ assert.equal(run('S.queue.length'),3);assert.equal(run('S.lost'),2);
+ run('spawnT=100;updateDemand(40)');assert.equal(run('S.queue.length'),0);assert.equal(run('S.lost'),5);assert.equal(run('S.money'),500);assert.equal(run('S.up.tables'),2);
+});
+test('demand periods and guest types affect menus, patience and tips',()=>{
+ const {run}=boot();assert.equal(run("demandPeriod(10).label"),'Raňajky');assert.equal(run("demandPeriod(80).label"),'Obed');assert.ok(run('demandPeriod(80).interval<demandPeriod(230).interval'));
+ run("S.t[0]={s:1,f:'pizza',k:.999,w:0,guest:'worker'};simulate(.1)");assert.equal(run('S.t[0].w'),45);
+ run("S.t[0]={s:3,f:'pizza',k:1,w:0,guest:'tourist'};simulate(.1)");assert.equal(run('S.t[0].pay'),31);
+});
+test('parking cars and queue people correspond to persistent unlock and state',()=>{
+ const {run}=boot();run("updateStreetScenery(0)");assert.equal(run('parked[0].visible'),false);assert.equal(run('queuePeople[0].visible'),false);
+ run("S.up.parking=1;S.queue.push({f:'coffee',guest:'local',wait:30});updateStreetScenery(.1)");
+ assert.equal(run('parked[0].visible'),true);assert.equal(run('queuePeople[0].visible'),true);assert.equal(run('blocked(10.1,11.75)'),true);
+});
+test('customer paths to every built table avoid walls in the complete map',()=>{
+ const {run}=boot();run('S.up.annex=1;S.up.terrace=1;S.up.tables=3;S.up.fountain=1;S.up.parking=1');
+ assert.equal(run(`TP.every((_,i)=>{const a=customerPath(i);return a.every((p,j)=>j===0||walkLine(a[j-1],p));})`),true);
+});

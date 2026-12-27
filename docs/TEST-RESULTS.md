@@ -7,3 +7,6 @@ Local: 20/20 Node checks passed using available Three.js 0.180.0 geometry and GP
 
 ## Blok 0.6
 30/30 lokálnych testov. Pridané: platené dodávky, limit skladu, výdaj medzi hráčmi, bezpečná rezervácia jedla čašníkom, obnovenie po zrušení/uložení, trasy všetkých 12 stolov, simulovaná obsluha v západnej jedálni, záchrana zadlženého bistra bez resetu. Node Three.js 0.180.0 so stubom GPU; živý multiplayer a výkon na mobile neoverené.
+
+## Blok 0.7
+35/35 lokálnych testov: FIFO rad a jeho obnovenie, maximálna kapacita a odchod, dopyt a typy zákazníkov, stav parkoviska, kolízie zákazníkov na všetkých 12 trasách. GPU, živé dvojzariadenie a vizuálny dojem na mobile ešte neoverené.
