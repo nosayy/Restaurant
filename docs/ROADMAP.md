@@ -82,3 +82,6 @@ Zásady: jedna súvislá mapa, žiadny prestige, rebirth, sezónny wipe ani tla�
 
 ## Implementácia 0.11
 - 4, 24: dve samostatné trvalo kúpené výdajne so sebou a pre kuriérov, samostatné objednávky a výplaty. Kuriérsky automobil ešte nie.
+
+## Implementácia 0.12
+- 3: trvalý drive-through na východe mapy s vlastnou fyzickou trasou auta, časovanou objednávkou a bezpečným peším prístupom.

@@ -28,7 +28,8 @@ document.addEventListener('keydown',e=>{if(mode==='play'&&$('menu').hidden&&/^(K
 document.addEventListener('keyup',e=>heldKeys.delete(e.code));
 renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
 function blocked(x,z){
- if(!Number.isFinite(x)||!Number.isFinite(z)||x<-17.2||x>(z>=8.75?18.4:S.up.bakery&&z<-2.7?17.45:S.up.terrace?15.05:7.45)||z<-13.6||z>12.85)return true;
+ if(!Number.isFinite(x)||!Number.isFinite(z)||x<-17.2||x>(S.up.drive&&z>=7.75&&x>=17.75?28.4:z>=8.75?18.4:S.up.bakery&&z<-2.7?17.45:S.up.terrace?15.05:7.45)||z<-13.6||z>12.85)return true;
+ if(S.up.drive&&x>19&&z>11.45)return true;
  if(S.up.bakery&&bakeryWalls.some(w=>x>w[0]&&x<w[2]&&z>w[1]&&z<w[3]))return true;
  if(S.up.annex&&annexWalls.some(w=>x>w[0]&&x<w[2]&&z>w[1]&&z<w[3]))return true;
  if(!S.up.annex&&x>-16.8&&x<-9.2&&z>-8.15&&z<-1.05)return true;
@@ -36,7 +37,7 @@ function blocked(x,z){
  if(S.up.fountain&&Math.hypot(x+12,z-2.5)<2.05)return true;
  if(walls.some(w=>x>w[0]&&x<w[2]&&z>w[1]&&z<w[3]))return true;
  if(!S.up.terrace&&x>7.4&&z>1&&z<6)return true;
- const obstacles=[...(S.up.takeaway?[[-16,4.45]]:[]),...(S.up.delivery?[[-16,.65]]:[]),...(S.up.recycling?[[1.7,-13.1],[2.7,-13.1]]:[]),...(S.up.bakery?bakeryObstacles:[]),[-6,-7],[-3,-7],[0,-7],[3,-7],[-7,-4],[-4,-12.6],[4,-12.6],...TP.filter((_,i)=>activeTable(i))];
+ const obstacles=[...(S.up.drive?[[22,10]]:[]),...(S.up.takeaway?[[-16,4.45]]:[]),...(S.up.delivery?[[-16,.65]]:[]),...(S.up.recycling?[[1.7,-13.1],[2.7,-13.1]]:[]),...(S.up.bakery?bakeryObstacles:[]),[-6,-7],[-3,-7],[0,-7],[3,-7],[-7,-4],[-4,-12.6],[4,-12.6],...TP.filter((_,i)=>activeTable(i))];
  return obstacles.some(o=>Math.hypot(x-o[0],z-o[1])<.9);
 }
 const newInteraction=()=>({target:null,progress:0,done:null});
@@ -76,7 +77,7 @@ function interactPlayer(index,dt,moving,show){
    hint.textContent=u[0]+' · '+padDescription(target.pad)+(ctx.progress>0?' · '+Math.round(ctx.progress*100)+' %':'');
   }
   if(target&&!target.pad){
-   const labels={takeawayHandoff:'Odovzdať objednávku so sebou',deliveryHandoff:'Odovzdať kuriérovi',doughPrep:'Príprava cesta · 2 suroviny',croissantOven:'Pečenie croissantu',tartOven:'Pečenie koláča',grill:'Gril · burger',oven:'Pec · pizza',coffee:'Kávovar',counterIn:'Odložiť hotové jedlo',counterOut:'Vyzdvihnúť jedlo',shelf:S.hold[index]==='crate'?'Vrátiť debničku':S.prepaid?'Vyzdvihnúť zaplatenú debničku':S.money<CRATE_PRICE&&canUseCredit()?'Zásoby · na faktúru':'Zásoby · '+CRATE_PRICE+' €',fridge:'Doplniť sklad',bin:'Odpad',dump:'Kontajner',breaker:S.br===2?'Opraviť istič':'Preventívna údržba'};
+   const labels={driveHandoff:'Odovzdať do auta',takeawayHandoff:'Odovzdať objednávku so sebou',deliveryHandoff:'Odovzdať kuriérovi',doughPrep:'Príprava cesta · 2 suroviny',croissantOven:'Pečenie croissantu',tartOven:'Pečenie koláča',grill:'Gril · burger',oven:'Pec · pizza',coffee:'Kávovar',counterIn:'Odložiť hotové jedlo',counterOut:'Vyzdvihnúť jedlo',shelf:S.hold[index]==='crate'?'Vrátiť debničku':S.prepaid?'Vyzdvihnúť zaplatenú debničku':S.money<CRATE_PRICE&&canUseCredit()?'Zásoby · na faktúru':'Zásoby · '+CRATE_PRICE+' €',fridge:'Doplniť sklad',bin:'Odpad',dump:'Kontajner',breaker:S.br===2?'Opraviť istič':'Preventívna údržba'};
    hint.textContent=(labels[target.id]||'Obsluha stola')+(ctx.progress>0?' · '+Math.round(ctx.progress*100)+' %':'');
   }
   if(target?.dur==='EMPTY_FIRST'&&(warnLockT-=dt)<0){say('Najprv uvoľni ruky');warnLockT=2;}

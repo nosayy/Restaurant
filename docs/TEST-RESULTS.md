@@ -22,3 +22,6 @@ Local: 20/20 Node checks passed using available Three.js 0.180.0 geometry and GP
 
 ## Blok 0.11
 54/54 lokálnych testov vrátane fyzickej výstavby a trasy k obom miestam, presného odovzdania jedla a jednorazovej odmeny, migrácie a časového limitu objednávok, produkcie bez obsadenia stola. Živý co-op a výsledný vizuál na mobile stále neoverené.
+
+## Blok 0.12
+57/57 lokálnych testov vrátane hotovej stavby a dosiahnuteľnosti chodníka, oddelenia jazdného pruhu, zakázanej obsluhy pred príchodom vozidla, jednorazového vyplatenia a obnovy odchodu, polôh vizuálneho vozidla. GPU a živé dvojzariadenie neoverené.

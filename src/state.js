@@ -27,6 +27,7 @@ const UP = {
   recycling: ['Recyklácia', 'Získava 1 € za jednotku odovzdaného odpadu', 420, 1, 16],
   takeaway: ['Výdajňa so sebou', 'Samostatné objednávky mimo stolov', 850, 1, 18],
   delivery: ['Výdajňa donášok', 'Objednávky pre kuriérov s vyšším výnosom', 1600, 1, 35],
+  drive: ['Drive-through', 'Samostatný prejazd s objednávkami z auta', 2600, 1, 50],
   brand: ['Rozvoj podniku', 'Trvalý bonus +2 € za objednávku; bez konca', 600, Infinity, 30]
 };
 const CRATE_PRICE=32;
@@ -35,14 +36,15 @@ const crateSize=s=>10+s.up.storage*8;
 const PAD_RADIUS = .87;
 const PAD_SECONDS = 1.15;
 // Build yard on the public-facing apron, all reachable before unlocking anything.
-const PADS = Object.fromEntries(Object.keys(UP).filter(k=>!['annex','parking','bakery','baker','cleaner','service','recycling','takeaway','delivery'].includes(k)).map((k,i)=>[k,[-15.6+(i%6)*2.65,9.7+Math.floor(i/6)*2.1]]));
-Object.assign(PADS,{annex:[-10.0,6.0],parking:[4.8,11.8],bakery:[6.5,-11.2],baker:[6.5,-13.1],cleaner:[.2,-11.3],service:[2.5,-10],recycling:[-2.2,-10],takeaway:[-16,7.25],delivery:[-13.6,6.8]});
-const BUILD_SECONDS={annex:18,parking:10,bakery:22,takeaway:14,delivery:18};
+const PADS = Object.fromEntries(Object.keys(UP).filter(k=>!['annex','parking','bakery','baker','cleaner','service','recycling','takeaway','delivery','drive'].includes(k)).map((k,i)=>[k,[-15.6+(i%6)*2.65,9.7+Math.floor(i/6)*2.1]]));
+Object.assign(PADS,{annex:[-10.0,6.0],parking:[4.8,11.8],bakery:[6.5,-11.2],baker:[6.5,-13.1],cleaner:[.2,-11.3],service:[2.5,-10],recycling:[-2.2,-10],takeaway:[-16,7.25],delivery:[-13.6,6.8],drive:[17.4,12.1]});
+const BUILD_SECONDS={annex:18,parking:10,bakery:22,takeaway:14,delivery:18,drive:26};
 const CHANNELS={
  takeaway:{label:'So sebou',station:'takeawayHandoff',bonus:4,wait:70,interval:18},
- delivery:{label:'Donáška',station:'deliveryHandoff',bonus:9,wait:85,interval:22}
+ delivery:{label:'Donáška',station:'deliveryHandoff',bonus:9,wait:85,interval:22},
+ drive:{label:'Drive-through',station:'driveHandoff',bonus:12,wait:75,interval:20,arrival:5,departure:5}
 };
-const freshChannel=()=>({order:null,next:6,served:0,lost:0});
+const freshChannel=()=>({order:null,next:6,served:0,lost:0,arrival:0,departure:0});
 const TABLE_LAYOUT=[
  [-4.8,1.2],[0,1.6],[4.8,1.2],[-4.8,5.1],[0,5.1],[4.8,5.1],
  [11.7,.2],[11.7,3.6],[11.7,7],
@@ -76,7 +78,7 @@ function normalizeState(raw){
  }
  for(const [k,c] of Object.entries(CHANNELS)){
   const r=raw.channels?.[k];if(!r||!s.up[k])continue;
-  const channel=s.channels[k];channel.next=num(r.next,6,0,c.interval);channel.served=integer(r.served,0);channel.lost=integer(r.lost,0);
+  const channel=s.channels[k];channel.next=num(r.next,6,0,c.interval);channel.served=integer(r.served,0);channel.lost=integer(r.lost,0);channel.arrival=num(r.arrival,0,0,c.arrival||0);channel.departure=num(r.departure,0,0,c.departure||0);
   const o=r.order;if(o&&foodUnlocked(s,o.f)&&Number.isFinite(o.wait)&&o.wait>0)channel.order={f:o.f,wait:num(o.wait,c.wait,0,c.wait),quote:integer(o.quote,PRICES[s.price]+c.bonus,1),guest:guestType(o.guest)};
  }
  s.hold=[validHold(raw.hold?.[0]),validHold(raw.hold?.[1])];
@@ -101,7 +103,7 @@ function recoverGuest(s){
 function store(save){
  try{
   if(save){
-   if(!isClient)localStorage.setItem('bistroV3',JSON.stringify({version:11,cfg,p:S}));
+   if(!isClient)localStorage.setItem('bistroV3',JSON.stringify({version:12,cfg,p:S}));
    else {const raw=JSON.parse(localStorage.getItem('bistroV3')||'{}');raw.cfg=cfg;localStorage.setItem('bistroV3',JSON.stringify(raw));}
    return true;
   }

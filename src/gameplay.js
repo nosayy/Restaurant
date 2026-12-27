@@ -3,7 +3,7 @@ const ST = {
   grill: [-6, -5.6], oven: [-3, -5.6], coffee: [0, -5.6], fridge: [3, -5.6],
   doughPrep:[11,-11.0],croissantOven:[13.8,-11.0],tartOven:[15.45,-8.5],
   counterIn: [-1, -3.15], counterOut: [-1, -.85],
-  takeawayHandoff:[-16,5.9],deliveryHandoff:[-16,2.1],
+  takeawayHandoff:[-16,5.9],deliveryHandoff:[-16,2.1],driveHandoff:[22,8.5],
   bin: [-6.1, -4.0], breaker: [6.8, -4.0], shelf: [-4, -11.3], dump: [4, -11.3]
 };
 const activeTable = i => Number.isInteger(i)&&tableEnabled(S,i);

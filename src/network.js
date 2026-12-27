@@ -39,7 +39,7 @@ function hostGame(){
  if(typeof Peer==='undefined')return say('Co-op služba nie je dostupná. Sólo funguje.');
  if(peer)return say('Pripojenie už prebieha');
  code=String(1000+Math.floor(Math.random()*9000));say('Vytváram miestnosť...');
- peer=new Peer('bistrov11-'+code);
+ peer=new Peer('bistrov12-'+code);
  peer.on('open',()=>{start();say('Kód miestnosti: '+code);});
  peer.on('error',e=>{say('Chyba spojenia: '+e.type);if(!conn){cleanPeer();code='';}});
  peer.on('connection',c=>{
@@ -61,7 +61,7 @@ function joinGame(){
  peer=new Peer();
  peer.on('error',e=>{say(e.type==='peer-unavailable'?'Miestnosť neexistuje':'Chyba: '+e.type);if(!conn){cleanPeer();code='';}});
  peer.on('open',()=>{
-  const c=peer.connect('bistrov11-'+code,{reliable:true});
+  const c=peer.connect('bistrov12-'+code,{reliable:true});
   c.on('close',()=>{if(conn===c)onLost();});
   c.on('open',()=>{conn=c;isClient=true;me=1;players[0].visible=players[1].visible=true;players[1].position.set(1.2,0,2.5);start();});
   c.on('data',d=>{

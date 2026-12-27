@@ -20,7 +20,7 @@ function boot(saved){
 }
 test('first boot renders entire scene and runs game loop without GPU',()=>{
  const {run}=boot();run('loop(16);start();loop(32);loop(48)');
- assert.equal(run('mode'),'play');assert.equal(run('tables.length'),12);assert.equal(run('padVisuals.length'),21);
+ assert.equal(run('mode'),'play');assert.equal(run('tables.length'),12);assert.equal(run('padVisuals.length'),22);
  assert.ok(run('scene.children.length')>100);
 });
 test('migration preserves existing money and upgrades and fills missing fields',()=>{
@@ -337,4 +337,27 @@ test('cook counts external orders without occupying tables or fabricating food',
  const {run}=boot();run("S.up.cook=1;S.up.delivery=1;S.channels.delivery.order={f:'burger',quote:35,wait:60,guest:'local'};cookT=10;simulate(.1)");
  assert.equal(run('S.ready[0]'),1);assert.equal(run('S.stock'),13);assert.equal(run('S.t.every(t=>t.s===0)'),true);
  run('cookT=10;simulate(.1)');assert.equal(run('S.stock'),13);
+});
+test('drive-through construction opens reachable walkway but keeps vehicle lane separate',()=>{
+ const {run}=boot();run("S.money=4000;S.rep=60;buy('drive',{x:PADS.drive[0],z:PADS.drive[1]})");
+ assert.equal(run('S.money'),1400);assert.equal(run('blocked(22,8.5)'),true);
+ run('advanceConstruction(26)');
+ assert.equal(run('S.up.drive'),1);assert.equal(run('blocked(22,8.5)'),false);assert.equal(run('blocked(22,12.5)'),true);
+ assert.equal(run('!!findWalkPath([0,9],ST.driveHandoff,.5)'),true);
+});
+test('drive-through car must arrive before service; departure persists and cannot be paid twice',()=>{
+ const g=boot();g.run("S.up.drive=1;simulateChannels(7);S.channels.drive.order.f='burger';S.channels.drive.order.quote=38;players[0].position.set(22,0,8.5);S.hold[0]='burger'");
+ assert.equal(g.run('S.channels.drive.arrival'),5);assert.equal(g.run("doAct('driveHandoff',0)"),false);
+ g.run('simulateChannels(5)');assert.equal(g.run('S.channels.drive.order.wait'),75);
+ assert.equal(g.run("doAct('driveHandoff',0)"),true);assert.equal(g.run('S.money'),158);assert.equal(g.run('S.channels.drive.departure'),5);
+ assert.equal(g.run("doAct('driveHandoff',0)"),false);
+ g.run('simulateChannels(2);store(1)');const h=boot(JSON.parse(g.storage.get('bistroV3')));
+ assert.equal(h.run('S.channels.drive.departure'),3);h.run('simulateChannels(3)');assert.equal(h.run('S.channels.drive.order'),null);assert.equal(h.run('S.money'),158);
+});
+test('drive-through car follows the actual arrival and departure phases',()=>{
+ const {run}=boot();run('S.up.drive=1;simulateChannels(7);renderDriveThrough()');
+ assert.equal(run('driveCar.visible'),true);assert.equal(run('driveCar.position.x'),27.05);
+ run('simulateChannels(5);renderDriveThrough()');assert.equal(run('driveCar.position.x'),22);assert.equal(run('driveCar.position.z'),13);
+ run('S.channels.drive.order.wait=.1;simulateChannels(.2);renderDriveThrough()');assert.equal(run('S.channels.drive.departure'),5);
+ run('simulateChannels(5);renderDriveThrough()');assert.equal(run('driveCar.visible'),false);
 });

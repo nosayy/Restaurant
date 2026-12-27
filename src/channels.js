@@ -5,23 +5,25 @@ function outstandingFood(f){return S.t.filter(t=>t.s===2&&t.f===f).length+Object
 function creditSale(amount){
  const repay=Math.min(S.debt,amount);S.debt-=repay;S.money+=amount-repay;S.revenue+=amount;S.served++;
 }
-function canHandoff(k,item){const c=S.channels[k];return !!(S.up[k]&&c?.order&&c.order.wait>0&&c.order.f===item);}
+function canHandoff(k,item){const c=S.channels[k];return !!(S.up[k]&&c?.order&&c.order.wait>0&&c.arrival<=0&&c.order.f===item);}
 function completeHandoff(k,p){
  if(p!==0&&p!==1||!canHandoff(k,S.hold[p]))return false;
  const pos=players[p].position,[x,z]=ST[CHANNELS[k].station];
  if(Math.hypot(pos.x-x,pos.z-z)>1.85)return false;
- const c=S.channels[k],o=c.order;c.order=null;c.next=CHANNELS[k].interval;c.served++;
+ const c=S.channels[k],o=c.order;c.order=null;c.next=CHANNELS[k].interval;c.arrival=0;c.departure=CHANNELS[k].departure||0;c.served++;
  S.hold[p]='';creditSale(o.quote);S.rep++;store(1);return true;
 }
 function simulateChannels(dt){
  for(const [k,def] of Object.entries(CHANNELS)){
   if(!S.up[k])continue;const c=S.channels[k];
+  if(c.departure>0){c.departure=Math.max(0,c.departure-dt);continue;}
   if(c.order){
+   if(c.arrival>0){c.arrival=Math.max(0,c.arrival-dt);continue;}
    c.order.wait-=dt;
-   if(c.order.wait<=0){c.order=null;c.lost++;S.lost++;c.next=def.interval;store(1);}
+   if(c.order.wait<=0){c.order=null;c.lost++;S.lost++;c.next=def.interval;c.departure=def.departure||0;store(1);}
   }else if((c.next-=dt)<=0){
    const q=newGuest();c.order={f:q.f,guest:q.guest,wait:def.wait,quote:PRICES[S.price]+(RECIPE_BONUS[q.f]||0)+S.up.brand*2+def.bonus};
-   c.next=0;store(1);
+   c.next=0;c.arrival=def.arrival||0;store(1);
   }
  }
 }
@@ -45,6 +47,7 @@ for(const [k,z,accent,label] of [['takeaway',4.45,'#855a35','SO SEBOU'],['delive
  channelViews[k]={guest,ask};
 }
 function renderChannels(){
+ renderDriveThrough();
  for(const [k,{guest,ask}] of Object.entries(channelViews)){
   const o=S.channels[k].order;guest.visible=!!(S.up[k]&&o);
   ask.set(o?ICONS[o.f]+' '+Math.ceil(o.wait)+'s':'');if(guest.visible)animateWalk(guest,false,false,clock);
@@ -52,6 +55,6 @@ function renderChannels(){
 }
 function channelHud(){
  return Object.entries(CHANNELS).filter(([k])=>S.up[k]&&S.channels[k].order).map(([k,c])=>{
-  const o=S.channels[k].order;return '<div class="row">'+c.label+': '+ICONS[o.f]+' '+Math.ceil(o.wait)+'s</div>';
+  const o=S.channels[k].order;return '<div class="row">'+c.label+': '+ICONS[o.f]+' '+(S.channels[k].arrival>0?'prichádza':Math.ceil(o.wait)+'s')+'</div>';
  }).join('');
 }

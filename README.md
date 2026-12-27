@@ -37,3 +37,6 @@ Zariadenia sa opotrebujú používaním; pri 25 % sa dajú preventívne servisov
 
 ## Blok 0.11 — objednávky mimo stolov
 Výdajňa so sebou (850 €, reputácia 18) a donáška (1 600 €, reputácia 35) sa stavajú na západnom dvore. Každá vytvára jednu nezávislú objednávku s časovým limitom, pevnou cenou pri prijatí a vlastným miestom odovzdania. Vyžaduje správne jedlo a fyzickú blízkosť; odmena sa započíta len raz. Kuchár aj pekár zohľadňujú tieto objednávky. Viditeľný zákazník/kuriér signalizuje aktívny výdaj. Nevyžaduje obsadenie stola.
+
+## Blok 0.12 — drive-through
+Nákup za 2 600 € (reputácia 50) na východe parkoviska otvára priľahlý pozemok a časovanú stavbu 26 s. Auto vchádza z existujúcej ulice, dorazí k okienku po 5 s, prijme správne jedlo a odchádza. Hráč stojí na oddelenom chodníku, nie v jazdnom pruhu. Aktívna objednávka, príchod a odchod sa ukladajú. Ide o herné vozidlo a vyznačenú trasu, nie plnú dopravnú simuláciu.
