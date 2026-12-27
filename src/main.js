@@ -91,6 +91,7 @@ function loop(now) {
       g.scale.set(1, Math.max(0.01, s), 1);
     }
   }
+  renderStaff();
   updateStreetScenery(dt);
   updateConstructionVisuals();
   renderPads();

@@ -20,7 +20,7 @@ function boot(saved){
 }
 test('first boot renders entire scene and runs game loop without GPU',()=>{
  const {run}=boot();run('loop(16);start();loop(32);loop(48)');
- assert.equal(run('mode'),'play');assert.equal(run('tables.length'),12);assert.equal(run('padVisuals.length'),15);
+ assert.equal(run('mode'),'play');assert.equal(run('tables.length'),12);assert.equal(run('padVisuals.length'),17);
  assert.ok(run('scene.children.length')>100);
 });
 test('migration preserves existing money and upgrades and fills missing fields',()=>{
@@ -251,4 +251,35 @@ test('bakery demand is locked before construction and AI cook does not fabricate
  run("S.up.bakery=1;S.up.cook=1;S.t[0]={s:2,f:'tart',w:60,k:1};cookT=10;simulate(.1)");
  assert.equal(run('S.ready[4]'),0);assert.equal(run('S.stock'),14);
  run("S.t[0]={s:3,f:'tart',k:1,w:0,guest:'local'};simulate(.1)");assert.equal(run('S.t[0].pay'),41);
+});
+test('baker requires a finished bakery and both employee pads are reachable',()=>{
+ const {run}=boot();run('S.money=10000;S.rep=80');
+ assert.equal(run("canBuy('baker')"),false);assert.equal(run("canBuy('cleaner')"),true);
+ run("S.up.bakery=1");assert.equal(run("buy('baker',{x:PADS.baker[0],z:PADS.baker[1]})"),true);
+ assert.equal(run('S.money'),8200);assert.equal(run('S.up.baker'),1);
+});
+test('baker physically prepares, bakes and carries one pastry to the counter without teleporting',()=>{
+ const {run}=boot();run("S.up.bakery=1;S.up.baker=1;S.t[0]={s:2,f:'tart',k:1,w:100}");
+ assert.equal(run(`(()=>{for(let i=0;i<2000&&S.ready[4]===0;i++){
+ const w=S.staff.baker,a=[w.x,w.z];simulateBaker(.05);
+ if(blocked(w.x,w.z)||Math.hypot(w.x-a[0],w.z-a[1])>.16)return false;
+ }return S.ready[4]===1;})()`),true);
+ assert.equal(run('S.stock'),12);assert.equal(run('S.staff.baker.item'),'');assert.equal(run('S.staff.baker.stage'),'idle');
+ run('for(let i=0;i<30;i++)simulateBaker(.05)');assert.equal(run('S.stock'),12);
+});
+test('baker pauses during power failure and recovered dough is not duplicated',()=>{
+ const g=boot();g.run("S.up.bakery=1;S.up.baker=1;S.t[0]={s:2,f:'croissant',k:1,w:100};for(let i=0;i<150&&!S.staff.baker.item;i++)simulateBaker(.05)");
+ assert.equal(g.run('S.staff.baker.item'),'dough');assert.equal(g.run('S.stock'),12);
+ g.run('S.br=2;for(let i=0;i<500;i++)simulateBaker(.05);store(1)');
+ assert.equal(g.run('S.ready[3]'),0);assert.equal(g.run('S.staff.baker.item'),'dough');
+ const h=boot(JSON.parse(g.storage.get('bistroV3')));assert.equal(h.run('S.dough'),1);assert.equal(h.run('S.staff.baker.item'),'');assert.equal(h.run('S.stock'),12);
+});
+test('cleaner routes to new dining room and cleans only once',()=>{
+ const {run}=boot();run("S.up.cleaner=1;S.up.annex=1;S.up.fountain=1;S.t[9]={s:5,f:'pizza',dirty:true}");
+ assert.equal(run(`(()=>{for(let i=0;i<1600&&S.t[9].s===5;i++){simulateCleaner(.05);const w=S.staff.cleaner;if(blocked(w.x,w.z))return false;}return S.t[9].s===0;})()`),true);
+ assert.equal(run('S.bin'),1);run('simulateCleaner(1)');assert.equal(run('S.bin'),1);
+});
+test('cleaner cancels if another player cleans same table first',()=>{
+ const {run}=boot();run("S.up.cleaner=1;S.t[0]={s:5,f:'pizza',dirty:true};simulateCleaner(.1);players[0].position.set(TP[0][0]+1.2,0,TP[0][1]);doAct('T0',0);simulateCleaner(.1)");
+ assert.equal(run('S.bin'),1);assert.equal(run('S.staff.cleaner.stage'),'idle');
 });

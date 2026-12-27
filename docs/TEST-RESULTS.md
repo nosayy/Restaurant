@@ -13,3 +13,6 @@ Local: 20/20 Node checks passed using available Three.js 0.180.0 geometry and GP
 
 ## Blok 0.8
 40/40 lokálnych testov vrátane úhrady a obnovy výstavby, dosiahnuteľnosti všetkých pekárenských staníc, spotreby surovín, migrácie piatich jedál, zachovania cesta a odomknutia dopytu. Node so stubom GPU; vizuál a živý co-op ešte neoverené.
+
+## Blok 0.9
+45/45 lokálnych testov vrátane nákupu zamestnancov a závislosti od pekárne, fyzického pohybu pekára, pozastavenia pri poruche, obnovy cesta, pohybu upratovača do prístavby a zrušenia súbežnej úlohy. Skutočná grafika a živé dvojzariadenie ostávajú neoverené.

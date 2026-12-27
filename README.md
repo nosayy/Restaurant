@@ -28,3 +28,6 @@ Raňajky, obed, popoludnie, večera a noc majú odlišný dopyt. Štyri typy hos
 
 ## Blok 0.8 — pekáreň
 Pekáreň za 1 350 € a reputáciu 32 sa stavia 22 sekúnd na severovýchodnej parcele. Sivý box je pri zadnom sklade. Cesto spotrebuje dve jednotky surovín a dá sa upiecť v jednej z dvoch samostatných pecí: croissant (+9 €) alebo koláč (+15 €). Pripravené jedlo sa obsluhuje existujúcim cyklom alebo odovzdá na spoločnom pulte. Nové pečivo sa objaví v dopyte až po dokončení stavby. Pôvodný kuchár pripravuje iba pôvodné jedlá.
+
+## Blok 0.9 — noví zamestnanci
+Pekár (1 800 €, reputácia 45, hotová pekáreň) chodí k pracovisku, pripraví cesto, pečie a prenesie výsledok na spoločný pult. Upratovač (1 100 €, reputácia 40) fyzicky prichádza k špinavým stolom, kontroluje stav a čistí. Obaja sa kupujú na sivých boxoch v zadnom dvore. Obsluha a hráči nemôžu získať rovnaké jedlo alebo odpad dvakrát. Po obnovení hry sa skutočne držané cesto/jedlo vráti do príslušnej zásoby. Mzdy zatiaľ nie sú zavedené.

@@ -32,10 +32,10 @@ const padVisuals=Object.entries(PADS).map(([key,[x,z]])=>{
  const stripe=box(1.94,.035,.075,new THREE.MeshStandardMaterial({color:'#b8b8b8',roughness:.7}),0,.134,.83,group,false);
  return {key,group,canvas,texture,stripe,status:''};
 });
-const padNames={tables:'STOLY',terrace:'TERASA',storage:'SKLAD',appl:'SPOTREBIČE',speed:'POHYB',waiter:'ČAŠNÍK',cook:'KUCHÁR',plants:'ZELEŇ',lights:'SVETLÁ',sign:'NÁPIS',fountain:'FONTÁNA',brand:'ROZVOJ',annex:'JEDÁLEŇ',parking:'PARKOVISKO',bakery:'PEKÁREŇ'};
+const padNames={tables:'STOLY',terrace:'TERASA',storage:'SKLAD',appl:'SPOTREBIČE',speed:'POHYB',waiter:'ČAŠNÍK',cook:'KUCHÁR',plants:'ZELEŇ',lights:'SVETLÁ',sign:'NÁPIS',fountain:'FONTÁNA',brand:'ROZVOJ',annex:'JEDÁLEŇ',parking:'PARKOVISKO',bakery:'PEKÁREŇ',baker:'PEKÁR',cleaner:'UPRATOVAČ'};
 function padDescription(k){
  const u=UP[k],level=S.up[k];
- return S.builds[k]?'Výstavba '+Math.ceil(S.builds[k])+' s':level>=u[3]?'Postavené':upLocked(k)?(k==='lights'&&!S.up.terrace?'Potrebuje terasu':'Reputácia '+u[4]):upPrice(k).toLocaleString('sk-SK')+' €';
+ return S.builds[k]?'Výstavba '+Math.ceil(S.builds[k])+' s':level>=u[3]?'Postavené':upLocked(k)?(k==='lights'&&!S.up.terrace?'Potrebuje terasu':k==='baker'&&!S.up.bakery?'Potrebuje pekáreň':'Reputácia '+u[4]):upPrice(k).toLocaleString('sk-SK')+' €';
 }
 function renderPads(){
  for(const p of padVisuals){

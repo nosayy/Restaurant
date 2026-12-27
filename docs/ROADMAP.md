@@ -71,3 +71,7 @@ Zásady: jedna súvislá mapa, žiadny prestige, rebirth, sezónny wipe ani tla�
 - 2: pekáreň na severovýchodnej parcele, sivý nákupný box, fyzická časovaná výstavba, dva recepty.
 - 9–10: prvý viacstupňový recept (cesto -> pečenie), oddelené stanice. Samostatné druhy surovín ešte nie.
 - 34: croissant a koláč v existujúcom objednávkovom systéme.
+
+## Implementácia 0.9
+- 25: pekár a upratovač, nákup priamo vo svete, časované fyzické úlohy s navigáciou a autoritatívnym stavom.
+- 27–28: prvé rozdelenie úloh podľa stanice/role (mzdy, výber smien a vlastné priradenie ešte nie).

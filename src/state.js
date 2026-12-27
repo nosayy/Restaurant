@@ -21,6 +21,8 @@ const UP = {
   annex: ['Nová jedáleň', 'Tri nové stoly v samostatnej prístavbe', 950, 1, 24],
   parking: ['Parkovisko', 'Zákazníci prichádzajú o 12 % rýchlejšie', 520, 1, 12],
   bakery: ['Pekáreň', 'Nová prístavba s prípravou cesta a dvomi pecami', 1350, 1, 32],
+  baker: ['Pekár', 'Pripravuje cesto, pečie a nosí hotové pečivo na pult', 1800, 1, 45],
+  cleaner: ['Upratovač', 'Čistí stoly po odchode zákazníkov', 1100, 1, 40],
   brand: ['Rozvoj podniku', 'Trvalý bonus +2 € za objednávku; bez konca', 600, Infinity, 30]
 };
 const CRATE_PRICE=32;
@@ -29,8 +31,8 @@ const crateSize=s=>10+s.up.storage*8;
 const PAD_RADIUS = .87;
 const PAD_SECONDS = 1.15;
 // Build yard on the public-facing apron, all reachable before unlocking anything.
-const PADS = Object.fromEntries(Object.keys(UP).filter(k=>!['annex','parking','bakery'].includes(k)).map((k,i)=>[k,[-15.6+(i%6)*2.65,9.7+Math.floor(i/6)*2.1]]));
-Object.assign(PADS,{annex:[-10.0,6.0],parking:[4.8,11.8],bakery:[6.5,-11.2]});
+const PADS = Object.fromEntries(Object.keys(UP).filter(k=>!['annex','parking','bakery','baker','cleaner'].includes(k)).map((k,i)=>[k,[-15.6+(i%6)*2.65,9.7+Math.floor(i/6)*2.1]]));
+Object.assign(PADS,{annex:[-10.0,6.0],parking:[4.8,11.8],bakery:[6.5,-11.2],baker:[6.5,-13.1],cleaner:[.2,-11.3]});
 const BUILD_SECONDS={annex:18,parking:10,bakery:22};
 const TABLE_LAYOUT=[
  [-4.8,1.2],[0,1.6],[4.8,1.2],[-4.8,5.1],[0,5.1],[4.8,5.1],
@@ -44,10 +46,11 @@ const GUESTS={local:{patience:60,tip:0},worker:{patience:45,tip:3},regular:{pati
 const QUEUE_LIMIT=3;
 const freshTable=()=>({s:0,f:'',k:0,w:0,pay:0,dirty:false,guest:'local',origin:'street'});
 const guestType=v=>Object.hasOwn(GUESTS,v)?v:'local';
+const freshWorker=(x,z)=>({x,z,rot:0,moving:false,item:'',stage:'idle',target:null,timer:0});
 const freshState=()=>({
  money:120,rep:0,stock:14,prepaid:0,debt:0,dough:0,revenue:0,spent:0,served:0,lost:0,queue:[],bin:0,br:0,price:1,time:25,day:1,
  hold:['',''],up:Object.fromEntries(Object.keys(UP).map(k=>[k,0])),
- builds:{},t:Array.from({length:TABLE_LAYOUT.length},freshTable),ready:FOOD.map(()=>0),
+ staff:{baker:freshWorker(11,-11),cleaner:freshWorker(5.7,.1)},builds:{},t:Array.from({length:TABLE_LAYOUT.length},freshTable),ready:FOOD.map(()=>0),
  ai:{wx:2,wz:-3.4,wy:0,wi:'',wmv:0,cx:-4,cz:-5,cmv:0,reserved:false}
 });
 let S=freshState(),mode='menu',isClient=false,peer=null,conn=null,code='';
@@ -71,6 +74,7 @@ function normalizeState(raw){
   if(!enabled)return freshTable();
   return {s:integer(t.s,0,0,6),f:t.f,k:num(t.k,0,0,1),w:num(t.w,0,0,120),pay:integer(t.pay,0),dirty:!!t.dirty,guest:guestType(t.guest),origin:t.origin==='queue'?'queue':'street'};
  });
+ const b=raw.staff?.baker?.item;if(b==='dough')s.dough++;else if(['croissant','tart'].includes(b))s.ready[FOOD.indexOf(b)]++;
  // Return an actually reserved waiter meal, but never synthesize old visual-only meals.
  if(raw.ai?.reserved===true&&FOOD.includes(raw.ai.wi))s.ready[FOOD.indexOf(raw.ai.wi)]++;
  return s;
@@ -82,7 +86,7 @@ function recoverGuest(s){
 function store(save){
  try{
   if(save){
-   if(!isClient)localStorage.setItem('bistroV3',JSON.stringify({version:8,cfg,p:S}));
+   if(!isClient)localStorage.setItem('bistroV3',JSON.stringify({version:9,cfg,p:S}));
    else {const raw=JSON.parse(localStorage.getItem('bistroV3')||'{}');raw.cfg=cfg;localStorage.setItem('bistroV3',JSON.stringify(raw));}
    return true;
   }
@@ -93,7 +97,7 @@ function store(save){
  }catch(e){console.warn('Uloženie sa nepodarilo',e);return false;}
 }
 const upPrice=k=>UP[k]?Math.min(Number.MAX_SAFE_INTEGER,UP[k][2]*(S.up[k]+1)):Infinity;
-const upLocked=k=>!UP[k]||S.rep<UP[k][4]||(k==='lights'&&!S.up.terrace);
+const upLocked=k=>!UP[k]||S.rep<UP[k][4]||(k==='lights'&&!S.up.terrace)||(k==='baker'&&!S.up.bakery);
 const canBuy=k=>!!UP[k]&&!S.builds[k]&&S.up[k]<UP[k][3]&&!upLocked(k)&&S.money>=upPrice(k);
 const padDistance=(k,p)=>PADS[k]?Math.hypot(p.x-PADS[k][0],p.z-PADS[k][1]):Infinity;
 function buy(k,p){

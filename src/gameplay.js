@@ -128,6 +128,7 @@ function simulate(dt) {
   } else S.ai.cmv = 0;
 
   simulateWaiter(dt);
+  simulateStaff(dt);
 }
 function dropHeld(p){
  const h=S.hold[p];if(h==='crate')S.prepaid++;else if(h==='trash')S.bin++;else if(h==='dough')S.dough++;
