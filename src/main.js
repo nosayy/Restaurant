@@ -130,9 +130,11 @@ function loop(now) {
 
   const hudText = `
     <div class="row">💶 <b>${S.money} €</b></div>
-    <div class="row">📦 ${S.stock} surovín</div>
+    <div class="row">📦 ${S.stock}/${stockCapacity(S)} surovín</div>
     <div class="row">⭐ ${S.rep} reputácia</div>
     <div class="row">🗑️ ${S.bin} odpad</div>
+    <div class="row">Obslúžené: ${S.served}</div>
+    ${S.debt?'<div class="row">Faktúra: '+S.debt+' €</div>':''}
     ${Object.keys(S.builds).length?'<div class="row">Výstavba: '+Object.keys(S.builds).length+'</div>':''}
     ${S.br ? `<div class="warn">⚠️ ${S.br === 1 ? 'Pokazený kávovar!' : 'Vyhodený istič!'}</div>` : ''}
   `;

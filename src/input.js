@@ -68,10 +68,14 @@ function interactPlayer(index,dt,moving,show){
  const ctx=interactions[index],target=selectInteraction(index);
  const completed=advanceInteraction(ctx,target,dt,moving);
  if(show){
-  const ring=$('ring'),hint=$('pad-hint');ring.style.display='none';hint.hidden=!target?.pad;
+  const ring=$('ring'),hint=$('pad-hint');ring.style.display='none';hint.hidden=!target;
   if(target?.pad){
    const u=UP[target.pad];
    hint.textContent=u[0]+' · '+padDescription(target.pad)+(ctx.progress>0?' · '+Math.round(ctx.progress*100)+' %':'');
+  }
+  if(target&&!target.pad){
+   const labels={grill:'Gril · burger',oven:'Pec · pizza',coffee:'Kávovar',counterIn:'Odložiť hotové jedlo',counterOut:'Vyzdvihnúť jedlo',shelf:S.hold[index]==='crate'?'Vrátiť debničku':S.prepaid?'Vyzdvihnúť zaplatenú debničku':S.money<CRATE_PRICE&&canUseCredit()?'Zásoby · na faktúru':'Zásoby · '+CRATE_PRICE+' €',fridge:'Doplniť sklad',bin:'Odpad',dump:'Kontajner',breaker:'Opraviť istič'};
+   hint.textContent=(labels[target.id]||'Obsluha stola')+(ctx.progress>0?' · '+Math.round(ctx.progress*100)+' %':'');
   }
   if(target?.dur==='EMPTY_FIRST'&&(warnLockT-=dt)<0){say('Najprv uvoľni ruky');warnLockT=2;}
   if(target&&!target.pad&&ctx.progress>0){

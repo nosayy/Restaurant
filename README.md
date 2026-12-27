@@ -19,3 +19,6 @@ Ide o samostatné klasické JS skripty so zdieľaným kontextom, bez komplikáci
 
 ## Blok 0.5 — nové pozemky
 Jedáleň (950 €, reputácia 24) pridá tri funkčné stoly na západnom pozemku. Parkovisko (520 €, reputácia 12) skráti interval príchodu hostí o 12 %. Sivé plochy pri pozemkoch spustia výstavbu (18/10 s herného času). Rozostavaná stavba sa ukladá, ďalší nákup sa zablokuje. Staré uloženia z deviatich stolov sa doplnia na dvanásť bez straty dát. Co-op vyžaduje rovnakú verziu hry u oboch hráčov.
+
+## Blok 0.6 — zásobovanie a obsluha
+Debnička stojí 32 €, kapacita skladu je 34 + 20 za úroveň skladu, veľkosť dodávky je 10 + 8 za úroveň. Zaplatená debnička sa pri vrátení, zahodení alebo odpojení hosťa uloží ako predplatená. Pri nulových zásobách a nedostatku peňazí možno čerpať dodávateľský úver, ktorý sa splatí z ďalších tržieb. Výdajný pult umožňuje odložiť hotové jedlo z kuchynskej strany a vyzdvihnúť ho zo strany jedálne. Čašník prenáša len skutočne pripravené jedlo, pri zrušení objednávky alebo načítaní ho vráti do zásoby. Trasy zohľadňujú kolízie aj novú jedáleň.

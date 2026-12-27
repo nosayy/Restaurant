@@ -150,3 +150,6 @@ for(const x of [-7.1,7.1]){
  for(const d of [-.21,.2])ball(.32,mat('#4f7852',.9),x+d,.75,8.85,scene,false);
 }
 box(9.4,.05,4.0,mat('#c5b7a3',.9),-11.05,.012,10.6,scene,false);
+
+makeSprite('DODÁVKY · 32 €',2.8,scene,-4,2.7,-12.6);
+makeSprite('VÝDAJ JEDÁL',2.6,scene,-1,2.05,-2);

@@ -56,3 +56,8 @@ Zásady: jedna súvislá mapa, žiadny prestige, rebirth, sezónny wipe ani tla�
 - 1: západná jedáleň s tromi obsluhovanými stolmi, fyzická výstavba, trvalé uloženie.
 - 38: prvé rozšírenie infraštruktúry — samostatná plocha parkoviska s vplyvom na dopyt. Autá a doprava ešte nie.
 - Ďalšie body ostávajú plánom.
+
+## Implementácia 0.6
+- 12–13: platené dodávky a limit skladu; ochrana proti trvalému bankrotu.
+- 29–30: bezpečné odovzdávanie pripravených jedál cez existujúci výdajný pult.
+- Stabilita personálu: čašník používa prekážkovú navigáciu, účtuje jedno jedlo len raz a vráti ho pri zrušení.

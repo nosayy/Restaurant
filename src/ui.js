@@ -53,5 +53,5 @@ $('emo').onclick = () => { emoT = 2.4; beep(1180, 0.14); };
 $('drop').onclick = () => {
   if (!S.hold[me]) return;
   beep(360, 0.1);
-  if(isClient)sendPeer({drop:1});else {S.hold[me]='';store(1);}
+  if(isClient)sendPeer({drop:1});else dropHeld(me);
 };

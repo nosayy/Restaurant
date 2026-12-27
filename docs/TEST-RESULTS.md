@@ -4,3 +4,6 @@ Local: 20/20 Node checks passed using available Three.js 0.180.0 geometry and GP
 
 ## Blok 0.5
 24/24 lokálnych testov vrátane ceny a jednorazového odpočtu, obnovy rozostavanej stavby, dverí a dosiahnuteľnosti všetkých troch nových stolov po mape, migrácie deviatich stolov. Rozšírenia: jedáleň a parkovisko. GPU a živé dvojzariadenie neoverené; Node s dostupnou Three.js 0.180.0.
+
+## Blok 0.6
+30/30 lokálnych testov. Pridané: platené dodávky, limit skladu, výdaj medzi hráčmi, bezpečná rezervácia jedla čašníkom, obnovenie po zrušení/uložení, trasy všetkých 12 stolov, simulovaná obsluha v západnej jedálni, záchrana zadlženého bistra bez resetu. Node Three.js 0.180.0 so stubom GPU; živý multiplayer a výkon na mobile neoverené.

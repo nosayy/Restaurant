@@ -151,3 +151,46 @@ test('old nine-table save preserves money, upgrades and table data after map exp
  const {run}=boot({p:{money:900,up:{terrace:1},t:Array.from({length:9},()=>({s:2,f:'coffee',w:40}))}});
  assert.equal(run('S.t.length'),12);assert.equal(run('S.t[8].s'),2);assert.equal(run('S.t[9].s'),0);assert.equal(run('S.money'),900);
 });
+
+test('supplier charges once, crate returns are prepaid and inventory cannot exceed capacity',()=>{
+ const {run}=boot();run("players[0].position.set(-4,0,-11.3)");
+ assert.equal(run("doAct('shelf',0)"),true);assert.equal(run('S.money'),88);assert.equal(run('S.hold[0]'),'crate');
+ assert.equal(run("doAct('shelf',0)"),true);assert.equal(run('S.prepaid'),1);
+ assert.equal(run("doAct('shelf',0)"),true);assert.equal(run('S.money'),88);assert.equal(run('S.prepaid'),0);
+ run('players[0].position.set(3,0,-5.6);S.stock=30');
+ assert.equal(run("doAct('fridge',0)"),false);
+ run('S.stock=14');assert.equal(run("doAct('fridge',0)"),true);assert.equal(run('S.stock'),24);
+});
+test('prepared meals are handed off at the counter without creating or losing stock',()=>{
+ const {run}=boot();run("players[0].position.set(-6,0,-5.6);doAct('grill',0);players[0].position.set(-1,0,-3.15)");
+ assert.equal(run("doAct('counterIn',0)"),true);assert.equal(run('S.ready[0]'),1);assert.equal(run('S.hold[0]'),'');
+ run('players[1].position.set(-1,0,-.85)');assert.equal(run("doAct('counterOut',1)"),true);
+ assert.equal(run('S.ready[0]'),0);assert.equal(run('S.hold[1]'),'burger');assert.equal(run('S.stock'),13);
+});
+test('route planner finds collision-free paths from kitchen to all twelve table areas',()=>{
+ const {run}=boot();run('S.up.annex=1;S.up.terrace=1;S.up.tables=3;S.up.fountain=1');
+ assert.equal(run(`(()=>{
+  const a=[2,-3.4],b=ST.counterOut,first=findWalkPath(a,b,.48);
+  if(!first||!first.every((p,i)=>walkLine(i?first[i-1]:a,p)))return false;
+  return TP.every(g=>{const route=findWalkPath(b,g,1.45);return route&&route.every((p,i)=>walkLine(i?route[i-1]:b,p));});
+ })()`),true);
+});
+test('waiter reserves one real meal, reaches annex table, never walks through collision',()=>{
+ const {run}=boot();run("S.up.annex=1;S.up.waiter=1;S.up.fountain=1;S.ready[0]=1;S.t[9]={s:2,f:'burger',k:1,w:60,pay:0}");
+ assert.equal(run(`(()=>{for(let i=0;i<2000&&S.t[9].s===2;i++){simulateWaiter(.05);if(blocked(S.ai.wx,S.ai.wz))return false;}return S.t[9].s===3;})()`),true);
+ assert.equal(run('S.ready[0]'),0);assert.equal(run('S.stock'),14);assert.equal(run('S.ai.reserved'),false);
+});
+test('reserved waiter meal is restored after cancellation or save reload exactly once',()=>{
+ const g=boot();g.run("S.up.waiter=1;S.ready[0]=1;S.t[0]={s:2,f:'burger',k:1,w:60,pay:0};for(let i=0;i<500&&!S.ai.reserved;i++)simulateWaiter(.05);store(1)");
+ assert.equal(g.run('S.ai.reserved'),true);assert.equal(g.run('S.ready[0]'),0);
+ const h=boot(JSON.parse(g.storage.get('bistroV3')));assert.equal(h.run('S.ready[0]'),1);assert.equal(h.run('S.ai.reserved'),false);
+ g.run('S.t[0].s=0;simulateWaiter(.05)');assert.equal(g.run('S.ready[0]'),1);g.run('simulateWaiter(.05)');assert.equal(g.run('S.ready[0]'),1);
+});
+test('bankruptcy cannot permanently lock the restaurant; supplier credit is repaid from sales',()=>{
+ const {run}=boot();run("S.money=0;S.stock=0;players[0].position.set(-4,0,-11.3)");
+ assert.equal(run("doAct('shelf',0)"),true);assert.equal(run('S.debt'),32);assert.equal(run('S.money'),0);
+ assert.equal(run("getAction('shelf','')"),undefined);
+ run("players[0].position.set(3,0,-5.6);doAct('fridge',0);players[0].position.set(TP[0][0]+1.2,0,TP[0][1]);S.t[0]={s:4,f:'coffee',k:1,w:0,pay:26};simulate(.1)");
+ assert.equal(run('S.debt'),6);assert.equal(run('S.money'),0);assert.equal(run('S.revenue'),26);assert.equal(run('S.served'),1);
+ run("S.t[0]={s:4,f:'coffee',k:1,w:0,pay:26};simulate(.1)");assert.equal(run('S.debt'),0);assert.equal(run('S.money'),20);assert.equal(run('S.served'),2);
+});

@@ -20,6 +20,9 @@ const UP = {
   parking: ['Parkovisko', 'Zákazníci prichádzajú o 12 % rýchlejšie', 520, 1, 12],
   brand: ['Rozvoj podniku', 'Trvalý bonus +2 € za objednávku; bez konca', 600, Infinity, 30]
 };
+const CRATE_PRICE=32;
+const stockCapacity=s=>34+s.up.storage*20;
+const crateSize=s=>10+s.up.storage*8;
 const PAD_RADIUS = .87;
 const PAD_SECONDS = 1.15;
 // Build yard on the public-facing apron, all reachable before unlocking anything.
@@ -36,10 +39,10 @@ const DEFAULT_CFG = {name:'Kuchár',color:0,sound:1,shadow:1};
 let cfg = {...DEFAULT_CFG};
 const freshTable=()=>({s:0,f:'',k:0,w:0,pay:0,dirty:false});
 const freshState=()=>({
- money:120,rep:0,stock:14,bin:0,br:0,price:1,time:25,day:1,
+ money:120,rep:0,stock:14,prepaid:0,debt:0,revenue:0,spent:0,served:0,bin:0,br:0,price:1,time:25,day:1,
  hold:['',''],up:Object.fromEntries(Object.keys(UP).map(k=>[k,0])),
  builds:{},t:Array.from({length:TABLE_LAYOUT.length},freshTable),ready:[0,0,0],
- ai:{wx:2,wz:-3.4,wy:0,wi:'',wmv:0,cx:-4,cz:-5,cmv:0}
+ ai:{wx:2,wz:-3.4,wy:0,wi:'',wmv:0,cx:-4,cz:-5,cmv:0,reserved:false}
 });
 let S=freshState(),mode='menu',isClient=false,peer=null,conn=null,code='';
 const num=(v,d,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isFinite(v)?Math.max(min,Math.min(max,v)):d;
@@ -47,7 +50,7 @@ const integer=(v,d,min=0,max=Number.MAX_SAFE_INTEGER)=>Math.floor(num(v,d,min,ma
 const validHold=v=>['',...FOOD,'crate','trash'].includes(v)?v:'';
 function normalizeState(raw){
  const s=freshState();if(!raw||typeof raw!=='object')return s;
- for(const k of ['money','rep','stock','bin','day'])s[k]=integer(raw[k],s[k],k==='day'?1:0);
+ for(const k of ['money','rep','stock','bin','day','prepaid','debt','revenue','spent','served'])s[k]=integer(raw[k],s[k],k==='day'?1:0);
  s.br=integer(raw.br,0,0,2);s.price=integer(raw.price,1,0,2);s.time=num(raw.time,25,0,239.999);
  for(const k of Object.keys(UP))s.up[k]=integer(raw.up?.[k],0,0,UP[k][3]===Infinity?Math.floor(Number.MAX_SAFE_INTEGER/600):UP[k][3]);
  for(const [k,duration] of Object.entries(BUILD_SECONDS)){
@@ -61,12 +64,13 @@ function normalizeState(raw){
   if(!enabled)return freshTable();
   return {s:integer(t.s,0,0,6),f:t.f,k:num(t.k,0,0,1),w:num(t.w,0,0,120),pay:integer(t.pay,0),dirty:!!t.dirty};
  });
- // AI jobs are restarted from a safe position after reload, without consuming food.
+ // Return an actually reserved waiter meal, but never synthesize old visual-only meals.
+ if(raw.ai?.reserved===true&&FOOD.includes(raw.ai.wi))s.ready[FOOD.indexOf(raw.ai.wi)]++;
  return s;
 }
 function recoverGuest(s){
  const item=s.hold[1];if(FOOD.includes(item))s.ready[FOOD.indexOf(item)]++;
- if(item==='trash')s.bin++;s.hold[1]='';
+ if(item==='trash')s.bin++;if(item==='crate')s.prepaid++;s.hold[1]='';
 }
 function store(save){
  try{
@@ -87,7 +91,7 @@ const canBuy=k=>!!UP[k]&&!S.builds[k]&&S.up[k]<UP[k][3]&&!upLocked(k)&&S.money>=
 const padDistance=(k,p)=>PADS[k]?Math.hypot(p.x-PADS[k][0],p.z-PADS[k][1]):Infinity;
 function buy(k,p){
  if(!p||padDistance(k,p)>PAD_RADIUS+.08||!canBuy(k))return false;
- S.money-=upPrice(k);
+ const price=upPrice(k);S.money-=price;S.spent+=price;
  if(BUILD_SECONDS[k])S.builds[k]=BUILD_SECONDS[k];else S.up[k]++;
  if(k==='fountain')S.rep+=10;
  store(1);return true;
