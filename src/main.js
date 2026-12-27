@@ -91,6 +91,7 @@ function loop(now) {
       g.scale.set(1, Math.max(0.01, s), 1);
     }
   }
+  updateConstructionVisuals();
   renderPads();
   terraceDoor.visible = !S.up.terrace;
   van.position.x += ((S.stock < 6 ? -6.2 : -14.0) - van.position.x) * dt * 1.8;
@@ -132,6 +133,7 @@ function loop(now) {
     <div class="row">📦 ${S.stock} surovín</div>
     <div class="row">⭐ ${S.rep} reputácia</div>
     <div class="row">🗑️ ${S.bin} odpad</div>
+    ${Object.keys(S.builds).length?'<div class="row">Výstavba: '+Object.keys(S.builds).length+'</div>':''}
     ${S.br ? `<div class="warn">⚠️ ${S.br === 1 ? 'Pokazený kávovar!' : 'Vyhodený istič!'}</div>` : ''}
   `;
   if(hudText!==previousHud){$('hud').innerHTML=hudText;previousHud=hudText;}

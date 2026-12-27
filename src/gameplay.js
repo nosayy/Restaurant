@@ -3,8 +3,8 @@ const ST = {
   grill: [-6, -5.6], oven: [-3, -5.6], coffee: [0, -5.6], fridge: [3, -5.6],
   bin: [-6.1, -4.0], breaker: [6.8, -4.0], shelf: [-4, -11.3], dump: [4, -11.3]
 };
-const activeTable = i => Number.isInteger(i)&&i>=0&&i<S.t.length&&(i<3+S.up.tables||(i>5&&!!S.up.terrace));
-const tableId=id=>typeof id==='string'&&/^T[0-8]$/.test(id)?+id.slice(1):-1;
+const activeTable = i => Number.isInteger(i)&&tableEnabled(S,i);
+const tableId=id=>typeof id==='string'&&/^T(?:[0-9]|1[01])$/.test(id)?+id.slice(1):-1;
 function actionPosition(id){const i=tableId(id);return i>=0&&activeTable(i)?TP[i]:Object.hasOwn(ST,id)?ST[id]:null;}
 
 function getAction(id, h) {
@@ -64,6 +64,7 @@ function doAct(id, p) {
 
 let spawnT = 2, breakT = 65, cookT = 0, aiState = 'idle', aiTimer = 0, aiTarget = -1;
 function simulate(dt) {
+  advanceConstruction(dt);
   S.time += dt;if(S.time>=240){S.time-=240;S.day++;store(1);}
   const night = S.time > 140;
 
@@ -73,12 +74,12 @@ function simulate(dt) {
       const idx = free[Math.floor(Math.random() * free.length)];
       Object.assign(S.t[idx], { ...freshTable(),s: 1, f: FOOD[Math.floor(Math.random() * 3)] });
     }
-    spawnT = 6.8 * [0.72, 1.0, 1.4][S.price] * (S.up.sign ? 0.68 : 1.0);
+    spawnT = 6.8 * [0.72, 1.0, 1.4][S.price] * (S.up.sign ? 0.68 : 1.0) * (S.up.parking ? .88 : 1);
   }
 
   S.t.forEach((t, i) => {
     if (t.s === 1) {
-      t.k += dt / 4.8;
+      t.k += dt / (i>=9?9.5:4.8);
       if (t.k >= 1) { t.s = 2; t.w = 60 + (night && S.up.lights ? 30 : 0); }
     } else if (t.s === 2) {
       t.w -= dt;
@@ -91,7 +92,7 @@ function simulate(dt) {
         S.money += t.pay; t.pay=0; t.s=6;t.k=0;t.dirty=true;store(1);
       }
     } else if (t.s === 6) {
-      t.k += dt / 3.2;
+      t.k += dt / (i>=9?7:3.2);
       if (t.k >= 1) { if(t.dirty){t.s=5;t.k=0;}else Object.assign(t,freshTable()); }
     }
   });

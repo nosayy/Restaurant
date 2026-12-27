@@ -86,11 +86,7 @@ function makeChair(parent, x, z, rotY) {
   return c;
 }
 
-const TP = [
-  [-4.8, 1.2], [0, 1.6], [4.8, 1.2],
-  [-4.8, 5.1], [0, 5.1], [4.8, 5.1],
-  [11.7, 0.2], [11.7, 3.6], [11.7, 7.0]
-];
+const TP = TABLE_LAYOUT;
 
 const tables = TP.map(([x, z], i) => {
   const g = grp(x, z);

@@ -133,7 +133,7 @@ function addTree(x, z, s = 1) {
   ball(0.8 * s, mat('#599e53', 0.88), 0.55 * s, 2.6 * s, 0.35 * s, t);
   ball(0.75 * s, mat('#3b753d', 0.88), -0.5 * s, 2.5 * s, -0.3 * s, t);
 }
-[[-15, -6, 1.1], [-12, -16, 1.0], [12.5, -15, 1.2], [17, -9, 1.1], [21, 2, 1.0], [-20, 4, 1.2]].forEach(a => addTree(...a));
+[[-20, -6, 1.1], [-12, -16, 1.0], [12.5, -15, 1.2], [17, -9, 1.1], [21, 2, 1.0], [-20, 4, 1.2]].forEach(a => addTree(...a));
 for (let x = -18; x <= 20; x += 2.2) box(2.1, 0.9, 0.8, mat('#3f7841', 0.9), x, 0.45, -16.5);
 
 // Architectural finish: clear cutaway interior, timber trims, glazing and entrance plinth.

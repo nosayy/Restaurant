@@ -16,19 +16,29 @@ const UP = {
   lights:   ['Svetelné reťaze', 'Hostia večer dlhšie vydržia čakať', 170, 1, 0],
   sign:     ['Strešný nápis', 'Rýchlejší príchod zákazníkov', 210, 1, 0],
   fountain: ['Fontánka na dvore', 'Okamžite +10 reputácie', 280, 1, 0],
+  annex: ['Nová jedáleň', 'Tri nové stoly v samostatnej prístavbe', 950, 1, 24],
+  parking: ['Parkovisko', 'Zákazníci prichádzajú o 12 % rýchlejšie', 520, 1, 12],
   brand: ['Rozvoj podniku', 'Trvalý bonus +2 € za objednávku; bez konca', 600, Infinity, 30]
 };
 const PAD_RADIUS = .87;
 const PAD_SECONDS = 1.15;
 // Build yard on the public-facing apron, all reachable before unlocking anything.
-const PADS = Object.fromEntries(Object.keys(UP).map((k,i)=>[k,[-15.6+(i%6)*2.65,9.7+Math.floor(i/6)*2.1]]));
+const PADS = Object.fromEntries(Object.keys(UP).filter(k=>!['annex','parking'].includes(k)).map((k,i)=>[k,[-15.6+(i%6)*2.65,9.7+Math.floor(i/6)*2.1]]));
+Object.assign(PADS,{annex:[-10.0,6.0],parking:[4.8,11.8]});
+const BUILD_SECONDS={annex:18,parking:10};
+const TABLE_LAYOUT=[
+ [-4.8,1.2],[0,1.6],[4.8,1.2],[-4.8,5.1],[0,5.1],[4.8,5.1],
+ [11.7,.2],[11.7,3.6],[11.7,7],
+ [-14.8,-5.7],[-11.2,-5.7],[-13,-2.8]
+];
+const tableEnabled=(s,i)=>i>=0&&i<TABLE_LAYOUT.length&&(i<6?i<3+s.up.tables:i<9?!!s.up.terrace:!!s.up.annex);
 const DEFAULT_CFG = {name:'Kuchár',color:0,sound:1,shadow:1};
 let cfg = {...DEFAULT_CFG};
 const freshTable=()=>({s:0,f:'',k:0,w:0,pay:0,dirty:false});
 const freshState=()=>({
  money:120,rep:0,stock:14,bin:0,br:0,price:1,time:25,day:1,
  hold:['',''],up:Object.fromEntries(Object.keys(UP).map(k=>[k,0])),
- t:Array.from({length:9},freshTable),ready:[0,0,0],
+ builds:{},t:Array.from({length:TABLE_LAYOUT.length},freshTable),ready:[0,0,0],
  ai:{wx:2,wz:-3.4,wy:0,wi:'',wmv:0,cx:-4,cz:-5,cmv:0}
 });
 let S=freshState(),mode='menu',isClient=false,peer=null,conn=null,code='';
@@ -40,11 +50,14 @@ function normalizeState(raw){
  for(const k of ['money','rep','stock','bin','day'])s[k]=integer(raw[k],s[k],k==='day'?1:0);
  s.br=integer(raw.br,0,0,2);s.price=integer(raw.price,1,0,2);s.time=num(raw.time,25,0,239.999);
  for(const k of Object.keys(UP))s.up[k]=integer(raw.up?.[k],0,0,UP[k][3]===Infinity?Math.floor(Number.MAX_SAFE_INTEGER/600):UP[k][3]);
+ for(const [k,duration] of Object.entries(BUILD_SECONDS)){
+  if(!s.up[k]&&Number.isFinite(raw.builds?.[k])&&raw.builds[k]>0)s.builds[k]=num(raw.builds[k],duration,.01,duration);
+ }
  s.hold=[validHold(raw.hold?.[0]),validHold(raw.hold?.[1])];
  s.ready=FOOD.map((_,i)=>integer(raw.ready?.[i],0));
  s.t=s.t.map((_,i)=>{
   const t=raw.t?.[i];if(!t||!FOOD.includes(t.f))return freshTable();
-  const enabled=i<3+s.up.tables||(i>5&&s.up.terrace);
+  const enabled=tableEnabled(s,i);
   if(!enabled)return freshTable();
   return {s:integer(t.s,0,0,6),f:t.f,k:num(t.k,0,0,1),w:num(t.w,0,0,120),pay:integer(t.pay,0),dirty:!!t.dirty};
  });
@@ -58,7 +71,7 @@ function recoverGuest(s){
 function store(save){
  try{
   if(save){
-   if(!isClient)localStorage.setItem('bistroV3',JSON.stringify({version:4,cfg,p:S}));
+   if(!isClient)localStorage.setItem('bistroV3',JSON.stringify({version:5,cfg,p:S}));
    else {const raw=JSON.parse(localStorage.getItem('bistroV3')||'{}');raw.cfg=cfg;localStorage.setItem('bistroV3',JSON.stringify(raw));}
    return true;
   }
@@ -70,12 +83,22 @@ function store(save){
 }
 const upPrice=k=>UP[k]?Math.min(Number.MAX_SAFE_INTEGER,UP[k][2]*(S.up[k]+1)):Infinity;
 const upLocked=k=>!UP[k]||S.rep<UP[k][4]||(k==='lights'&&!S.up.terrace);
-const canBuy=k=>!!UP[k]&&S.up[k]<UP[k][3]&&!upLocked(k)&&S.money>=upPrice(k);
+const canBuy=k=>!!UP[k]&&!S.builds[k]&&S.up[k]<UP[k][3]&&!upLocked(k)&&S.money>=upPrice(k);
 const padDistance=(k,p)=>PADS[k]?Math.hypot(p.x-PADS[k][0],p.z-PADS[k][1]):Infinity;
 function buy(k,p){
  if(!p||padDistance(k,p)>PAD_RADIUS+.08||!canBuy(k))return false;
- S.money-=upPrice(k);S.up[k]++;
+ S.money-=upPrice(k);
+ if(BUILD_SECONDS[k])S.builds[k]=BUILD_SECONDS[k];else S.up[k]++;
  if(k==='fountain')S.rep+=10;
  store(1);return true;
+}
+function advanceConstruction(dt){
+ let changed=false;
+ for(const k of Object.keys(BUILD_SECONDS)){
+  if(!S.builds[k])continue;
+  S.builds[k]=Math.max(0,S.builds[k]-dt);
+  if(S.builds[k]===0){delete S.builds[k];S.up[k]=1;changed=true;}
+ }
+ if(changed)store(1);
 }
 store(0);

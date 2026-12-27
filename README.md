@@ -16,3 +16,6 @@ Ide o samostatné klasické JS skripty so zdieľaným kontextom, bez komplikáci
 [40 nápadov a roadmapa](docs/ROADMAP.md). Prvý blok opravuje potvrdené zdrojové chyby v polohe zákazníkov, objednávkach, ukladaní, interakciách a nákupoch. Progres zo starého kľúča `bistroV3` sa migruje na rovnakom origin; prechod zo súboru na inú doménu automaticky nepresunie údaje prehliadača. Žiadny reset v UI. Po dosiahnutí jednorazových upgradov funguje opakovaný trvalý rozvoj podniku.
 ## Testy
 `npm install --ignore-scripts` a `npm test`. Node testuje herné pravidlá, reálne objekty Three.js so stubom GPU rendereru, nie fyzický WebGL výkon alebo živé PeerJS spojenie.
+
+## Blok 0.5 — nové pozemky
+Jedáleň (950 €, reputácia 24) pridá tri funkčné stoly na západnom pozemku. Parkovisko (520 €, reputácia 12) skráti interval príchodu hostí o 12 %. Sivé plochy pri pozemkoch spustia výstavbu (18/10 s herného času). Rozostavaná stavba sa ukladá, ďalší nákup sa zablokuje. Staré uloženia z deviatich stolov sa doplnia na dvanásť bez straty dát. Co-op vyžaduje rovnakú verziu hry u oboch hráčov.

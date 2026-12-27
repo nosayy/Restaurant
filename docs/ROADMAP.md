@@ -51,3 +51,8 @@ Zásady: jedna súvislá mapa, žiadny prestige, rebirth, sezónny wipe ani tla�
 2. Suroviny, stanice, ekonomika, zákazníci — manuálny cyklus zábavný pred automatizáciou.
 3. Fyzické prístavby a rozšírenia existujúcej mapy, potom personál.
 4. Dlhodobé projekty, vizuál, optimalizácia, trvalý online svet bez resetu.
+
+## Implementácia 0.5
+- 1: západná jedáleň s tromi obsluhovanými stolmi, fyzická výstavba, trvalé uloženie.
+- 38: prvé rozšírenie infraštruktúry — samostatná plocha parkoviska s vplyvom na dopyt. Autá a doprava ešte nie.
+- Ďalšie body ostávajú plánom.

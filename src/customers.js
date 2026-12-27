@@ -1,7 +1,11 @@
 // Distance-parameterized paths use the actual entrances and table world coordinates.
 function customerPath(tableIdx){
  const [x,z]=TP[tableIdx],seat=[x,z-1.12],path=[[-4.5,11.2],[0,9.3],[0,7.5]];
- if(tableIdx>5)path.push([2.4,6.8],[6.5,3.5],[8.7,3.5],[10.1,z-1.12],seat);
+ if(tableIdx>=9){
+  path.splice(1);path.push([-9.7,9.3],[-9.7,-.15],[-13,-.15],[-13,-1.7]);
+  const aisle=tableIdx===9?-16:tableIdx===10?-10:-15.2;
+  path.push([aisle,-1.7],[aisle,z-1.12],seat);
+ } else if(tableIdx>5)path.push([2.4,6.8],[6.5,3.5],[8.7,3.5],[10.1,z-1.12],seat);
  else {
   const aisle=x<0?-2.4:x>0?2.4:1.75;
   path.push([aisle,6.8],[aisle,z-1.12],seat);

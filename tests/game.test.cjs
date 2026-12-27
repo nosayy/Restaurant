@@ -20,7 +20,7 @@ function boot(saved){
 }
 test('first boot renders entire scene and runs game loop without GPU',()=>{
  const {run}=boot();run('loop(16);start();loop(32);loop(48)');
- assert.equal(run('mode'),'play');assert.equal(run('tables.length'),9);assert.equal(run('padVisuals.length'),12);
+ assert.equal(run('mode'),'play');assert.equal(run('tables.length'),12);assert.equal(run('padVisuals.length'),14);
  assert.ok(run('scene.children.length')>100);
 });
 test('migration preserves existing money and upgrades and fills missing fields',()=>{
@@ -80,7 +80,7 @@ test('station actions require proximity and preserve stock on invalid request',(
  assert.equal(run("doAct('grill',0)"),false);assert.equal(run('S.stock'),13);
 });
 test('customer starts at entrance walkway and ends at each unique table in world coordinates',()=>{
- const {run}=boot();for(let i=0;i<9;i++){
+ const {run}=boot();for(let i=0;i<12;i++){
   assert.equal(run(`customerPos(${i},0).x`),-4.5);
   assert.equal(run(`Math.abs(customerPos(${i},1).x-TP[${i}][0])<1e-8`),true);
   assert.equal(run(`Math.abs(customerPos(${i},1).z-(TP[${i}][1]-1.12))<1e-8`),true);
@@ -112,4 +112,42 @@ test('guest local settings cannot overwrite saved restaurant',()=>{
 test('no prestige, reset or shop purchase button in interface',()=>{
  const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),ui=fs.readFileSync(path.join(root,'src/ui.js'),'utf8');
  assert.doesNotMatch(html,/data-p="shop"/);assert.doesNotMatch(ui,/id="rs"|Postup vymazaný|openShop|\.send\(\{ buy/);
+});
+
+test('construction charges once, persists queue and completes without another charge',()=>{
+ const g=boot();g.run("S.money=2000;S.rep=30");
+ assert.equal(g.run("buy('annex',{x:PADS.annex[0],z:PADS.annex[1]})"),true);
+ assert.equal(g.run('S.money'),1050);assert.equal(g.run('S.up.annex'),0);assert.equal(g.run('activeTable(9)'),false);
+ assert.equal(g.run("buy('annex',{x:PADS.annex[0],z:PADS.annex[1]})"),false);
+ g.run('advanceConstruction(7);store(1)');
+ const h=boot(JSON.parse(g.storage.get('bistroV3')));
+ assert.equal(h.run('S.builds.annex'),11);
+ h.run('advanceConstruction(11);loop(16)');
+ assert.equal(h.run('S.up.annex'),1);assert.equal(h.run('activeTable(11)'),true);assert.equal(h.run('G.annex.visible'),true);assert.equal(h.run('S.money'),1050);
+});
+test('new plots require reputation and stay locked until construction completes',()=>{
+ const {run}=boot();run('S.money=10000;S.rep=10');
+ assert.equal(run("canBuy('parking')"),false);
+ run("S.rep=30;buy('parking',{x:PADS.parking[0],z:PADS.parking[1]});advanceConstruction(9)");
+ assert.equal(run('S.up.parking'),0);assert.equal(run("canBuy('parking')"),false);
+ run('advanceConstruction(1)');assert.equal(run('S.up.parking'),1);
+});
+test('annex has accessible door and all three tables are reachable from bistro entrance',()=>{
+ const {run}=boot();run('S.up.annex=1;S.up.fountain=1;S.up.tables=3');
+ assert.equal(run('blocked(-13,-1)'),false);
+ assert.equal(run('blocked(-16.9,-4)'),true);
+ assert.equal(run('blocked(-12,2.5)'),true);
+ assert.equal(run(`(()=>{
+ const start=[0,9],queue=[start],seen=new Set(['0,9']),step=.5;
+ for(let i=0;i<queue.length;i++){
+  const [x,z]=queue[i];for(const [dx,dz] of [[step,0],[-step,0],[0,step],[0,-step]]){
+   const a=x+dx,b=z+dz,k=a+','+b;if(!seen.has(k)&&!blocked(a,b)){seen.add(k);queue.push([a,b]);}
+  }
+ }
+ return TP.slice(9).every(([x,z])=>queue.some(([a,b])=>Math.hypot(a-x,b-z)<1.65));
+ })()`),true);
+});
+test('old nine-table save preserves money, upgrades and table data after map expansion',()=>{
+ const {run}=boot({p:{money:900,up:{terrace:1},t:Array.from({length:9},()=>({s:2,f:'coffee',w:40}))}});
+ assert.equal(run('S.t.length'),12);assert.equal(run('S.t[8].s'),2);assert.equal(run('S.t[9].s'),0);assert.equal(run('S.money'),900);
 });

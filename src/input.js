@@ -28,7 +28,10 @@ document.addEventListener('keydown',e=>{if(mode==='play'&&$('menu').hidden&&/^(K
 document.addEventListener('keyup',e=>heldKeys.delete(e.code));
 renderer.domElement.addEventListener('contextmenu',e=>e.preventDefault());
 function blocked(x,z){
- if(!Number.isFinite(x)||!Number.isFinite(z)||x<-17.2||x>(S.up.terrace?15.05:7.45)||z<-13.6||z>12.85)return true;
+ if(!Number.isFinite(x)||!Number.isFinite(z)||x<-17.2||x>(z>=8.75?18.4:S.up.terrace?15.05:7.45)||z<-13.6||z>12.85)return true;
+ if(S.up.annex&&annexWalls.some(w=>x>w[0]&&x<w[2]&&z>w[1]&&z<w[3]))return true;
+ if(!S.up.annex&&x>-16.8&&x<-9.2&&z>-8.15&&z<-1.05)return true;
+ if(S.up.fountain&&Math.hypot(x+12,z-2.5)<2.05)return true;
  if(walls.some(w=>x>w[0]&&x<w[2]&&z>w[1]&&z<w[3]))return true;
  if(!S.up.terrace&&x>7.4&&z>1&&z<6)return true;
  const obstacles=[[-6,-7],[-3,-7],[0,-7],[3,-7],[-7,-4],[-4,-12.6],[4,-12.6],...TP.filter((_,i)=>activeTable(i))];
@@ -78,5 +81,5 @@ function interactPlayer(index,dt,moving,show){
  }
  if(!completed||isClient)return;
  const ok=target.pad?buy(target.pad,players[index].position):doAct(target.id,index);
- if(ok&&show){beep(680,.12);if(target.pad){chime();say(UP[target.pad][0]+' — vylepšené');}}
+ if(ok&&show){beep(680,.12);if(target.pad){chime();say(UP[target.pad][0]+(BUILD_SECONDS[target.pad]?' — stavba začala':' — vylepšené'));}}
 }
