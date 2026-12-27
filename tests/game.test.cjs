@@ -9,7 +9,7 @@ function boot(saved){
  const map=new Map(),storage=new Map();if(saved)storage.set('bistroV3',JSON.stringify(saved));
  const listener=()=>{};
  function elem(tag='div'){
-  return {tagName:tag.toUpperCase(),style:{},hidden:true,innerHTML:'',textContent:'',value:'',firstChild:{style:{}},addEventListener:listener,setPointerCapture:listener,append:listener,prepend:listener,remove:listener,querySelector:()=>elem(),querySelectorAll:()=>[],getContext:()=>({fillRect:listener,clearRect:listener,strokeRect:listener,strokeText:listener,fillText:listener})};
+  return {tagName:tag.toUpperCase(),style:{},hidden:true,innerHTML:'',textContent:'',value:'',firstChild:{style:{}},addEventListener:listener,setPointerCapture:listener,append:listener,prepend:listener,remove:listener,querySelector:()=>elem(),querySelectorAll:()=>[],getContext:()=>({fillRect:listener,clearRect:listener,strokeRect:listener,strokeText:listener,fillText:listener,beginPath:listener,arc:listener,fill:listener,stroke:listener})};
  }
  const doc={getElementById:id=>{if(!map.has(id))map.set(id,elem());return map.get(id);},createElement:elem,body:elem(),addEventListener:listener,hidden:false};
  class Renderer{constructor(){this.domElement=elem('canvas');this.shadowMap={};}setPixelRatio(){}setSize(){}render(){}}

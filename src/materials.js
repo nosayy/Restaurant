@@ -37,7 +37,7 @@ function makeTex(base, type = 'plain', rx = 4, ry = 4) {
       g.fillRect(Math.random() * 256, Math.random() * 256, 4, 4);
     }
   }
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return t;
+  const t = new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return t;
 }
 
 const matCache = {};
@@ -61,18 +61,28 @@ const grp = (x = 0, z = 0, p = scene) => { const g = new THREE.Group(); g.positi
 
 function makeSprite(text, scaleW = 1.8, parent = scene, x = 0, y = 2.2, z = 0) {
   const c = document.createElement('canvas'); c.width = 256; c.height = 64;
-  const tex = new THREE.CanvasTexture(c);
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true }));
+  const tex = new THREE.CanvasTexture(c); tex.encoding=THREE.sRGBEncoding;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true,toneMapped:false }));
   s.scale.set(scaleW, scaleW / 4, 1); s.position.set(x, y, z); parent.add(s);
   s.set = txt => {
     if (s._t === txt) return; s._t = txt;
     const g = c.getContext('2d'); g.clearRect(0, 0, 256, 64);
     if (!txt) { s.visible = false; return; }
     s.visible = true; g.font = 'bold '+Math.min(34,Math.floor(230/Math.max(1,txt.length)*1.6))+'px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.lineWidth = 7; g.strokeStyle = 'rgba(20,16,26,0.9)'; g.strokeText(txt, 128, 34);
+    g.lineWidth = 4; g.strokeStyle = 'rgba(20,16,26,0.9)'; g.strokeText(txt, 128, 34);
     g.fillStyle = '#fff'; g.fillText(txt, 128, 34); tex.needsUpdate = true;
   };
   s.set(text); return s;
+}
+
+// Physical signage is part of the building, not a floating name tag.
+function makeSign(text,w,h,x,y,z,parent=scene){
+ const c=document.createElement('canvas');c.width=1024;c.height=128;
+ const g=c.getContext('2d');g.fillStyle='#244d41';g.fillRect(0,0,1024,128);
+ g.strokeStyle='#c9ac70';g.lineWidth=3;g.strokeRect(12,10,1000,108);
+ g.font='bold 64px Georgia, serif';g.fillStyle='#f6e5bb';g.textAlign='center';g.textBaseline='middle';g.fillText(text,512,66);
+ const tex=new THREE.CanvasTexture(c);tex.encoding=THREE.sRGBEncoding;
+ return addMesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}),x,y,z,parent,false);
 }
 
 const mSteel = new THREE.MeshStandardMaterial({ color: '#c8cfd6', roughness: 0.25, metalness: 0.85 });

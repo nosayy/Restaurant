@@ -115,7 +115,8 @@ function loop(now) {
   const n = THREE.MathUtils.smoothstep(S.time, 120, 165) * (1 - THREE.MathUtils.smoothstep(S.time, 220, 240));
   scene.background.set('#a6d8f5').lerp(new THREE.Color('#1f213d'), n);
   scene.fog.color.copy(scene.background);
-  sun.intensity = 1.15 - 0.85 * n; hemi.intensity = 0.78 - 0.38 * n;
+  sun.intensity = 1.02 - 0.76 * n; hemi.intensity = 0.63 - 0.28 * n;
+  baseSign.visible=!S.up.sign;
   mLampBulb.emissiveIntensity = 0.1 + 1.35 * n; mGlowWin.emissiveIntensity = 0.08 + 0.95 * n;
   warmLights.forEach((l, idx) => {
     l.intensity = S.br === 2 ? 0.05 : (l.userData.base + n * (idx === 3 && !S.up.lights ? 0.25 : 0.95));

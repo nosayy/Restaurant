@@ -5,3 +5,6 @@ Referencie: aktívne obsluhovanie, varenie a rozvoj vlastnej reštaurácie v [Re
 - Každá nákupná značka je v svojom funkčnom priestore. Nákup stojí hráča skutočné peniaze; neexistuje UI nákup budov. Hotové značky sa odstránia.
 - Útulný súčasný štýl: olivovo-krémová paleta, jemná kresba plôch, drevené stoly, čisté zóny, pešia sieť, mosadzné detaily, vyšší uhol kamery, kompaktné rozhranie.
 - Pri každom ďalšom bloku overiť úvodný cyklus, mobilnú čitateľnosť, priechodnosť, ukladanie a skutočný herný render. Nové mechaniky nesmú nahrádzať hrateľnosť a dôkaz.
+
+## Kontrola reálneho WebGL renderu
+Prvá sada snímok odhalila vyblednuté povrchy (canvas textúry bez sRGB), prekryté nápisy a stále príliš výrazné obdĺžniky. Opravené sRGB materiály, fyzické nápisy na fasáde a kruhové mosadzné nákupné značky s detailom iba nablízku. Interakcie, rozmery mapy a ekonomika zostali zachované.

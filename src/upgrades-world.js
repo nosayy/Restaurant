@@ -12,8 +12,8 @@ for (const [x, z] of [[-7.2, 7.1], [7.2, 7.1], [-7.2, 0.4], [7.2, -1.0], [-2.7, 
   ball(0.46, mat('#3b9952', 0.85), x, 0.85, z, G.plants);
   ball(0.28, mat('#59b86c', 0.85), x + 0.18, 1.12, z, G.plants);
 }
-box(9.2, 1.3, 0.34, mat('#5c243c', 0.45, 0.3), 0, 4.15, 7.9, G.sign);
-makeSprite('★ BISTRO VO DVOCH ★', 8.4, G.sign, 0, 4.15, 8.15);
+box(7.5,.85,.26,mat('#244d41',.6),0,3.55,8.02,G.sign);
+makeSign('BISTRO VO DVOCH',7.25,.68,0,3.55,8.17,G.sign);
 cyl(1.6, 1.75, 0.52, 16, mat('#b0b5bd', 0.7), -12, 0.26, 2.5, G.fountain);
 cyl(1.35, 1.35, 0.08, 16, mat('#4cb7eb', 0.15, 0.2), -12, 0.54, 2.5, G.fountain);
 cyl(0.22, 0.32, 1.4, 12, mat('#b0b5bd', 0.7), -12, 1.0, 2.5, G.fountain);
@@ -26,10 +26,9 @@ box(1.8, 0.12, 1.4, mat('#f0b53a', 0.25, 0.8), -3, 1.96, -7.05, G.appl);
 // Completed markers disappear; secondary requirements only appear once relevant.
 const padVisuals=Object.entries(PADS).map(([key,[x,z]])=>{
  const group=grp(x,z);
- const surf=box(1.48,.018,1.35,mat('#536061',.92),0,.085,0,group,false);
- const canvas=document.createElement('canvas');canvas.width=384;canvas.height=320;
- const texture=new THREE.CanvasTexture(canvas);
- const top=new THREE.Mesh(new THREE.PlaneGeometry(1.43,1.3),new THREE.MeshBasicMaterial({map:texture}));
+ const canvas=document.createElement('canvas');canvas.width=384;canvas.height=384;
+ const texture=new THREE.CanvasTexture(canvas);texture.encoding=THREE.sRGBEncoding;
+ const top=new THREE.Mesh(new THREE.PlaneGeometry(1.68,1.68),new THREE.MeshBasicMaterial({map:texture,transparent:true,depthWrite:false,toneMapped:false}));
  top.rotation.x=-Math.PI/2;top.position.y=.101;group.add(top);
  return {key,group,canvas,texture,status:''};
 });
@@ -41,16 +40,23 @@ function padDescription(k){
 function renderPads(){
  for(const p of padVisuals){
   const k=p.key,u=UP[k],level=S.up[k];
-  p.group.visible=padVisible(k)&&mode==='play'&&padDistance(k,players[me].position)<9.5;
+  const distance=padDistance(k,players[me].position),locked=upLocked(k);
+  p.group.visible=padVisible(k)&&mode==='play'&&distance<(locked?4.5:7.5);
   if(!p.group.visible)continue;
-  const label=padDescription(k),afford=canBuy(k),locked=upLocked(k);
-  const status=[level,label,afford,locked].join('|');if(status===p.status)continue;p.status=status;
-  const g=p.canvas.getContext('2d');g.fillStyle=afford?'#334b43':'#404b4b';g.fillRect(0,0,384,320);
-  g.strokeStyle=afford?'#b8d5b9':'#8c9794';g.lineWidth=7;g.strokeRect(12,12,360,296);
-  g.textAlign='center';g.fillStyle=afford?'#c9e6cd':'#b8c2bd';g.font='bold 46px system-ui';g.fillText('+',192,83);
-  g.fillStyle='#f0eee3';g.font='bold 32px system-ui';g.fillText(padNames[k],192,150);
-  g.fillStyle=afford?'#e1d3a9':'#bec5c1';g.font='bold 29px system-ui';g.fillText(label,192,209);
-  g.fillStyle='#a5b1ad';g.font='24px system-ui';g.fillText(u[3]===Infinity?'Úroveň '+level:u[3]>1?level+' / '+u[3]:'',192,267);
+  const label=padDescription(k),afford=canBuy(k),near=distance<3.6;
+  const status=[level,label,afford,locked,near].join('|');if(status===p.status)continue;p.status=status;
+  const g=p.canvas.getContext('2d');g.clearRect(0,0,384,384);
+  const accent=afford?'#e7d29a':locked?'#bfad89':'#dfaa70';
+  // Inlaid circular brass token, rather than a raised square block.
+  g.beginPath();g.arc(192,192,near?174:112,0,Math.PI*2);g.fillStyle=afford?'#214f3f':'#373b35';g.fill();
+  g.lineWidth=7;g.strokeStyle=accent;g.stroke();
+  g.beginPath();g.arc(192,192,near?160:99,0,Math.PI*2);g.lineWidth=2;g.stroke();
+  g.textAlign='center';g.fillStyle=accent;g.font='bold '+(near?55:82)+'px system-ui';g.fillText(locked?'·':'+',192,near?129:220);
+  if(near){
+   g.fillStyle='#fffbef';g.font='bold 30px system-ui';g.fillText(padNames[k],192,184);
+   g.fillStyle=accent;g.font='bold 27px system-ui';g.fillText(label,192,230);
+   g.fillStyle='#d3d9ce';g.font='22px system-ui';g.fillText(u[3]===Infinity?'Úroveň '+level:u[3]>1?level+' / '+u[3]:'',192,268);
+  }
   p.texture.needsUpdate=true;
  }
 }

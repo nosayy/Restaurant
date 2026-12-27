@@ -138,8 +138,9 @@ for (let x = -18; x <= 20; x += 2.2) box(2.1, 0.9, 0.8, mat('#3f7841', 0.9), x, 
 
 // Architectural finish: clear cutaway interior, timber trims, glazing and entrance plinth.
 box(3.2,.06,1.25,mat('#726c62',.9),0,.035,8.65,scene,false);
-box(4.5,.66,.25,mat('#294b43',.65),0,3.55,8.02);
-makeSprite('BISTRO',3.65,scene,0,3.55,8.18);
+const baseSign=grp();
+box(4.5,.66,.25,mat('#294b43',.65),0,3.55,8.02,baseSign);
+makeSign('BISTRO',4.24,.54,0,3.55,8.16,baseSign);
 for(const x of [-4.8,4.8]){
  box(6.42,.13,.22,mat('#4b382d',.72),x,2.52,8.05);
  box(6.42,.14,.22,mat('#4b382d',.72),x,.9,8.05);
