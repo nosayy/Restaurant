@@ -75,3 +75,7 @@ Zásady: jedna súvislá mapa, žiadny prestige, rebirth, sezónny wipe ani tla�
 ## Implementácia 0.9
 - 25: pekár a upratovač, nákup priamo vo svete, časované fyzické úlohy s navigáciou a autoritatívnym stavom.
 - 27–28: prvé rozdelenie úloh podľa stanice/role (mzdy, výber smien a vlastné priradenie ešte nie).
+
+## Implementácia 0.10
+- 15: používaním rastúce opotrebenie, preventívny servis pri rozvádzači a dve úrovne investície do údržby.
+- 16: recyklačné nádoby a jednorazové vyplatenie reálneho obsahu odpadového vrecka.

@@ -20,7 +20,7 @@ function boot(saved){
 }
 test('first boot renders entire scene and runs game loop without GPU',()=>{
  const {run}=boot();run('loop(16);start();loop(32);loop(48)');
- assert.equal(run('mode'),'play');assert.equal(run('tables.length'),12);assert.equal(run('padVisuals.length'),17);
+ assert.equal(run('mode'),'play');assert.equal(run('tables.length'),12);assert.equal(run('padVisuals.length'),19);
  assert.ok(run('scene.children.length')>100);
 });
 test('migration preserves existing money and upgrades and fills missing fields',()=>{
@@ -282,4 +282,32 @@ test('cleaner routes to new dining room and cleans only once',()=>{
 test('cleaner cancels if another player cleans same table first',()=>{
  const {run}=boot();run("S.up.cleaner=1;S.t[0]={s:5,f:'pizza',dirty:true};simulateCleaner(.1);players[0].position.set(TP[0][0]+1.2,0,TP[0][1]);doAct('T0',0);simulateCleaner(.1)");
  assert.equal(run('S.bin'),1);assert.equal(run('S.staff.cleaner.stage'),'idle');
+});
+test('equipment wear follows usage, service prevents failures and purchased service reduces wear',()=>{
+ const {run}=boot();run("S.wear=26;players[0].position.set(6.8,0,-4)");
+ assert.equal(run("getAction('breaker','')"),2.6);assert.equal(run("doAct('breaker',0)"),true);assert.equal(run('S.wear'),0);
+ run('equipmentUse(20)');assert.equal(run('S.wear'),20);
+ run('S.wear=0;S.up.service=2;equipmentUse(20)');assert.equal(run('S.wear'),10.4);
+ run('S.wear=99;equipmentUse(4)');assert.equal(run('S.wear'),100);assert.ok(run('S.br')>0);
+});
+test('equipment wear survives reload, and repairing a real fault clears it',()=>{
+ const g=boot();g.run('S.wear=83;S.br=1;store(1)');
+ const h=boot(JSON.parse(g.storage.get('bistroV3')));assert.equal(h.run('S.wear'),83);assert.equal(h.run('S.br'),1);
+ h.run('players[0].position.set(0,0,-5.6)');assert.equal(h.run("doAct('coffee',0)"),true);
+ assert.equal(h.run('S.br'),0);assert.equal(h.run('S.wear'),0);
+});
+test('garbage bag preserves its actual contents during guest reconnect and player drop',()=>{
+ const {run}=boot();run("S.bin=7;players[1].position.set(-6.1,0,-4);doAct('bin',1)");
+ assert.equal(run('S.bin'),0);assert.equal(run('S.trashLoad[1]'),7);
+ run('recoverGuest(S)');assert.equal(run('S.bin'),7);assert.equal(run('S.trashLoad[1]'),0);
+ run("players[0].position.set(-6.1,0,-4);doAct('bin',0);dropHeld(0)");assert.equal(run('S.bin'),7);assert.equal(run('S.trashLoad[0]'),0);
+});
+test('recycling pays only actual collected waste once, including supplier debt repayment',()=>{
+ const {run}=boot();run("S.up.recycling=1;S.money=100;S.debt=3;S.bin=8;players[0].position.set(-6.1,0,-4);doAct('bin',0);players[0].position.set(4,0,-11.3)");
+ assert.equal(run("doAct('dump',0)"),true);assert.equal(run('S.money'),105);assert.equal(run('S.debt'),0);assert.equal(run('S.recycled'),8);
+ assert.equal(run("doAct('dump',0)"),false);assert.equal(run('S.money'),105);
+});
+test('old garbage saves migrate without losing bag and maintenance pads are reachable',()=>{
+ const {run}=boot({p:{hold:['trash','trash'],bin:2}});assert.equal(run('S.trashLoad[0]'),1);assert.equal(run('S.bin'),3);
+ assert.equal(run("!blocked(...PADS.service)&&!blocked(...PADS.recycling)"),true);
 });

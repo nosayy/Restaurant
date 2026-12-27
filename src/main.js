@@ -138,6 +138,7 @@ function loop(now) {
     <div class="row">Obslúžené: ${S.served} · čaká ${S.queue.length}</div>
     ${S.debt?'<div class="row">Faktúra: '+S.debt+' €</div>':''}
     ${Object.keys(S.builds).length?'<div class="row">Výstavba: '+Object.keys(S.builds).length+'</div>':''}
+    ${!S.br&&S.wear>=25?'<div class="row">Servis: '+Math.floor(S.wear)+' %</div>':''}
     ${S.br ? `<div class="warn">⚠️ ${S.br === 1 ? 'Pokazený kávovar!' : 'Vyhodený istič!'}</div>` : ''}
   `;
   if(hudText!==previousHud){$('hud').innerHTML=hudText;previousHud=hudText;}

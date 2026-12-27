@@ -16,3 +16,6 @@ Local: 20/20 Node checks passed using available Three.js 0.180.0 geometry and GP
 
 ## Blok 0.9
 45/45 lokálnych testov vrátane nákupu zamestnancov a závislosti od pekárne, fyzického pohybu pekára, pozastavenia pri poruche, obnovy cesta, pohybu upratovača do prístavby a zrušenia súbežnej úlohy. Skutočná grafika a živé dvojzariadenie ostávajú neoverené.
+
+## Blok 0.10
+50/50 lokálnych testov vrátane opotrebenia a preventívnej údržby, uloženia poruchy, presného obsahu odpadového vrecka, obnovy po odpojení a jednorazového vyplatenia recyklácie. Skutočná grafika a živé dvojzariadenie stále neoverené.

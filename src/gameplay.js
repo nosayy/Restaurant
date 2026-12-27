@@ -10,6 +10,12 @@ const tableId=id=>typeof id==='string'&&/^T(?:[0-9]|1[01])$/.test(id)?+id.slice(
 function actionPosition(id){const i=tableId(id);return i>=0&&activeTable(i)?TP[i]:Object.hasOwn(ST,id)?ST[id]:null;}
 
 // An emergency delivery on supplier credit prevents a permanent bankruptcy lock.
+function equipmentUse(amount){
+ if(S.br)return;
+ S.wear=Math.min(100,S.wear+Math.max(0,amount)*(1-.18*S.up.appl)*(1-.24*S.up.service));
+ if(S.wear>=100){S.br=Math.random()<.5?1:2;store(1);}
+}
+function serviceEquipment(){S.br=0;S.wear=0;}
 const canUseCredit=()=>S.stock===0&&!S.hold.includes('crate')&&S.prepaid===0;
 function getAction(id, h) {
   const fast = 1 - S.up.appl * 0.2;
@@ -45,7 +51,7 @@ function getAction(id, h) {
   if(id==='fridge'&&h==='crate'&&S.stock+crateSize(S)<=stockCapacity(S))return .9;
   if (id === 'bin' && ((h && h !== 'crate' && h !== 'trash') || (!h && S.bin > 0))) return 0.9;
   if (id === 'dump' && h === 'trash') return 0.9;
-  if (id === 'breaker' && S.br === 2) return h ? 'EMPTY_FIRST' : 2.6;
+  if (id === 'breaker' && (S.br === 2||(!S.br&&S.wear>=25))) return h ? 'EMPTY_FIRST' : 2.6;
   return undefined;
 }
 
@@ -63,12 +69,12 @@ function doAct(id, p) {
     store(1);return true;
   }
   const fIdx = { grill: 0, oven: 1, coffee: 2 }[id];
-  if (id === 'coffee' && S.br === 1) { S.br = 0; }
+  if (id === 'coffee' && S.br === 1) { serviceEquipment(); }
   else if (fIdx !== undefined) {
     S.stock--;
-    S.hold[p] = FOOD[fIdx];
+    S.hold[p] = FOOD[fIdx];equipmentUse(4);
   } else if(id==='doughPrep'){if(S.dough>0)S.dough--;else S.stock-=2;S.hold[p]='dough';}
-  else if(id==='croissantOven'||id==='tartOven'){S.hold[p]=id==='croissantOven'?'croissant':'tart';}
+  else if(id==='croissantOven'||id==='tartOven'){S.hold[p]=id==='croissantOven'?'croissant':'tart';equipmentUse(5);}
   else if(id==='counterIn'){S.ready[FOOD.indexOf(h)]++;S.hold[p]='';}
   else if(id==='counterOut'){const i=FOOD.findIndex((f,i)=>S.ready[i]>0&&S.t.some(t=>t.s===2&&t.f===f));const j=i<0?S.ready.findIndex(n=>n>0):i;S.ready[j]--;S.hold[p]=FOOD[j];}
   else if(id==='shelf'){
@@ -76,13 +82,13 @@ function doAct(id, p) {
    else{if(S.prepaid>0)S.prepaid--;else{const cash=Math.min(S.money,CRATE_PRICE);S.money-=cash;S.debt+=CRATE_PRICE-cash;S.spent+=CRATE_PRICE;}S.hold[p]='crate';van.position.x=-14;}
   }
   else if(id==='fridge'){S.stock+=crateSize(S);S.hold[p]='';}
-  else if (id === 'bin') { if (h) S.hold[p] = ''; else { S.hold[p] = 'trash'; S.bin = 0; } }
-  else if (id === 'dump') { S.hold[p] = ''; S.rep++; }
-  else if (id === 'breaker') { S.br = 0; }
+  else if (id === 'bin') { if (h) {S.hold[p] = '';S.bin++;} else { S.hold[p] = 'trash'; S.trashLoad[p]=S.bin;S.bin = 0; } }
+  else if (id === 'dump') {const load=S.trashLoad[p]||1;S.trashLoad[p]=0;S.hold[p]='';S.rep++;if(S.up.recycling){S.recycled+=load;const repay=Math.min(S.debt,load);S.debt-=repay;S.money+=load-repay;S.revenue+=load;} }
+  else if (id === 'breaker') { serviceEquipment(); }
   store(1);return true;
 }
 
-let spawnT = 2, breakT = 65, cookT = 0, aiState = 'idle', aiTimer = 0, aiTarget = -1;
+let spawnT = 2, cookT = 0, aiState = 'idle', aiTimer = 0, aiTarget = -1;
 function simulate(dt) {
   advanceConstruction(dt);
   S.time += dt;if(S.time>=240){S.time-=240;S.day++;store(1);}
@@ -109,10 +115,7 @@ function simulate(dt) {
     }
   });
 
-  if ((breakT -= dt) < 0) {
-    if (!S.br) S.br = Math.random() < 0.5 ? 1 : 2;
-    breakT = 75 * (1 + S.up.appl) + Math.random() * 25;
-  }
+  if(S.t.some(t=>t.s>0&&t.s<5))equipmentUse(dt*.06);
 
   // AI kuchár (synchronizovaná pozícia v S.ai)
   if (S.up.cook) {
@@ -122,7 +125,7 @@ function simulate(dt) {
       cookT = 0;
       const f = FOOD.findIndex((n, i) => i<3&&S.t.filter(t => t.s === 2 && t.f === n).length > S.ready[i]+S.hold.filter(h=>h===n).length+Number(S.ai.reserved&&S.ai.wi===n));
       if (f >= 0 && S.stock > 0 && S.br !== 2 && !(f === 2 && S.br === 1)) {
-        S.ready[f]++; S.stock--;
+        S.ready[f]++; S.stock--;equipmentUse(4);
       }
     }
   } else S.ai.cmv = 0;
@@ -131,6 +134,6 @@ function simulate(dt) {
   simulateStaff(dt);
 }
 function dropHeld(p){
- const h=S.hold[p];if(h==='crate')S.prepaid++;else if(h==='trash')S.bin++;else if(h==='dough')S.dough++;
+ const h=S.hold[p];if(h==='crate')S.prepaid++;else if(h==='trash'){S.bin+=S.trashLoad[p]||1;S.trashLoad[p]=0;}else if(h==='dough')S.dough++;
  S.hold[p]='';store(1);
 }

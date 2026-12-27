@@ -23,6 +23,8 @@ const UP = {
   bakery: ['Pekáreň', 'Nová prístavba s prípravou cesta a dvomi pecami', 1350, 1, 32],
   baker: ['Pekár', 'Pripravuje cesto, pečie a nosí hotové pečivo na pult', 1800, 1, 45],
   cleaner: ['Upratovač', 'Čistí stoly po odchode zákazníkov', 1100, 1, 40],
+  service: ['Preventívny servis', 'Znižuje opotrebenie spotrebičov', 380, 2, 10],
+  recycling: ['Recyklácia', 'Získava 1 € za jednotku odovzdaného odpadu', 420, 1, 16],
   brand: ['Rozvoj podniku', 'Trvalý bonus +2 € za objednávku; bez konca', 600, Infinity, 30]
 };
 const CRATE_PRICE=32;
@@ -31,8 +33,8 @@ const crateSize=s=>10+s.up.storage*8;
 const PAD_RADIUS = .87;
 const PAD_SECONDS = 1.15;
 // Build yard on the public-facing apron, all reachable before unlocking anything.
-const PADS = Object.fromEntries(Object.keys(UP).filter(k=>!['annex','parking','bakery','baker','cleaner'].includes(k)).map((k,i)=>[k,[-15.6+(i%6)*2.65,9.7+Math.floor(i/6)*2.1]]));
-Object.assign(PADS,{annex:[-10.0,6.0],parking:[4.8,11.8],bakery:[6.5,-11.2],baker:[6.5,-13.1],cleaner:[.2,-11.3]});
+const PADS = Object.fromEntries(Object.keys(UP).filter(k=>!['annex','parking','bakery','baker','cleaner','service','recycling'].includes(k)).map((k,i)=>[k,[-15.6+(i%6)*2.65,9.7+Math.floor(i/6)*2.1]]));
+Object.assign(PADS,{annex:[-10.0,6.0],parking:[4.8,11.8],bakery:[6.5,-11.2],baker:[6.5,-13.1],cleaner:[.2,-11.3],service:[2.5,-10],recycling:[-2.2,-10]});
 const BUILD_SECONDS={annex:18,parking:10,bakery:22};
 const TABLE_LAYOUT=[
  [-4.8,1.2],[0,1.6],[4.8,1.2],[-4.8,5.1],[0,5.1],[4.8,5.1],
@@ -48,7 +50,7 @@ const freshTable=()=>({s:0,f:'',k:0,w:0,pay:0,dirty:false,guest:'local',origin:'
 const guestType=v=>Object.hasOwn(GUESTS,v)?v:'local';
 const freshWorker=(x,z)=>({x,z,rot:0,moving:false,item:'',stage:'idle',target:null,timer:0});
 const freshState=()=>({
- money:120,rep:0,stock:14,prepaid:0,debt:0,dough:0,revenue:0,spent:0,served:0,lost:0,queue:[],bin:0,br:0,price:1,time:25,day:1,
+ money:120,rep:0,stock:14,prepaid:0,debt:0,dough:0,revenue:0,spent:0,served:0,lost:0,queue:[],bin:0,wear:0,recycled:0,trashLoad:[0,0],br:0,price:1,time:25,day:1,
  hold:['',''],up:Object.fromEntries(Object.keys(UP).map(k=>[k,0])),
  staff:{baker:freshWorker(11,-11),cleaner:freshWorker(5.7,.1)},builds:{},t:Array.from({length:TABLE_LAYOUT.length},freshTable),ready:FOOD.map(()=>0),
  ai:{wx:2,wz:-3.4,wy:0,wi:'',wmv:0,cx:-4,cz:-5,cmv:0,reserved:false}
@@ -59,13 +61,14 @@ const integer=(v,d,min=0,max=Number.MAX_SAFE_INTEGER)=>Math.floor(num(v,d,min,ma
 const validHold=v=>['',...FOOD,'dough','crate','trash'].includes(v)?v:'';
 function normalizeState(raw){
  const s=freshState();if(!raw||typeof raw!=='object')return s;
- for(const k of ['money','rep','stock','bin','day','prepaid','debt','dough','revenue','spent','served','lost'])s[k]=integer(raw[k],s[k],k==='day'?1:0);
- s.br=integer(raw.br,0,0,2);s.price=integer(raw.price,1,0,2);s.time=num(raw.time,25,0,239.999);
+ for(const k of ['money','rep','stock','bin','day','prepaid','debt','dough','revenue','spent','served','lost','recycled'])s[k]=integer(raw[k],s[k],k==='day'?1:0);
+ s.wear=num(raw.wear,0,0,100);s.br=integer(raw.br,0,0,2);s.price=integer(raw.price,1,0,2);s.time=num(raw.time,25,0,239.999);
  for(const k of Object.keys(UP))s.up[k]=integer(raw.up?.[k],0,0,UP[k][3]===Infinity?Math.floor(Number.MAX_SAFE_INTEGER/600):UP[k][3]);
  for(const [k,duration] of Object.entries(BUILD_SECONDS)){
   if(!s.up[k]&&Number.isFinite(raw.builds?.[k])&&raw.builds[k]>0)s.builds[k]=num(raw.builds[k],duration,.01,duration);
  }
  s.hold=[validHold(raw.hold?.[0]),validHold(raw.hold?.[1])];
+ s.trashLoad=s.hold.map((h,i)=>h==='trash'?integer(raw.trashLoad?.[i],1,1):0);
  s.ready=FOOD.map((_,i)=>integer(raw.ready?.[i],0));
  s.queue=Array.isArray(raw.queue)?raw.queue.filter(q=>q&&FOOD.includes(q.f)&&Number.isFinite(q.wait)&&q.wait>0).slice(0,QUEUE_LIMIT).map(q=>({f:q.f,guest:guestType(q.guest),wait:num(q.wait,30,0,60)})):[];
  s.t=s.t.map((_,i)=>{
@@ -81,12 +84,12 @@ function normalizeState(raw){
 }
 function recoverGuest(s){
  const item=s.hold[1];if(FOOD.includes(item))s.ready[FOOD.indexOf(item)]++;
- if(item==='trash')s.bin++;if(item==='crate')s.prepaid++;if(item==='dough')s.dough++;s.hold[1]='';
+ if(item==='trash'){s.bin+=s.trashLoad[1]||1;s.trashLoad[1]=0;}if(item==='crate')s.prepaid++;if(item==='dough')s.dough++;s.hold[1]='';
 }
 function store(save){
  try{
   if(save){
-   if(!isClient)localStorage.setItem('bistroV3',JSON.stringify({version:9,cfg,p:S}));
+   if(!isClient)localStorage.setItem('bistroV3',JSON.stringify({version:10,cfg,p:S}));
    else {const raw=JSON.parse(localStorage.getItem('bistroV3')||'{}');raw.cfg=cfg;localStorage.setItem('bistroV3',JSON.stringify(raw));}
    return true;
   }

@@ -31,3 +31,6 @@ Pekáreň za 1 350 € a reputáciu 32 sa stavia 22 sekúnd na severovýchodnej 
 
 ## Blok 0.9 — noví zamestnanci
 Pekár (1 800 €, reputácia 45, hotová pekáreň) chodí k pracovisku, pripraví cesto, pečie a prenesie výsledok na spoločný pult. Upratovač (1 100 €, reputácia 40) fyzicky prichádza k špinavým stolom, kontroluje stav a čistí. Obaja sa kupujú na sivých boxoch v zadnom dvore. Obsluha a hráči nemôžu získať rovnaké jedlo alebo odpad dvakrát. Po obnovení hry sa skutočne držané cesto/jedlo vráti do príslušnej zásoby. Mzdy zatiaľ nie sú zavedené.
+
+## Blok 0.10 — údržba a recyklácia
+Zariadenia sa opotrebujú používaním; pri 25 % sa dajú preventívne servisovať pri rozvádzači, pri 100 % nastane porucha. Dve úrovne preventívneho servisu znižujú opotrebenie. Recyklácia (420 €, reputácia 16) vypláca 1 € za jednotku skutočne odovzdaného odpadu. Obsah vrecka sa neznižuje pri odpojení hosťa alebo zahodení a pri odovzdaní sa vyplatí iba raz. Všetky nové nákupy sú fyzické sivé boxy v zadnom dvore.

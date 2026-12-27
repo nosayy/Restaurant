@@ -35,7 +35,7 @@ function simulateBaker(dt){
   const recipe=w.target,station=recipe==='croissant'?'croissantOven':'tartOven';
   if(!moveWorker('baker',dt,ST[station],.45,station)||S.br===2)return;
   if((w.timer+=dt)<(recipe==='croissant'?3.2:4.2))return;
-  w.item=recipe;stageWorker('baker','deliver');store(1);
+  w.item=recipe;equipmentUse(5);stageWorker('baker','deliver');store(1);
  }else if(w.stage==='deliver'){
   if(!moveWorker('baker',dt,ST.counterIn,.45,'counterIn'))return;
   if((w.timer+=dt)<.45)return;

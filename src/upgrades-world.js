@@ -32,7 +32,7 @@ const padVisuals=Object.entries(PADS).map(([key,[x,z]])=>{
  const stripe=box(1.94,.035,.075,new THREE.MeshStandardMaterial({color:'#b8b8b8',roughness:.7}),0,.134,.83,group,false);
  return {key,group,canvas,texture,stripe,status:''};
 });
-const padNames={tables:'STOLY',terrace:'TERASA',storage:'SKLAD',appl:'SPOTREBIČE',speed:'POHYB',waiter:'ČAŠNÍK',cook:'KUCHÁR',plants:'ZELEŇ',lights:'SVETLÁ',sign:'NÁPIS',fountain:'FONTÁNA',brand:'ROZVOJ',annex:'JEDÁLEŇ',parking:'PARKOVISKO',bakery:'PEKÁREŇ',baker:'PEKÁR',cleaner:'UPRATOVAČ'};
+const padNames={tables:'STOLY',terrace:'TERASA',storage:'SKLAD',appl:'SPOTREBIČE',speed:'POHYB',waiter:'ČAŠNÍK',cook:'KUCHÁR',plants:'ZELEŇ',lights:'SVETLÁ',sign:'NÁPIS',fountain:'FONTÁNA',brand:'ROZVOJ',annex:'JEDÁLEŇ',parking:'PARKOVISKO',bakery:'PEKÁREŇ',baker:'PEKÁR',cleaner:'UPRATOVAČ',service:'SERVIS',recycling:'RECYKLÁCIA'};
 function padDescription(k){
  const u=UP[k],level=S.up[k];
  return S.builds[k]?'Výstavba '+Math.ceil(S.builds[k])+' s':level>=u[3]?'Postavené':upLocked(k)?(k==='lights'&&!S.up.terrace?'Potrebuje terasu':k==='baker'&&!S.up.bakery?'Potrebuje pekáreň':'Reputácia '+u[4]):upPrice(k).toLocaleString('sk-SK')+' €';
@@ -50,3 +50,14 @@ function renderPads(){
   p.texture.needsUpdate=true;p.stripe.material.color.set(complete?'#75a88a':afford?'#e1bb69':'#8c9498');
  }
 }
+
+// Visible equipment for purchased preventive service and recycling.
+const serviceGroup=G.service=grp();serviceGroup.visible=false;serviceGroup.userData.pop=1;
+box(.19,.62,.65,mat('#286b72',.6),7.8,2.1,-4,serviceGroup);
+box(.06,.3,.44,mDarkMetal,7.66,2.1,-4,serviceGroup);
+const recycleGroup=G.recycling=grp();recycleGroup.visible=false;recycleGroup.userData.pop=1;
+for(const [x,color] of [[1.7,'#c8af39'],[2.7,'#3b83b2']]){
+ box(.58,.8,.58,mat(color,.7),x,.4,-13.1,recycleGroup);
+ box(.64,.1,.64,mDarkMetal,x,.84,-13.1,recycleGroup);
+}
+makeSprite('RECYKLÁCIA',2.2,recycleGroup,2.2,1.35,-13.1);
