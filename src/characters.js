@@ -26,7 +26,7 @@ function makePerson(color, name, isChef = false) {
   hand.position.set(0, 0.98, 0.58);
   g.add(hand);
   const handItems = {};
-  for (const k of ['burger', 'pizza', 'coffee', 'crate', 'trash']) {
+  for (const k of [...FOOD,'dough','crate','trash']) {
     handItems[k] = makeItemMesh(k);
     handItems[k].visible = false;
     hand.add(handItems[k]);

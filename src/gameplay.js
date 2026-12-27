@@ -1,6 +1,7 @@
 /* --- HERNÁ LOGIKA --- */
 const ST = {
   grill: [-6, -5.6], oven: [-3, -5.6], coffee: [0, -5.6], fridge: [3, -5.6],
+  doughPrep:[11,-11.0],croissantOven:[13.8,-11.0],tartOven:[15.45,-8.5],
   counterIn: [-1, -3.15], counterOut: [-1, -.85],
   bin: [-6.1, -4.0], breaker: [6.8, -4.0], shelf: [-4, -11.3], dump: [4, -11.3]
 };
@@ -21,6 +22,13 @@ function getAction(id, h) {
     return undefined;
   }
   if(!Object.hasOwn(ST,id))return undefined;
+  if(['doughPrep','croissantOven','tartOven'].includes(id)){
+    if(!S.up.bakery||S.br===2)return undefined;
+    if(id==='doughPrep'&&!h&&(S.dough>0||S.stock>=2))return 1.65;
+    if(id==='croissantOven'&&h==='dough')return 2.8*fast;
+    if(id==='tartOven'&&h==='dough')return 3.6*fast;
+    return undefined;
+  }
   const f = { grill: 'burger', oven: 'pizza', coffee: 'coffee' }[id];
   if (f) {
     if (id === 'coffee' && S.br === 1) return h ? 'EMPTY_FIRST' : 2.6;
@@ -59,7 +67,9 @@ function doAct(id, p) {
   else if (fIdx !== undefined) {
     S.stock--;
     S.hold[p] = FOOD[fIdx];
-  } else if(id==='counterIn'){S.ready[FOOD.indexOf(h)]++;S.hold[p]='';}
+  } else if(id==='doughPrep'){if(S.dough>0)S.dough--;else S.stock-=2;S.hold[p]='dough';}
+  else if(id==='croissantOven'||id==='tartOven'){S.hold[p]=id==='croissantOven'?'croissant':'tart';}
+  else if(id==='counterIn'){S.ready[FOOD.indexOf(h)]++;S.hold[p]='';}
   else if(id==='counterOut'){const i=FOOD.findIndex((f,i)=>S.ready[i]>0&&S.t.some(t=>t.s===2&&t.f===f));const j=i<0?S.ready.findIndex(n=>n>0):i;S.ready[j]--;S.hold[p]=FOOD[j];}
   else if(id==='shelf'){
    if(h==='crate'){S.prepaid++;S.hold[p]='';}
@@ -82,13 +92,13 @@ function simulate(dt) {
   S.t.forEach((t, i) => {
     if (t.s === 1) {
       t.k += dt / (i>=9?9.5:4.8);
-      if (t.k >= 1) { t.s = 2; t.w = GUESTS[guestType(t.guest)].patience + (night && S.up.lights ? 30 : 0); }
+      if (t.k >= 1) { t.s = 2; t.w = GUESTS[guestType(t.guest)].patience + (RECIPE_BONUS[t.f]?20:0) + (night && S.up.lights ? 30 : 0); }
     } else if (t.s === 2) {
       t.w -= dt;
       if (t.w < 0) { t.s = 6; t.k = 0; t.dirty=false;S.lost++; S.rep = Math.max(0, S.rep - 1); }
     } else if (t.s === 3) {
       t.w -= dt;
-      if (t.w < 0) { t.s = 4; t.pay = PRICES[S.price] + (S.up.plants ? 5 : 0) + S.up.brand*2+GUESTS[guestType(t.guest)].tip; }
+      if (t.w < 0) { t.s = 4; t.pay = PRICES[S.price] + (RECIPE_BONUS[t.f]||0) + (S.up.plants ? 5 : 0) + S.up.brand*2+GUESTS[guestType(t.guest)].tip; }
     } else if (t.s === 4) {
       if (players.some(p => p.visible && Math.hypot(p.position.x - TP[i][0], p.position.z - TP[i][1]) < 2.0)) {
         const repay=Math.min(S.debt,t.pay);S.debt-=repay;S.money+=t.pay-repay;S.revenue+=t.pay;S.served++; t.pay=0; t.s=6;t.k=0;t.dirty=true;store(1);
@@ -110,7 +120,7 @@ function simulate(dt) {
     S.ai.cmv = 1;
     if ((cookT += dt) > 8.5) {
       cookT = 0;
-      const f = FOOD.findIndex((n, i) => S.t.filter(t => t.s === 2 && t.f === n).length > S.ready[i]+S.hold.filter(h=>h===n).length+Number(S.ai.reserved&&S.ai.wi===n));
+      const f = FOOD.findIndex((n, i) => i<3&&S.t.filter(t => t.s === 2 && t.f === n).length > S.ready[i]+S.hold.filter(h=>h===n).length+Number(S.ai.reserved&&S.ai.wi===n));
       if (f >= 0 && S.stock > 0 && S.br !== 2 && !(f === 2 && S.br === 1)) {
         S.ready[f]++; S.stock--;
       }
@@ -120,6 +130,6 @@ function simulate(dt) {
   simulateWaiter(dt);
 }
 function dropHeld(p){
- const h=S.hold[p];if(h==='crate')S.prepaid++;else if(h==='trash')S.bin++;
+ const h=S.hold[p];if(h==='crate')S.prepaid++;else if(h==='trash')S.bin++;else if(h==='dough')S.dough++;
  S.hold[p]='';store(1);
 }

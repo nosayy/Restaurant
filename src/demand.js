@@ -7,7 +7,7 @@ function demandPeriod(t){
  return {label:'Noc',interval:11,foods:['coffee','burger'],guests:['local','regular']};
 }
 const choose=(arr,r=Math.random())=>arr[Math.min(arr.length-1,Math.floor(r*arr.length))];
-function newGuest(){const p=demandPeriod(S.time);return {f:choose(p.foods),guest:choose(p.guests),wait:36};}
+function newGuest(){const p=demandPeriod(S.time);const foods=S.up.bakery?(S.time<45?[...p.foods,'croissant','croissant','tart']:[...p.foods,'croissant','tart']):p.foods;return {f:choose(foods),guest:choose(p.guests),wait:36};}
 function seatGuest(q,origin){
  const i=S.t.findIndex((t,i)=>activeTable(i)&&t.s===0);
  if(i<0)return false;

@@ -10,3 +10,6 @@ Local: 20/20 Node checks passed using available Three.js 0.180.0 geometry and GP
 
 ## Blok 0.7
 35/35 lokálnych testov: FIFO rad a jeho obnovenie, maximálna kapacita a odchod, dopyt a typy zákazníkov, stav parkoviska, kolízie zákazníkov na všetkých 12 trasách. GPU, živé dvojzariadenie a vizuálny dojem na mobile ešte neoverené.
+
+## Blok 0.8
+40/40 lokálnych testov vrátane úhrady a obnovy výstavby, dosiahnuteľnosti všetkých pekárenských staníc, spotreby surovín, migrácie piatich jedál, zachovania cesta a odomknutia dopytu. Node so stubom GPU; vizuál a živý co-op ešte neoverené.

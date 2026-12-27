@@ -20,7 +20,7 @@ function boot(saved){
 }
 test('first boot renders entire scene and runs game loop without GPU',()=>{
  const {run}=boot();run('loop(16);start();loop(32);loop(48)');
- assert.equal(run('mode'),'play');assert.equal(run('tables.length'),12);assert.equal(run('padVisuals.length'),14);
+ assert.equal(run('mode'),'play');assert.equal(run('tables.length'),12);assert.equal(run('padVisuals.length'),15);
  assert.ok(run('scene.children.length')>100);
 });
 test('migration preserves existing money and upgrades and fills missing fields',()=>{
@@ -220,4 +220,35 @@ test('parking cars and queue people correspond to persistent unlock and state',(
 test('customer paths to every built table avoid walls in the complete map',()=>{
  const {run}=boot();run('S.up.annex=1;S.up.terrace=1;S.up.tables=3;S.up.fountain=1;S.up.parking=1');
  assert.equal(run(`TP.every((_,i)=>{const a=customerPath(i);return a.every((p,j)=>j===0||walkLine(a[j-1],p));})`),true);
+});
+test('bakery has a reachable grey pad, persistent construction and all stations accessible from main kitchen',()=>{
+ const g=boot();g.run("S.money=2000;S.rep=32;buy('bakery',{x:PADS.bakery[0],z:PADS.bakery[1]});advanceConstruction(8);store(1)");
+ assert.equal(g.run('S.money'),650);assert.equal(g.run('S.up.bakery'),0);assert.equal(g.run("getAction('doughPrep','')"),undefined);
+ const h=boot(JSON.parse(g.storage.get('bistroV3')));assert.equal(h.run('S.builds.bakery'),14);
+ h.run('advanceConstruction(14);loop(16)');assert.equal(h.run('G.bakery.visible'),true);
+ assert.equal(h.run("['doughPrep','croissantOven','tartOven'].every(id=>!!findWalkPath([3,-5],ST[id],.5))"),true);
+});
+test('bakery recipes require purchased building and real dough; each batch consumes exactly two supplies',()=>{
+ const {run}=boot();run("S.up.bakery=1;players[0].position.set(...[11,0,-11])");
+ assert.equal(run("doAct('doughPrep',0)"),true);assert.equal(run('S.stock'),12);assert.equal(run('S.hold[0]'),'dough');
+ run('players[0].position.set(13.8,0,-11)');
+ assert.equal(run("doAct('croissantOven',0)"),true);assert.equal(run('S.hold[0]'),'croissant');assert.equal(run('S.stock'),12);
+ assert.equal(run("doAct('croissantOven',0)"),false);
+ run("players[0].position.set(-1,0,-3.15);doAct('counterIn',0)");
+ assert.equal(run('S.ready[3]'),1);assert.equal(run('S.hold[0]'),'');
+});
+test('bakery dough is recovered from guest disconnect and drop without creating stock',()=>{
+ const {run}=boot();run("S.up.bakery=1;S.hold[1]='dough';recoverGuest(S);S.hold[0]='dough';dropHeld(0)");
+ assert.equal(run('S.dough'),2);assert.equal(run('S.stock'),14);
+ run("players[0].position.set(11,0,-11);doAct('doughPrep',0);players[0].position.set(15.45,0,-8.5);doAct('tartOven',0)");
+ assert.equal(run('S.hold[0]'),'tart');assert.equal(run('S.dough'),1);assert.equal(run('S.stock'),14);
+});
+test('old ready inventory migrates to five recipes without changing existing items',()=>{
+ const {run}=boot({p:{ready:[2,4,1],money:350}});assert.equal(run('S.ready.join(",")'),'2,4,1,0,0');assert.equal(run('S.money'),350);
+});
+test('bakery demand is locked before construction and AI cook does not fabricate premium recipes',()=>{
+ const {run}=boot();assert.equal(run("Array.from({length:200},()=>newGuest().f).every(f=>!['croissant','tart'].includes(f))"),true);
+ run("S.up.bakery=1;S.up.cook=1;S.t[0]={s:2,f:'tart',w:60,k:1};cookT=10;simulate(.1)");
+ assert.equal(run('S.ready[4]'),0);assert.equal(run('S.stock'),14);
+ run("S.t[0]={s:3,f:'tart',k:1,w:0,guest:'local'};simulate(.1)");assert.equal(run('S.t[0].pay'),41);
 });

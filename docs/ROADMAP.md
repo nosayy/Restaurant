@@ -66,3 +66,8 @@ Zásady: jedna súvislá mapa, žiadny prestige, rebirth, sezónny wipe ani tla�
 - 17–18: štyri profily hostí, päť období dopytu a výber jedál.
 - 20: viditeľný čakací rad s trvalým uložením a FIFO usádzaním.
 - 38–39: parkované vozidlá a dekoratívna doprava; ďalšia infraštruktúra a počasie ostávajú plánom.
+
+## Implementácia 0.8
+- 2: pekáreň na severovýchodnej parcele, sivý nákupný box, fyzická časovaná výstavba, dva recepty.
+- 9–10: prvý viacstupňový recept (cesto -> pečenie), oddelené stanice. Samostatné druhy surovín ešte nie.
+- 34: croissant a koláč v existujúcom objednávkovom systéme.

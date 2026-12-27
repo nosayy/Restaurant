@@ -31,7 +31,7 @@ box(.18,2.3,.18,timber,17.4,1.15,9.25,parking);
 box(.72,.72,.12,mat('#29658f',.68),17.4,2.35,9.25,parking);
 makeSprite('P',.55,parking,17.4,2.35,9.34);
 const sites={};
-for(const [key,x,z,w,d] of [['annex',-13,-4.6,8,7],['parking',13.1,11.6,8.8,4.6]]){
+for(const [key,x,z,w,d] of [['annex',-13,-4.6,8,7],['parking',13.1,11.6,8.8,4.6],['bakery',13,-8,8,9]]){
  const site=grp();site.visible=false;
  box(w,.07,d,mat('#a59c86',.95),x,.035,z,site,false);
  for(const dx of [-w/2+.18,w/2-.18])for(const dz of [-d/2+.18,d/2-.18]){

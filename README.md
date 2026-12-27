@@ -25,3 +25,6 @@ Debnička stojí 32 €, kapacita skladu je 34 + 20 za úroveň skladu, veľkos�
 
 ## Blok 0.7 — živá prevádzka
 Raňajky, obed, popoludnie, večera a noc majú odlišný dopyt. Štyri typy hostí majú rozdielne čakanie a prepitné. Pri plných stoloch čakajú maximálne traja hostia vo viditeľnom rade a postupne sa usádzajú; neobslúžení odídu bez resetu. Zákazníci využívajú navigáciu po kolíznej mape. Na ulici jazdí dekoratívne vozidlo a vybudované parkovisko má tri zaparkované autá.
+
+## Blok 0.8 — pekáreň
+Pekáreň za 1 350 € a reputáciu 32 sa stavia 22 sekúnd na severovýchodnej parcele. Sivý box je pri zadnom sklade. Cesto spotrebuje dve jednotky surovín a dá sa upiecť v jednej z dvoch samostatných pecí: croissant (+9 €) alebo koláč (+15 €). Pripravené jedlo sa obsluhuje existujúcim cyklom alebo odovzdá na spoločnom pulte. Nové pečivo sa objaví v dopyte až po dokončení stavby. Pôvodný kuchár pripravuje iba pôvodné jedlá.

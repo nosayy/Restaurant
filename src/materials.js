@@ -98,6 +98,17 @@ function makeItemMesh(type) {
     cyl(0.14, 0.12, 0.03, 10, mat('#f4f4f6', 0.4), 0, 0.02, 0, g);
     cyl(0.09, 0.07, 0.16, 10, mat('#ffffff', 0.3), 0, 0.10, 0, g);
     cyl(0.075, 0.075, 0.02, 10, mat('#4e2b18', 0.4), 0, 0.175, 0, g);
+  } else if(type==='dough'){
+    box(.43,.025,.32,mat('#ae9069',.85),0,.015,0,g);
+    ball(.16,mat('#f3d9a8',.8),0,.095,0,g).scale.set(1.25,.48,.9);
+  } else if(type==='croissant'){
+    cyl(.24,.24,.03,14,mat('#faf4e5',.7),0,.02,0,g);
+    for(let i=0;i<7;i++){const angle=(i-3)*.33;const m=ball(.08+(.04*(1-Math.abs(i-3)/3)),mat(i%2?'#b46c26':'#d9973e',.69),Math.sin(angle)*.16,.11,Math.cos(angle)*.12-.06,g);m.scale.set(.9,.65,1.1);}
+  } else if(type==='tart'){
+    cyl(.22,.22,.025,14,mat('#faf4e5',.7),0,.02,0,g);
+    cyl(.16,.18,.08,16,mat('#bf813c',.76),0,.075,0,g);
+    cyl(.14,.14,.025,16,mat('#e7c589',.65),0,.127,0,g);
+    for(let i=0;i<5;i++)ball(.037,mat('#af3146',.63),Math.cos(i*1.25)*.082,.159,Math.sin(i*1.25)*.082,g);
   } else if (type === 'crate') {
     box(0.56, 0.38, 0.44, mat('#c99a5b', 0.85), 0, 0.19, 0, g);
     box(0.58, 0.06, 0.08, mat('#8a5a3b', 0.8), 0, 0.39, 0, g);
