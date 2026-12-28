@@ -4,7 +4,7 @@
 Jedno veľké živé mesto, jedna hlavná reštaurácia rastúca z malej prevádzky na najväčšiu v meste. Názov Restaurant. Žiadny prestige, rebirth, reset ani povinné ďalšie prevádzky.
 
 ## Herný a vizuálny smer
-Inšpirácia Hotel Tycoon: štylizovaný detailný 3D svet, izometrická kamera s posunom a zoomom, čitateľné miestnosti, animovaní zákazníci a zamestnanci. Originálne modely a rozhranie. Hráč riadi podnik dotykom, nie povinným ovládaním avatara. Fyzické dodávky, varenie a logistika sú viditeľné animované procesy. Výstavba a investície priamo v kontexte miestností, bez sivých nákupných blokov. Permanentný progres, sólo a spoločný CO-OP. Žiadne nútené reklamy ani umelé časové bariéry.
+Inšpirácia Hotel Tycoon: štylizovaný detailný 3D svet, izometrická kamera s posunom a zoomom, čitateľné miestnosti, animovaní zákazníci a zamestnanci. Originálne modely a rozhranie. Hráč priamo ovláda vlastnú postavu; pohyb, fyzická práca a spolupráca sú základom hry. Fyzické dodávky, varenie a logistika sú viditeľné animované procesy. Výstavba a investície priamo v kontexte miestností, bez sivých nákupných blokov. Permanentný progres, sólo a spoločný CO-OP. Žiadne nútené reklamy ani umelé časové bariéry.
 
 ## Pracovný postup
 Android-first, čisté HTML/CSS/JS, modulárny 3D engine, GitHub Pages. Najprv funkčný ucelený herný cyklus, potom rozšírenia. Pred zmenou čítať aktuálny kód a plán. Samostatne testovať logiku, reálny render, mobilný výkon, ukladanie a priechodnosť. Po dvoch neúspechoch zmeniť diagnostický prístup. Commitovať overené zmeny, zaznamenávať stav a neoznačovať neoverené funkcie za hotové. Hostiteľ autoritatívny nad ekonomikou; trvalý online svet vyžaduje samostatne vyriešenú serverovú architektúru.
@@ -16,5 +16,5 @@ QA: run focused deterministic tests before full browser journeys. Browser waits 
 ## Záväzný režim dokončenia hry
 Najprv implementovať všetky schválené herné systémy v ucelených blokoch. CI je manuálne spúšťané; počas implementácie iba lokálne kontroly syntaxe a integrácie. Po dokončení vykonať jeden komplexný QA cyklus, zhromaždiť chyby, opraviť ich hromadne a vykonať záverečný regresný cyklus. Nezastavovať vývoj čakaním na jednotlivé testy. Neoverené mechaniky označiť ako implementované, nie ako akceptované.
 
-## Updated gameplay direction
-Hybrid isometric management and playable owner mode approved by user. Preserve management systems, add direct movement and meaningful contextual work, then multiplayer avatars. Do not remove management mode. Mobile joystick and keyboard support.
+## Záväzný herný smer — 28.12.2026
+Používateľ potvrdil Hotel Tycoon: My Idle Game 3D ako referenciu, preferuje aktuálnu verziu. Restaurant je originálny aktívny 3D tycoon, nie manažérsky simulátor ani hybrid s voliteľným avatarom. CO-OP je jadro od prvej minúty: samostatné postavy, spoločný svet, financie a progres, fyzické interakcie a práca. Kamera sleduje postavu, mobilný joystick a kontextové akcie, nákup a odomykanie priamo vo svete. Manažérske obrazovky nesmú byť hlavnou hrateľnosťou. Prepracovať priestor a herný cyklus podľa overenej aktuálnej referencie; nefixovať rozmery bez overenia. Najprv funkčný spoločný vertikálny rez, až potom ďalšie systémy. Zachovať použiteľný kód a históriu; nemažať repozitár bez súhlasu. Aktuálny gameplay referencie ešte nebol detailne overený.
