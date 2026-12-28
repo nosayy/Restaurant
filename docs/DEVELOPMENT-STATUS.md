@@ -123,3 +123,5 @@ Manual dish collection and sink washing: dirty table cleared on collection, carr
 Owner-operated supply deliveries now wait in a receiving queue, require physical crate pickup and kitchen storage, with visible crate models. Existing automatic worlds and owner worlds with cook/manager retain automatic stock receipt. Pending crates and carry state persisted in world. Capacity accounting and access path require follow-up; full QA deferred.
 
 Timed contextual owner actions with progress HUD, cancel on movement or changed target, arm work animation and command dispatch only on completion. Durations provisional, no authoritative multiplayer timing yet. Full QA deferred.
+
+Rework stage 1: enlarged surrounding walkable plot (22×24), side zones and receiving forecourt, moved neighboring buildings outward, added decorative storage and planting, smoother wider follow camera. Existing dining/kitchen footprint and NPC navigation retained temporarily; side zones are not yet functional rooms. Collision and visual QA pending.
