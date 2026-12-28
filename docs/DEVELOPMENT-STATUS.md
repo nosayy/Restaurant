@@ -51,3 +51,5 @@ User reports smooth mobile gameplay on screenshot of starter restaurant; FPS not
 Added optional per-recipe ingredient stock, targeted delivery orders priced by recipe cost, stock-aware cooking and menu controls. Legacy generic stock migrates on first targeted order; generic restock remains compatible. Detailed ingredient model is portion-based, not individual raw components. Stage tests pending.
 
 Separated ingredient orders into Stock tab, low-stock indicators and stock consistency validation. Existing quick restock button now opens stock management; browser test must be updated to order via new UI before stage acceptance.
+
+Expanded browser acceptance to buy annex and both tables, expand kitchen, hire all assistants, order each ingredient, serve 20 customers, drain, save and reload. Localhost-only QA funding isolates expansion tests from economy grind. Normal progression affordability remains separate. Awaiting CI result.
