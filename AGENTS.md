@@ -15,3 +15,6 @@ QA: run focused deterministic tests before full browser journeys. Browser waits 
 
 ## Záväzný režim dokončenia hry
 Najprv implementovať všetky schválené herné systémy v ucelených blokoch. CI je manuálne spúšťané; počas implementácie iba lokálne kontroly syntaxe a integrácie. Po dokončení vykonať jeden komplexný QA cyklus, zhromaždiť chyby, opraviť ich hromadne a vykonať záverečný regresný cyklus. Nezastavovať vývoj čakaním na jednotlivé testy. Neoverené mechaniky označiť ako implementované, nie ako akceptované.
+
+## Updated gameplay direction
+Hybrid isometric management and playable owner mode approved by user. Preserve management systems, add direct movement and meaningful contextual work, then multiplayer avatars. Do not remove management mode. Mobile joystick and keyboard support.

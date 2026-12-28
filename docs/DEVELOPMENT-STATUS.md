@@ -109,3 +109,5 @@ Customer patience for waiting/queued guests by profile, unpaid departures with r
 Two-person groups share a table and same dish, consume and pay for two portions, count both served; companion follows lead actor visually. Automatic reservations unlock at reputation 65, reserve free tables until arrival or expiration, dashboard count. No independent companion navigation or individual dish choice. Full QA deferred.
 
 Dynamic fictional competitors accumulate visitors and changing reputation/score, influence demand, and replace fixed ranking thresholds. Rival simulation is aggregate and deterministic, not individual agents or a full rival economy. Full QA deferred.
+
+Hybrid gameplay foundation: playable owner, camera follow, joystick/WASD, contextual order/serve/clean/cook assistance and management toggle. Local collision uses existing grid; manual action authority proximity and multiplayer avatars not yet implemented. Full QA deferred.
