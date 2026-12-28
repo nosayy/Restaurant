@@ -101,3 +101,5 @@ Art detail pass: cached rounded furniture/body geometry, tableware for expanded 
 City detail pass: eight animated sidewalk pedestrians, parking occupancy visualization linked to restaurant guests, and three fictional competitor storefront signs. Pedestrians and parked cars are decorative, not independent economic agents. Visual/performance QA deferred.
 
 Finance dashboard with daily and cumulative net results, table and staff occupancy, external queue and seven-day revenue/expense history. Responsive management panel and scrollable footer. Historical days begin tracking after update; no fabricated past data. Full QA deferred.
+
+Added optional synthesized original background melody, sale/delivery/warning sounds, persisted sound toggles and transient stock/delivery/order notifications. Audio starts after user gesture; no external audio assets. Full QA deferred.
