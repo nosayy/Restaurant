@@ -131,3 +131,5 @@ Rework stage 1b: separate west storage room with opening to dining room, receivi
 Rework stage 1c: split kitchen counter with central access, updated navigation obstacle, bounded kitchen interaction to actual kitchen, labeled four existing work zones and added prep/grill props. No new recipe simulation or multiplayer authority yet. Browser QA pending.
 
 Rework stage 1d: four contextual world purchase pads for terrace, terrace tables, annex and restock, visible by existing state prerequisites, reuse existing host command validation. Existing prices retained. No automatic proximity debit; use action button. Visual and multiplayer QA pending.
+
+Rework stage 1e: world pads for first cook, first waiter, first kitchen upgrade and kitchen expansion; existing command costs and prerequisites preserved. Short pad lift/scale effect on availability loss with cash reduction; heuristic visual effect, not authoritative purchase event. QA pending.
