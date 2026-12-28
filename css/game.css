@@ -9,3 +9,5 @@
 #gameNotice{position:fixed;top:125px;left:50%;transform:translateX(-50%);z-index:20;background:#244b3e;color:#fff5df;padding:12px 18px;border-radius:12px;max-width:90vw;box-shadow:0 4px 16px #17372b44;pointer-events:none}#gameNotice[hidden]{display:none}.game-dialog input[type=checkbox]{width:22px;height:22px;accent-color:#326d57}
 
 #movePad{position:fixed;left:20px;bottom:85px;width:108px;height:108px;border-radius:50%;background:#244b3e55;border:2px solid #fff9ed99;display:grid;place-items:center;touch-action:none;z-index:10}#moveKnob{width:42px;height:42px;border-radius:50%;background:#fff9edcc;pointer-events:none}#playerAction{position:fixed;right:20px;bottom:85px;min-width:105px;min-height:64px;z-index:10}#movePad[hidden],#playerAction[hidden]{display:none}
+
+#workProgress{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#fff9edee;padding:10px 14px;border-radius:12px;width:min(220px,45vw);z-index:11;text-align:center;pointer-events:none}#workProgress[hidden]{display:none}.work-track{height:8px;background:#d7e1d6;border-radius:8px;overflow:hidden;margin-top:8px}#workFill{height:100%;width:0;background:#326d57;border-radius:8px}

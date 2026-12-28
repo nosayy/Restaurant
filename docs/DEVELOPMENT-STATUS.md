@@ -121,3 +121,5 @@ Manual kitchen workflow split into preparation (left), cooking (center), pickup/
 Manual dish collection and sink washing: dirty table cleared on collection, carried dirty dishes block meal pickup/preparation until washed, visible stacked plates and sink station. Automated cleaning unchanged. Washing is instant contextual action, not timed animation; final QA deferred.
 
 Owner-operated supply deliveries now wait in a receiving queue, require physical crate pickup and kitchen storage, with visible crate models. Existing automatic worlds and owner worlds with cook/manager retain automatic stock receipt. Pending crates and carry state persisted in world. Capacity accounting and access path require follow-up; full QA deferred.
+
+Timed contextual owner actions with progress HUD, cancel on movement or changed target, arm work animation and command dispatch only on completion. Durations provisional, no authoritative multiplayer timing yet. Full QA deferred.
