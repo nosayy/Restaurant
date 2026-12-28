@@ -43,3 +43,5 @@ Integrated grid routing into scene waypoint movement with static furniture, wall
 Added bounded lateral steering for moving guests and waiters near other moving agents, checking static occupancy before offset. This is soft avoidance, not a collision guarantee; no waiting deadlock introduced. Browser regression required.
 
 Navigation acceptance run 52284603960: both jobs passed. Added east dining annex with two additional tables, gated purchase, save compatibility and management UI. Prices are provisional (1500/750 EUR). New annex browser routes and visuals pending verification.
+
+Annex now has contextual world purchase interaction, windows and plants, and waiter routes through the connecting doorway. Pending full annex browser acceptance.
