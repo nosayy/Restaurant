@@ -35,3 +35,5 @@ Management UI split into construction, staff, menu and finance tabs; reputation 
 Stage QA gate: added construction, delivery, price and 15,000-tick stress tests; browser journey covers purchases, staff, menu, delivery, 20 customers, reload and screenshots/trace. QA snapshot hook restricted to localhost. Results pending.
 
 Starter acceptance run 52283795194 succeeded (simulation and browser). Next stage: guests now approach from sidewalk, use separate terrace/interior aisles and retain table until physical departure. Added regression test. Fixed waypoint navigation remains; no collision avoidance yet.
+
+Added deterministic bounded A* grid routing module and tests for obstacles, unreachable destinations and same-cell routes. Not yet connected to scene movement; next integrate furniture occupancy and approach points.
