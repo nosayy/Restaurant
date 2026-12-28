@@ -67,3 +67,5 @@ Owner-directed workflow: full implementation first, consolidated QA then batch f
 Expanded menu to six dishes, unlock salad with terrace, pizza with annex, soup with kitchen expansion. Added matching food props, pricing and supplier UI, stock migration. Implementation-first; full QA deferred. Existing three-item test expectations need updating in consolidated QA.
 
 Added marketing campaigns, paid demand boosts, campaign countdown and daily financial reporting. Game day is 1440 simulation ticks. Prices and durations provisional. Full QA deferred per owner instructions.
+
+Added city clock, lunch/evening peaks and quieter night, three customer profiles with dish preferences and visible clothing distinction. Districts currently logical demand sources, not new physical city geometry. Full QA deferred.
