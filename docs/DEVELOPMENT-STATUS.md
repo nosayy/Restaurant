@@ -9,3 +9,5 @@ Run 52281130158 on 08cf6e4: simulation and browser both success. Added entrance 
 Block 9: arrival phase 9 ticks and waiter task budget 10 ticks. Timing approximation only, not authoritative path arrival; actual navigation and browser timing verification remain open. New CI pending.
 
 Run 52282021689: accelerated browser and simulation passed. Added explicit paid departure interval before cleaning; rendering still needs departure phase integration.
+
+Stage implementation: investment panel, three upgrade categories with three levels, cash accounting, persistent optional upgrade fields, visible upgrade markers and departure animation. Not full construction or hiring; stage remains open. CI not awaited between implementation commits.
