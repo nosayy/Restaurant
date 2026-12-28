@@ -57,3 +57,5 @@ Expanded browser acceptance to buy annex and both tables, expand kitchen, hire a
 Run 52286985120 simulation passed, browser timed out. Added named wait diagnostics with full state and page errors; removed unnecessary waiter intermediate waypoint and consume reached movement nodes immediately. Root cause not yet confirmed; rerun required.
 
 Reduced browser wait ceiling to 60 seconds and changed throughput acceptance to per-progress checkpoints, preserving 20-customer target. Diagnostics report state on timeout. No confirmed new pass yet.
+
+Fixed arriving guest route retry after path failure and prevented failed paths from triggering seated animation. Restored already-seated guests directly to their seats on reload. Prepared on separate branch to avoid cancelling main CI. Root cause of expansion throughput timeout remains unconfirmed.
