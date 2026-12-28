@@ -33,3 +33,5 @@ Terrace is now a separate permanent construction investment (900 EUR), unlocking
 Management UI split into construction, staff, menu and finance tabs; reputation in HUD; rounded character heads and facial details. Visual verification pending. Next gate: consolidate tests for entire starter restaurant stage.
 
 Stage QA gate: added construction, delivery, price and 15,000-tick stress tests; browser journey covers purchases, staff, menu, delivery, 20 customers, reload and screenshots/trace. QA snapshot hook restricted to localhost. Results pending.
+
+Starter acceptance run 52283795194 succeeded (simulation and browser). Next stage: guests now approach from sidewalk, use separate terrace/interior aisles and retain table until physical departure. Added regression test. Fixed waypoint navigation remains; no collision avoidance yet.
