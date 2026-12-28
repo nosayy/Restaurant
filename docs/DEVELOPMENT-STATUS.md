@@ -47,3 +47,5 @@ Navigation acceptance run 52284603960: both jobs passed. Added east dining annex
 Annex now has contextual world purchase interaction, windows and plants, and waiter routes through the connecting doorway. Pending full annex browser acceptance.
 
 User reports smooth mobile gameplay on screenshot of starter restaurant; FPS not measured and annex not verified on device. Added kitchen expansion (1200 EUR), third cook/waiter slots, independent tasks, wages, rendering, UI and save support. Second assistant price 1100 EUR provisional. New stage acceptance pending.
+
+Added optional per-recipe ingredient stock, targeted delivery orders priced by recipe cost, stock-aware cooking and menu controls. Legacy generic stock migrates on first targeted order; generic restock remains compatible. Detailed ingredient model is portion-based, not individual raw components. Stage tests pending.
