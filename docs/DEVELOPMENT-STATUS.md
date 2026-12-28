@@ -75,3 +75,5 @@ Expanded physical city with four additional blocks, connecting streets, public p
 Implemented purchasable parking, takeaway and delivery channels, external order queue, stock consumption, revenue and visible facilities. External orders currently use a separate timed preparation queue, not shared cook slots; balance and save validation deferred to consolidated QA. Prices provisional.
 
 Added purchasable bakery, banquet facility and staff training, visible facility models, periodic stock-consuming facility orders and training speed bonus. Facility orders are abstracted, not physical customer or cook tasks; upper floors and shared capacity remain outstanding. Full QA deferred.
+
+Added upper floor purchase and four additional tables, floor view toggle, save capacity and shared kitchen/waiter simulation. Upper floor arrival and waiter transitions currently abstracted (direct positioning), stairs decorative; physical vertical navigation and floor selection hit testing outstanding. Full QA deferred.
