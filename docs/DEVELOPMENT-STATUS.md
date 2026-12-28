@@ -21,3 +21,5 @@ Added adjustable menu prices with bounded commands and price locked at guest arr
 Added price-sensitive demand interval and reputation changes for completed service, expensive meals and stock shortages; displayed reputation and arrival interval in management. Balance provisional; stage validation pending.
 
 Supply orders now reserve cash immediately and deliver after 12 simulation ticks, one pending delivery at a time; HUD countdown and basic van visualization. Existing browser save test still checks expense; full logistics and stock receipt checks to be added at stage gate. No CI wait.
+
+Replaced assistant speed bonuses with independent parallel cook/waiter task slots, animated individual waiter routes, and save reference checks. Fixed waypoints remain; no collision avoidance or stage acceptance yet.
