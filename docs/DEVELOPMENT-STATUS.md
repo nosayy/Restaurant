@@ -97,3 +97,5 @@ Visual service pass: cookware and steam linked to cook occupancy, visible takeaw
 Art pass: clock-driven sky and lighting, warm interior lights, illuminated street lamps, window details and striped entrance awnings. Procedural geometry only; no visual or performance QA yet.
 
 Art detail pass: cached rounded furniture/body geometry, tableware for expanded tables, chef hats/aprons, waiter uniforms, hands and shoes, layered tree canopies and oven fronts. No browser or performance QA yet.
+
+City detail pass: eight animated sidewalk pedestrians, parking occupancy visualization linked to restaurant guests, and three fictional competitor storefront signs. Pedestrians and parked cars are decorative, not independent economic agents. Visual/performance QA deferred.
