@@ -41,3 +41,5 @@ Added deterministic bounded A* grid routing module and tests for obstacles, unre
 Integrated grid routing into scene waypoint movement with static furniture, wall and kitchen counter occupancy. Exact final approach points retained; unreachable routes do not signal arrival. Dynamic agent avoidance and physical clearance still pending; stage QA not yet run.
 
 Added bounded lateral steering for moving guests and waiters near other moving agents, checking static occupancy before offset. This is soft avoidance, not a collision guarantee; no waiting deadlock introduced. Browser regression required.
+
+Navigation acceptance run 52284603960: both jobs passed. Added east dining annex with two additional tables, gated purchase, save compatibility and management UI. Prices are provisional (1500/750 EUR). New annex browser routes and visuals pending verification.
