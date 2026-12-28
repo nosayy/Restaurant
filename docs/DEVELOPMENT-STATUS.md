@@ -5,3 +5,5 @@ Commit c9ddfbe: CI success, syntax a jednotkové testy. Nový blok pridáva Play
 Browser run 52280858761: simulation success, browser failed before game launch because ubuntu-latest resolves to unsupported Ubuntu 26.04 for Playwright 1.56.1. Pinned runner to ubuntu-24.04. New run not yet verified.
 
 Run 52281130158 on 08cf6e4: simulation and browser both success. Added entrance canopy, sign and benches; new visual changes await CI. Screenshot visual inspection, physical mobile performance and general navigation still outstanding.
+
+Block 9: arrival phase 9 ticks and waiter task budget 10 ticks. Timing approximation only, not authoritative path arrival; actual navigation and browser timing verification remain open. New CI pending.
