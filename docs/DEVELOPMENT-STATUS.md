@@ -81,3 +81,5 @@ Added upper floor purchase and four additional tables, floor view toggle, save c
 Added manager hiring, recurring wages, optional automatic ingredient purchasing with 500 EUR cash reserve and configurable 10/20/30 portion target. Uses existing delivery command and persists in world state. No independent manager character yet; full QA deferred.
 
 Added permanent progression milestones, one-time rewards, city score and ranking against five fictional fixed-score competitors. Awards tracked separately from sales revenue. Competitors are benchmarks, not independently simulated restaurants. Full QA deferred.
+
+Added pause/main menu, continue, four-step skippable onboarding, manual save request and three persisted graphics quality presets. Menu pauses simulation; browser QA will need to click continue/tutorial skip. No full QA run.
