@@ -37,3 +37,5 @@ Stage QA gate: added construction, delivery, price and 15,000-tick stress tests;
 Starter acceptance run 52283795194 succeeded (simulation and browser). Next stage: guests now approach from sidewalk, use separate terrace/interior aisles and retain table until physical departure. Added regression test. Fixed waypoint navigation remains; no collision avoidance yet.
 
 Added deterministic bounded A* grid routing module and tests for obstacles, unreachable destinations and same-cell routes. Not yet connected to scene movement; next integrate furniture occupancy and approach points.
+
+Integrated grid routing into scene waypoint movement with static furniture, wall and kitchen counter occupancy. Exact final approach points retained; unreachable routes do not signal arrival. Dynamic agent avoidance and physical clearance still pending; stage QA not yet run.
