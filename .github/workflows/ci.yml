@@ -1,5 +1,8 @@
 name: Restaurant checks
 on: [push, pull_request]
+concurrency:
+  group: restaurant-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   simulation:
     runs-on: ubuntu-24.04
@@ -19,7 +22,14 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save playwright@1.56.1
-      - run: npx playwright install --with-deps chromium
+      - uses: actions/cache@v4
+        id: chromium-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: chromium-ubuntu24-playwright-1.56.1
+      - if: steps.chromium-cache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium
+      - run: npx playwright install-deps chromium
       - run: |
           python3 -m http.server 8080 > /tmp/restaurant-server.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/ >/dev/null && break; sleep 1; done
