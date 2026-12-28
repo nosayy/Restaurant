@@ -1,3 +1,3 @@
 # Stav vývoja
 
-Prvý a druhý blok: CI success (667d297, 4f80084). Tretí blok: IndexedDB snapshoty, predchádzajúca záloha, validácia referencií, obnova pri štarte, autosave 30 s a po príkazoch, test validácie. Reálny IndexedDB reload a WebGL ešte neoverené; nový CI čaká. Navigácia a pracovné animácie stále chýbajú. Zásoby a grafika prototypové. Ďalší blok: browser QA a navigácia.
+Prvé dva bloky CI success. IndexedDB blok CI pri poslednej kontrole queued. Štvrtý blok: vizuálne trasy cez uličky pre hostí a čašníka, odchod hostí, kĺbové procedurálne animácie rúk a nôh, jedenie a varenie. Trasy sú pevné pre štartovací pôdorys, nie všeobecný A*; simulácia zatiaľ nečaká na fyzický príchod. Browser a výkon neoverené. Ďalej reálny browser test, korekcie trás a prepojenie časovania simulácie.
