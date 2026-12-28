@@ -117,3 +117,5 @@ New worlds start owner-operated: manual order/serve/clean and kitchen start, sta
 Manual food transport: pick up ready order at kitchen, reserve it in carried phase, show tray on owner, serve only matching table, or return to kitchen. Automatic waiters ignore carried orders. Shared carry slot is temporary until per-player authority; proximity is client-side, visual QA deferred.
 
 Manual kitchen workflow split into preparation (left), cooking (center), pickup/return (right), with colored station markers. Prepared order reserved from automated cooks, cleared if guest leaves. Ingredients deducted at cooking start, not preparation. Station distances and visual accessibility unverified; final QA deferred.
+
+Manual dish collection and sink washing: dirty table cleared on collection, carried dirty dishes block meal pickup/preparation until washed, visible stacked plates and sink station. Automated cleaning unchanged. Washing is instant contextual action, not timed animation; final QA deferred.
