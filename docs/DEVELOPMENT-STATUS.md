@@ -115,3 +115,5 @@ Hybrid gameplay foundation: playable owner, camera follow, joystick/WASD, contex
 New worlds start owner-operated: manual order/serve/clean and kitchen start, staff hiring unlocks automatic work; legacy saves preserve previous automatic operation. Owner cooking uses primary slot; wage baseline removed for new worlds. Staffing counts and visual assistant mapping require follow-up normalization; full QA deferred.
 
 Manual food transport: pick up ready order at kitchen, reserve it in carried phase, show tray on owner, serve only matching table, or return to kitchen. Automatic waiters ignore carried orders. Shared carry slot is temporary until per-player authority; proximity is client-side, visual QA deferred.
+
+Manual kitchen workflow split into preparation (left), cooking (center), pickup/return (right), with colored station markers. Prepared order reserved from automated cooks, cleared if guest leaves. Ingredients deducted at cooking start, not preparation. Station distances and visual accessibility unverified; final QA deferred.
