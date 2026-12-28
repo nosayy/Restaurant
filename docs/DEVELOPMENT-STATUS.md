@@ -87,3 +87,5 @@ Added pause/main menu, continue, four-step skippable onboarding, manual save req
 Added experimental PeerJS host-authoritative co-op, up to three guests, state snapshots, sequenced commands and remote simulation suppression. Not persistent without host; no authentication, reconnection, remote save or multiplayer QA yet. Existing renderer assumes monotonic world expansions; joining different local layouts needs further integration.
 
 CO-OP reconnect attempts every 2.5 seconds after disconnect, session epoch/revision filtering, per-client command sequence retention across reconnect and player count. Commands while disconnected are rejected, not replayed. Host restart persistence, authentication and real multiplayer verification remain outstanding.
+
+Unified external takeaway, delivery, bakery and banquet production with existing cook capacity. Orders reserve ingredients, wait for an available cook slot, prepare, dispatch and credit revenue once. Dine-in orders retain priority. Bakery uses fries ingredient stock and banquet burger stock as provisional proxies; dedicated recipes and physical dispatch animation outstanding. Full QA deferred.
