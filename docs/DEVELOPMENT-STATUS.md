@@ -63,3 +63,5 @@ Fixed arriving guest route retry after path failure and prevented failed paths f
 Run 52288049358 served 22 customers with zero JS errors; guest 7 at table 6 remained arriving. Narrowed table grid obstacle to actual table half-width and added annex side aisle waypoint. Includes guest retry and reload fix. Verification pending.
 
 Owner-directed workflow: full implementation first, consolidated QA then batch fixes and final regression. CI now manual dispatch only. Existing tests retained. No new test launched by this change.
+
+Expanded menu to six dishes, unlock salad with terrace, pizza with annex, soup with kitchen expansion. Added matching food props, pricing and supplier UI, stock migration. Implementation-first; full QA deferred. Existing three-item test expectations need updating in consolidated QA.
