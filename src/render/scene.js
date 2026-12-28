@@ -10,6 +10,12 @@ box(12,.3,10,0,.05,0,0xe5c8a2);for(let x=-5.5;x<6;x++)for(let z=-4.5;z<5;z++)box
 box(12,2.4,.22,0,1.4,-5,0xf6e9d4);box(.22,2.4,10,-6,1.4,0,0xf6e9d4);box(12,.22,.3,0,.35,5,0x936b4c);box(.22,.22,10,6,.35,0,0x936b4c);
 box(11,.06,3.2,0,.27,-3.2,0xb8c9c4);for(let x=-4.8;x<=4.8;x+=1.6){box(1.45,.9,1.05,x,.73,-4.2,0x77918d);box(1.5,.1,1.1,x,1.23,-4.2,0xe3e9e4);box(1.1,.08,.04,x,.9,-3.65,0x354c49);}
 box(1.2,1.8,1.1,4.9,1.18,-2.8,0xc9d8d5);box(.07,.6,.07,4.5,1.3,-2.2,0x475e59);box(4,.95,.8,0,.75,-1.7,0xb48b60);box(4.1,.12,.9,0,1.28,-1.7,0xf5e7cc);
+// Dining details and recognizable kitchen fittings.
+for(let i=0;i<3;i++){const x=-3.6+i*3.6;box(.38,.025,.38,x-.43,1.08,2,0xfaf6e8);box(.38,.025,.38,x+.43,1.08,2,0xfaf6e8);box(.12,.22,.12,x,1.18,2,0x557c61);box(.25,.13,.25,x,1.34,2,0x78a45f);}
+for(const x of [-4.8,-1.6,1.6]){for(const dx of [-.35,.35])box(.25,.035,.28,x+dx,1.30,-4.2,0x35413e);}
+box(.7,.48,.55,2.8,1.54,-1.7,0x465b56);box(.55,.08,.42,2.8,1.25,-1.25,0xc3b29a);
+for(const x of [-4.5,0,4.5]){box(.8,.12,.32,x,1.65,-4.75,0x956e4e);for(const dx of [-.24,0,.24])box(.16,.27,.16,x+dx,1.85,-4.75,0xe8e2d2);}
+for(const x of [-5.3,5.3]){box(.48,.5,.48,x,.5,4.35,0xc28b60);box(.55,.55,.55,x,1.02,4.35,0x52855a);}
 const seats=[];for(let i=0;i<3;i++){const x=-3.6+i*3.6;box(1.65,.12,1.1,x,1,2,0xb77f4b);for(const dx of [-.65,.65])for(const dz of [-.4,.4])box(.13,.75,.13,x+dx,.61,2+dz,0x775438);for(const z of [.95,3.05]){box(.65,.12,.65,x,.64,z,0x548b75);box(.65,.65,.1,x,.95,z+(z>2?.28:-.28),0x548b75);for(const dx of [-.24,.24])box(.09,.4,.09,x+dx,.4,z,0x775438);}seats.push(new T.Vector3(x,.66,3.05));}
 for(const x of [-8,8])for(const z of [-3,3]){box(.3,1.5,.3,x,.75,z,0x88664a);const m=new T.Mesh(new T.IcosahedronGeometry(1.1,1),new T.MeshStandardMaterial({color:0x5b9767}));m.position.set(x,2,z);m.castShadow=true;scene.add(m);}
 function person(color){const g=new T.Group();scene.add(g);box(.48,.62,.32,0,.65,0,color,g);box(.36,.36,.34,0,1.13,0,0xe9b58e,g);box(.4,.13,.37,0,1.35,0,0x574332,g);g.userData.legs=[];g.userData.arms=[];for(const x of [-.13,.13]){const limb=new T.Group();limb.position.set(x,.35,0);g.add(limb);box(.17,.35,.2,0,-.17,0,0x384b55,limb);g.userData.legs.push(limb);}for(const x of [-.32,.32]){const limb=new T.Group();limb.position.set(x,.86,0);g.add(limb);box(.15,.43,.16,0,-.18,0,color,limb);g.userData.arms.push(limb);}return g;}
