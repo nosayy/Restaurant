@@ -39,3 +39,5 @@ Starter acceptance run 52283795194 succeeded (simulation and browser). Next stag
 Added deterministic bounded A* grid routing module and tests for obstacles, unreachable destinations and same-cell routes. Not yet connected to scene movement; next integrate furniture occupancy and approach points.
 
 Integrated grid routing into scene waypoint movement with static furniture, wall and kitchen counter occupancy. Exact final approach points retained; unreachable routes do not signal arrival. Dynamic agent avoidance and physical clearance still pending; stage QA not yet run.
+
+Added bounded lateral steering for moving guests and waiters near other moving agents, checking static occupancy before offset. This is soft avoidance, not a collision guarantee; no waiting deadlock introduced. Browser regression required.
