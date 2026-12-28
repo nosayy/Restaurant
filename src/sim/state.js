@@ -1,3 +1,4 @@
+import {customerTick,paidReview} from './customers.js';
 import {supplyCommand,supplyTick} from './suppliers.js';
 import {progressionCommand} from './progression.js';
 import {managementCommand,managementTick} from './management.js';
@@ -19,9 +20,9 @@ for(const g of s.guests){if(g.phase==='arriving'&&--g.left<=0&&arrival.guest(g.i
 for(const g of s.guests){if(g.phase==='eat'&&--g.left<=0){g.phase='pay';}}
 for(const slot of ['cook','cook2','cook3'])if(s[slot]!=null){const g=s.guests.find(g=>g.id===s[slot]);if(--g.left<=0){g.phase='ready';s[slot]=null;}}
 for(const slot of ['waiter','waiter2','waiter3'])if(s[slot]!=null){const g=s.guests.find(g=>g.id===s[slot]);if(--g.left<=0&&arrival.waiter(g.id,g.phase,slot)){if(g.phase==='ordering')g.phase='queued';else if(g.phase==='serving'){g.phase='eat';g.left=10;}else if(g.phase==='cleaning'){s.tables[g.table].guest=null;s.guests=s.guests.filter(x=>x.id!==g.id);}s[slot]=null;}}
-for(const g of s.guests){if(g.phase==='pay'){const p=g.price??s.prices?.[g.recipe]??recipes[g.recipe].price;s.cash+=p;s.revenue+=p;s.served++;s.reputation=Math.max(0,Math.min(100,(s.reputation??50)+((s.tick-(g.born??s.tick)<65)?1:-1)-(p>recipes[g.recipe].price*1.5?2:0)));g.phase='departing';g.left=6;}}
+for(const g of s.guests){if(g.phase==='pay'){const p=g.price??s.prices?.[g.recipe]??recipes[g.recipe].price;s.cash+=p;s.revenue+=p;s.served++;paidReview(s,g,recipes[g.recipe]);s.reputation=Math.max(0,Math.min(100,(s.reputation??50)+((s.tick-(g.born??s.tick)<65)?1:-1)-(p>recipes[g.recipe].price*1.5?2:0)));g.phase='departing';g.left=6;}}
 for(const g of s.guests){if(g.phase==='departing'&&--g.left<=0&&(!arrival.departure||arrival.departure(g.id)))g.phase='dirty';}
 for(const slot of ['cook','cook2','cook3'].slice(0,1+(s.staff?.cook||0)))if(s[slot]==null&&!externalBusy(s,slot)){const g=s.stock>0?s.guests.find(g=>g.phase==='queued'&&(!s.ingredients||s.ingredients[g.recipe]>0)):null;if(g){if(s.ingredients)s.ingredients[g.recipe]--;s.stock--;g.phase='cook';g.left=Math.max(3,recipes[g.recipe].time-2*(s.upgrades?.kitchen||0)-(s.facilities?.training?1:0));s[slot]=g.id;}else assignExternal(s,slot,recipes);}
 for(const slot of ['waiter','waiter2','waiter3'].slice(0,1+(s.staff?.waiter||0)))if(s[slot]==null){const g=s.guests.find(g=>g.phase==='ready')||s.guests.find(g=>g.phase==='dirty')||s.guests.find(g=>g.phase==='order');if(g){g.phase={ready:'serving',dirty:'cleaning',order:'ordering'}[g.phase];g.left=Math.max(4,10-2*(s.upgrades?.service||0)-(s.facilities?.training?1:0));s[slot]=g.id;}}
 if(s.stock===0||s.ingredients){for(const g of s.guests.filter(g=>g.phase==='queued'&&(s.stock===0||s.ingredients?.[g.recipe]===0))){g.phase='dirty';s.reputation=Math.max(0,(s.reputation??50)-2);}}
-channelTick(s,recipes,availableRecipes,inventory);managementTick(s,recipes,availableRecipes,inventory,command);supplyTick(s);return s;}
+customerTick(s);channelTick(s,recipes,availableRecipes,inventory);managementTick(s,recipes,availableRecipes,inventory,command);supplyTick(s);return s;}

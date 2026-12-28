@@ -1,0 +1,4 @@
+export function customerTick(s){for(const g of s.guests){if(!['order','queued'].includes(g.phase))continue;const patience=g.customerType==='worker'?55:g.customerType==='tourist'?100:80;if(s.tick-(g.born??s.tick)>patience){g.phase='departing';g.left=6;s.lostGuests=(s.lostGuests||0)+1;s.reputation=Math.max(0,(s.reputation??50)-3);review(s,g,1,'Dlhé čakanie');}}}
+function review(s,g,stars,reason){s.reviews??=[];s.reviews.push({guest:g.id,stars,reason,tick:s.tick});s.reviews=s.reviews.slice(-30);}
+export function paidReview(s,g,recipe){const wait=s.tick-(g.born??s.tick),ratio=(g.price??recipe.price)/recipe.price;const stars=Math.max(1,Math.min(5,5-(wait>65?1:0)-(wait>95?1:0)-(ratio>1.5?2:ratio>1.2?1:0)));review(s,g,stars,stars>=4?'Spokojnosť s obsluhou':wait>65?'Pomalá obsluha':'Vysoká cena');}
+export function reviewSummary(s){const r=s.reviews||[];return {count:r.length,average:r.length?r.reduce((a,b)=>a+b.stars,0)/r.length:null,lost:s.lostGuests||0};}
