@@ -27,3 +27,5 @@ Replaced assistant speed bonuses with independent parallel cook/waiter task slot
 Added world tap selection (distinguishes camera drag/pinch), table live status and contextual terrace/kitchen purchases. Ground-plane hit regions are approximate; free placement not yet implemented. Stage testing pending.
 
 Added surrounding city block geometry, windows, storefront entrances, street lamps and benches; batched 120 floor tiles into two instanced meshes. City buildings decorative, not accessible; visual and performance verification pending.
+
+Terrace is now a separate permanent construction investment (900 EUR), unlocking two table purchases. Added continuous deck, side railings and planters. Existing saves with extra tables retain access. Fixed placement and provisional prices; stage validation pending.
