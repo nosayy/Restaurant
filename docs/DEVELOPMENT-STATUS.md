@@ -49,3 +49,5 @@ Annex now has contextual world purchase interaction, windows and plants, and wai
 User reports smooth mobile gameplay on screenshot of starter restaurant; FPS not measured and annex not verified on device. Added kitchen expansion (1200 EUR), third cook/waiter slots, independent tasks, wages, rendering, UI and save support. Second assistant price 1100 EUR provisional. New stage acceptance pending.
 
 Added optional per-recipe ingredient stock, targeted delivery orders priced by recipe cost, stock-aware cooking and menu controls. Legacy generic stock migrates on first targeted order; generic restock remains compatible. Detailed ingredient model is portion-based, not individual raw components. Stage tests pending.
+
+Separated ingredient orders into Stock tab, low-stock indicators and stock consistency validation. Existing quick restock button now opens stock management; browser test must be updated to order via new UI before stage acceptance.
