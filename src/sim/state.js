@@ -8,11 +8,11 @@ import {facilityCommand} from './facilities.js';
 import {channelCommand,channelTick,assignExternal,externalBusy} from './channels.js';
 import {cityDemand,customerProfile,chooseDish} from './city.js';
 import {businessCommand,businessTick,demandBoost} from './business.js';
-export const recipes=Object.freeze([{id:'burger',price:1200,cost:350,time:12},{id:'fries',price:500,cost:120,time:8},{id:'coffee',price:400,cost:80,time:5},{id:'salad',price:900,cost:230,time:9},{id:'pizza',price:1600,cost:480,time:16},{id:'soup',price:700,cost:180,time:10}]);
+export const recipes=Object.freeze([{id:'burger',price:1200,cost:350,time:12},{id:'fries',price:500,cost:120,time:8},{id:'coffee',price:400,cost:80,time:5},{id:'salad',price:900,cost:230,time:9},{id:'pizza',price:1600,cost:480,time:16},{id:'soup',price:700,cost:180,time:10},{id:'cake',price:650,cost:160,time:6}]);
 export function createState(){return {version:1,ownerRun:true,equipment:{oven:false,stove:false},tick:0,cash:500000,stock:100,served:0,revenue:0,expenses:0,nextId:1,open:true,tables:[0,1,2].map(id=>({id,guest:null})),guests:[],cook:null,waiter:null};}
-export const recipeStations=Object.freeze(['grill','fryer','coffee','prep','oven','stove']);
+export const recipeStations=Object.freeze(['grill','fryer','coffee','prep','oven','stove','dessert']);
 export const ingredients=recipes.map(r=>r.id);
-export function availableRecipes(s){return recipes.slice(0,s.kitchenExpansion&&(s.equipment?.stove??true)&&(s.equipment?.oven??true)?6:s.annex&&(s.equipment?.oven??true)?5:s.terrace?4:3);}
+export function availableRecipes(s){return recipes.slice(0,s.kitchenExpansion&&(s.equipment?.stove??true)&&(s.equipment?.oven??true)?(s.cafe?7:6):s.annex&&(s.equipment?.oven??true)?5:s.terrace?4:3);}
 export function inventory(s){if(!s.ingredients){const n=Math.floor(s.stock/3);s.ingredients=[n+s.stock%3,n,n];}while(s.ingredients.length<recipes.length)s.ingredients.push(0);return s.ingredients;}
 
 function receiveStock(s,d){if(s.ingredients){if(Number.isInteger(d.recipe))s.ingredients[d.recipe]+=d.quantity;else for(let i=0;i<d.quantity;i++)s.ingredients[i%3]++;}s.stock+=d.quantity;}export function releasePlayerCarry(s,actor){const carry=s.playerCarry?.[actor];if(!carry)return false;const g=s.guests.find(g=>g.id===carry.carriedMeal&&g.phase==='carried');if(g)g.phase='ready';if(carry.carriedPrep!=null&&s.preparedMeal===carry.carriedPrep)s.preparedMeal=null;if(carry.carriedCrate){s.incomingCrates??=[];s.incomingCrates.unshift(carry.carriedCrate);}if(carry.dirtyDishes)s.washedDishes=(s.washedDishes||0)+1;delete s.playerCarry[actor];return true;}
