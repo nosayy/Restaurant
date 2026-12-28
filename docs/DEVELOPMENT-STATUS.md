@@ -93,3 +93,5 @@ Unified external takeaway, delivery, bakery and banquet production with existing
 Dedicated bakery and banquet ingredient stock, supplier deliveries, manual orders and manager replenishment. Shared cooks use distinct preparation durations. Prices and recipes remain provisional portion-based abstractions; no full QA.
 
 Visual service pass: cookware and steam linked to cook occupancy, visible takeaway/bakery/banquet customers, delivery courier vehicle, manager character, supplier van for specialized deliveries. Actors are illustrative queue representations, not independent pathfinding agents; no visual QA yet.
+
+Art pass: clock-driven sky and lighting, warm interior lights, illuminated street lamps, window details and striped entrance awnings. Procedural geometry only; no visual or performance QA yet.
