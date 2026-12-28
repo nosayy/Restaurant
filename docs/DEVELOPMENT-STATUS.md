@@ -95,3 +95,5 @@ Dedicated bakery and banquet ingredient stock, supplier deliveries, manual order
 Visual service pass: cookware and steam linked to cook occupancy, visible takeaway/bakery/banquet customers, delivery courier vehicle, manager character, supplier van for specialized deliveries. Actors are illustrative queue representations, not independent pathfinding agents; no visual QA yet.
 
 Art pass: clock-driven sky and lighting, warm interior lights, illuminated street lamps, window details and striped entrance awnings. Procedural geometry only; no visual or performance QA yet.
+
+Art detail pass: cached rounded furniture/body geometry, tableware for expanded tables, chef hats/aprons, waiter uniforms, hands and shoes, layered tree canopies and oven fronts. No browser or performance QA yet.
