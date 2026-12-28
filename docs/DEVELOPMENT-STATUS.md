@@ -45,3 +45,5 @@ Added bounded lateral steering for moving guests and waiters near other moving a
 Navigation acceptance run 52284603960: both jobs passed. Added east dining annex with two additional tables, gated purchase, save compatibility and management UI. Prices are provisional (1500/750 EUR). New annex browser routes and visuals pending verification.
 
 Annex now has contextual world purchase interaction, windows and plants, and waiter routes through the connecting doorway. Pending full annex browser acceptance.
+
+User reports smooth mobile gameplay on screenshot of starter restaurant; FPS not measured and annex not verified on device. Added kitchen expansion (1200 EUR), third cook/waiter slots, independent tasks, wages, rendering, UI and save support. Second assistant price 1100 EUR provisional. New stage acceptance pending.
