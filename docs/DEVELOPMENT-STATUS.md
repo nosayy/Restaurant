@@ -1,3 +1,3 @@
 # Stav vývoja
 
-Prvý blok 667d297: CI success. Druhý blok: HTML/CSS, Three.js 0.170.0, ortografická scéna s procedurálnym interiérom, tri stoly, postavy prepojené so simuláciou, HUD, otvorenie a zásoby, drag/pinch/zoom. Ide o prvý vizuálny prototyp, nie finálnu grafiku. Pohyb je interpolácia bez pathfindingu, postavy nemajú rig ani pracovné klipy, uloženie a browser QA chýbajú. Krok simulácie dočasne 500 ms pre čitateľnosť. Nový CI a WebGL zatiaľ neoverené. Ďalej navigácia, animácie, IndexedDB a browser test.
+Prvý a druhý blok: CI success (667d297, 4f80084). Tretí blok: IndexedDB snapshoty, predchádzajúca záloha, validácia referencií, obnova pri štarte, autosave 30 s a po príkazoch, test validácie. Reálny IndexedDB reload a WebGL ešte neoverené; nový CI čaká. Navigácia a pracovné animácie stále chýbajú. Zásoby a grafika prototypové. Ďalší blok: browser QA a navigácia.
