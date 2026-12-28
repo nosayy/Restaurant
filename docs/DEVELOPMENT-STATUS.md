@@ -65,3 +65,5 @@ Run 52288049358 served 22 customers with zero JS errors; guest 7 at table 6 rema
 Owner-directed workflow: full implementation first, consolidated QA then batch fixes and final regression. CI now manual dispatch only. Existing tests retained. No new test launched by this change.
 
 Expanded menu to six dishes, unlock salad with terrace, pizza with annex, soup with kitchen expansion. Added matching food props, pricing and supplier UI, stock migration. Implementation-first; full QA deferred. Existing three-item test expectations need updating in consolidated QA.
+
+Added marketing campaigns, paid demand boosts, campaign countdown and daily financial reporting. Game day is 1440 simulation ticks. Prices and durations provisional. Full QA deferred per owner instructions.
