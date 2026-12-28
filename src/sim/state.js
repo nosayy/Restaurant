@@ -7,7 +7,8 @@ for(const g of s.guests){if(g.phase==='arriving'&&--g.left<=0&&arrival.guest(g.i
 for(const g of s.guests){if(g.phase==='eat'&&--g.left<=0){g.phase='pay';}}
 if(s.cook!==null){const g=s.guests.find(g=>g.id===s.cook);if(--g.left<=0){g.phase='ready';s.cook=null;}}
 if(s.waiter!==null){const g=s.guests.find(g=>g.id===s.waiter);if(--g.left<=0&&arrival.waiter(g.id,g.phase)){if(g.phase==='ordering')g.phase='queued';else if(g.phase==='serving'){g.phase='eat';g.left=10;}else if(g.phase==='cleaning'){s.tables[g.table].guest=null;s.guests=s.guests.filter(x=>x.id!==g.id);}s.waiter=null;}}
-for(const g of s.guests){if(g.phase==='pay'){const p=recipes[g.recipe].price;s.cash+=p;s.revenue+=p;s.served++;g.phase='dirty';}}
+for(const g of s.guests){if(g.phase==='pay'){const p=recipes[g.recipe].price;s.cash+=p;s.revenue+=p;s.served++;g.phase='departing';g.left=6;}}
+for(const g of s.guests){if(g.phase==='departing'&&--g.left<=0)g.phase='dirty';}
 if(s.cook===null&&s.stock>0){const g=s.guests.find(g=>g.phase==='queued');if(g){s.stock--;g.phase='cook';g.left=recipes[g.recipe].time;s.cook=g.id;}}
 if(s.waiter===null){const g=s.guests.find(g=>g.phase==='ready')||s.guests.find(g=>g.phase==='dirty')||s.guests.find(g=>g.phase==='order');if(g){g.phase={ready:'serving',dirty:'cleaning',order:'ordering'}[g.phase];g.left=10;s.waiter=g.id;}}
 if(s.stock===0){for(const g of s.guests.filter(g=>g.phase==='queued')){g.phase='dirty';}}

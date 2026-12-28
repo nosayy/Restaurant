@@ -4,3 +4,5 @@ test('serialized state resumes identically',()=>{const s=createState();for(let i
 test('empty stock releases tables',()=>{const s=createState();s.stock=0;for(let i=0;i<100;i++)step(s);assert.equal(s.served,0);assert.ok(s.nextId>4);});
 
 test('arrival gates prevent remote orders and service',()=>{const s=createState();const gate={guest:()=>false,waiter:()=>false};for(let i=0;i<60;i++)step(s,gate);assert.equal(s.guests.length,3);assert.ok(s.guests.every(g=>g.phase==='arriving'));gate.guest=()=>true;for(let i=0;i<30;i++)step(s,gate);assert.ok(s.guests.some(g=>g.phase==='ordering'));assert.equal(s.cook,null);gate.waiter=()=>true;for(let i=0;i<150;i++)step(s,gate);assert.ok(s.served>0);});
+
+test('paid guests retain table until departure and cleaning',()=>{const s=createState();for(let i=0;i<200;i++){step(s);const g=s.guests.find(g=>g.phase==='departing');if(g){assert.equal(s.tables[g.table].guest,g.id);assert.ok(g.left>0);return;}}assert.fail('no departure');});
