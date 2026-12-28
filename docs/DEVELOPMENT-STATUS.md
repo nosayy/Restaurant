@@ -79,3 +79,5 @@ Added purchasable bakery, banquet facility and staff training, visible facility 
 Added upper floor purchase and four additional tables, floor view toggle, save capacity and shared kitchen/waiter simulation. Upper floor arrival and waiter transitions currently abstracted (direct positioning), stairs decorative; physical vertical navigation and floor selection hit testing outstanding. Full QA deferred.
 
 Added manager hiring, recurring wages, optional automatic ingredient purchasing with 500 EUR cash reserve and configurable 10/20/30 portion target. Uses existing delivery command and persists in world state. No independent manager character yet; full QA deferred.
+
+Added permanent progression milestones, one-time rewards, city score and ranking against five fictional fixed-score competitors. Awards tracked separately from sales revenue. Competitors are benchmarks, not independently simulated restaurants. Full QA deferred.
