@@ -25,3 +25,5 @@ Supply orders now reserve cash immediately and deliver after 12 simulation ticks
 Replaced assistant speed bonuses with independent parallel cook/waiter task slots, animated individual waiter routes, and save reference checks. Fixed waypoints remain; no collision avoidance or stage acceptance yet.
 
 Added world tap selection (distinguishes camera drag/pinch), table live status and contextual terrace/kitchen purchases. Ground-plane hit regions are approximate; free placement not yet implemented. Stage testing pending.
+
+Added surrounding city block geometry, windows, storefront entrances, street lamps and benches; batched 120 floor tiles into two instanced meshes. City buildings decorative, not accessible; visual and performance verification pending.
