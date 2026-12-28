@@ -125,3 +125,5 @@ Owner-operated supply deliveries now wait in a receiving queue, require physical
 Timed contextual owner actions with progress HUD, cancel on movement or changed target, arm work animation and command dispatch only on completion. Durations provisional, no authoritative multiplayer timing yet. Full QA deferred.
 
 Rework stage 1: enlarged surrounding walkable plot (22×24), side zones and receiving forecourt, moved neighboring buildings outward, added decorative storage and planting, smoother wider follow camera. Existing dining/kitchen footprint and NPC navigation retained temporarily; side zones are not yet functional rooms. Collision and visual QA pending.
+
+Rework stage 1b: separate west storage room with opening to dining room, receiving pad outside, crate collection moved to receiving area and storage interaction moved into warehouse. Existing kitchen and dining remain unchanged; player collision and paths require QA. NPC path grid unchanged.
