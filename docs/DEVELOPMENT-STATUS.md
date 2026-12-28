@@ -29,3 +29,5 @@ Added world tap selection (distinguishes camera drag/pinch), table live status a
 Added surrounding city block geometry, windows, storefront entrances, street lamps and benches; batched 120 floor tiles into two instanced meshes. City buildings decorative, not accessible; visual and performance verification pending.
 
 Terrace is now a separate permanent construction investment (900 EUR), unlocking two table purchases. Added continuous deck, side railings and planters. Existing saves with extra tables retain access. Fixed placement and provisional prices; stage validation pending.
+
+Management UI split into construction, staff, menu and finance tabs; reputation in HUD; rounded character heads and facial details. Visual verification pending. Next gate: consolidate tests for entire starter restaurant stage.
