@@ -23,3 +23,5 @@ Added price-sensitive demand interval and reputation changes for completed servi
 Supply orders now reserve cash immediately and deliver after 12 simulation ticks, one pending delivery at a time; HUD countdown and basic van visualization. Existing browser save test still checks expense; full logistics and stock receipt checks to be added at stage gate. No CI wait.
 
 Replaced assistant speed bonuses with independent parallel cook/waiter task slots, animated individual waiter routes, and save reference checks. Fixed waypoints remain; no collision avoidance or stage acceptance yet.
+
+Added world tap selection (distinguishes camera drag/pinch), table live status and contextual terrace/kitchen purchases. Ground-plane hit regions are approximate; free placement not yet implemented. Stage testing pending.
