@@ -129,3 +129,5 @@ Rework stage 1: enlarged surrounding walkable plot (22×24), side zones and rece
 Rework stage 1b: separate west storage room with opening to dining room, receiving pad outside, crate collection moved to receiving area and storage interaction moved into warehouse. Existing kitchen and dining remain unchanged; player collision and paths require QA. NPC path grid unchanged.
 
 Rework stage 1c: split kitchen counter with central access, updated navigation obstacle, bounded kitchen interaction to actual kitchen, labeled four existing work zones and added prep/grill props. No new recipe simulation or multiplayer authority yet. Browser QA pending.
+
+Rework stage 1d: four contextual world purchase pads for terrace, terrace tables, annex and restock, visible by existing state prerequisites, reuse existing host command validation. Existing prices retained. No automatic proximity debit; use action button. Visual and multiplayer QA pending.
