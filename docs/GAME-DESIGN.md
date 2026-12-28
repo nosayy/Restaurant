@@ -1,23 +1,18 @@
-# Restaurant — návrh herného dizajnu
-
-Schválený smer: Hotel Tycoon ako referencia kamery, čitateľnosti a manažmentu; jedno mesto, jedna reštaurácia, permanentný progres. Nasledujúce parametre sú návrhy na overenie.
-
-## Základný cyklus
-Príchod skupiny → pridelenie voľného stola → objednávka → príprava v kuchyni → doručenie → konzumácia → platba → odchod → upratanie. Každý krok je viditeľný v 3D. Fronty, rezervácia stola a pracoviska zabránia duplicite. Pri nedostatku kapacity zákazník odíde, nie zablokuje simuláciu.
-
-## Prvá hrateľná verzia
-Malá budova s jedálňou, kuchyňou, skladom a vstupom; okolitá ulica a chodník. Navrhované 3 stoly, 1 kuchár, 1 čašník, 3 recepty. Hráč nastavuje ceny, nakupuje zásoby, zlepšuje kapacitu a prijíma pracovníkov. Kliknutie na zariadenie otvorí jeho kontextový panel. Kamera izometrická ortografická, posun, pinch zoom, voliteľná rotácia. Bez joysticku.
-
-## Rozvoj
-1. Základný cyklus a čitateľný 3D rez budovou.
-2. Rozšírenie miestností, vybavenie, ďalšie recepty a zamestnanci.
-3. Dodávky, sklad, hygiena, mzdy, reputácia, denný dopyt.
-4. Pozemky, terasa, poschodia, pekáreň, bankety, parkovanie.
-5. Mesto so štvrťami, premávkou a udalosťami; simulácia vzdialených častí v nižšej frekvencii.
-6. Spoločný CO-OP s autoritatívnou ekonomikou a trvalým ukladaním.
-
-## Architektúra
-Oddeliť simuláciu od renderu; pevný krok simulácie, stav s unikátnymi ID, rezervácie zdrojov, transakcie, verzované uloženie. Render interpoluje animácie. Navigácia po priechodnej sieti, overenie dostupnosti pri výstavbe. Instancing opakovaných objektov, LOD a obmedzené tiene. CO-OP príkazy navrhovať od začiatku, transport a server vybrať po prototypovaní.
-
-## Akceptácia prvého bloku
-Aspoň 20 po sebe obslúžených skupín bez zaseknutia, správna bilancia zásob a peňazí, žiadna dvojitá rezervácia, uloženie a obnova, mobilný dotykový test, snímky reálneho WebGL renderu. Cieľ 60 FPS na referenčnom zariadení, až meranie potvrdí výsledok. Žiadne deklarovanie hotovej hry pred testami.
+# Restaurant — nový záväzný koncept (28.12.2026)
+Nahrádza predchádzajúci manažérsky koncept. My Perfect Hotel: iba vizuálny štýl, kamera, čitateľnosť a nákupné zóny. Vlastné mechaniky, originálne modely. Dvaja rovnocenní hráči, samostatné predmety, spoločný podnik a financie. Sólo rovnako hrateľné.
+## Priebeh
+Menu: nová hra, pokračovať, CO-OP, postava, nastavenia. Priamo do aktívneho sveta, joystick, kontextové akcie, žiadny povinný manažérsky režim.
+1. Otvorenie: kuchyňa, sklad, pokladňa, jedáleň, prvé objednávky a nákupy.
+2. Rozbeh: ďalšie stoly, fritéza, chladnička, recepty, dodávky, prvý zamestnanec.
+3. Rozšírenie: terasa, kaviareň, dezerty, väčšia kuchyňa a sklad.
+4. Profesionálny podnik: rozvoz, takeaway, parkovisko, pekáreň, špecializovaný personál.
+5. Prémiový podnik: VIP, oslavy, rezervácie, poschodie, drive-through.
+6. Mestské ocenenie: dokončenie priestorov a reputácie; potom voľná prevádzka, udalosti, úpravy a rekordy. Bez rebirth/resetu.
+## Herné jadro
+Usadenie, objednávka, fyzické suroviny, spracovanie, varenie, zostavenie, servírovanie, platba, riad a čistenie. Viac súčasných objednávok, odovzdávanie predmetov, samostatné inventáre. Personál pomáha, neodstraňuje hrateľnosť. Nákupné zóny na podlahe, postupné predpoklady, spoločná platba atomicky u hostiteľa, viditeľná zmena po nákupe.
+## Mapa
+Súvislý veľký priestor: zásobovanie, sklad, kuchyňa, hlavná jedáleň, recepcia, bar/kaviareň, terasa, VIP, pekáreň, drive-through, parkovisko, poschodie. Zamknuté oblasti viditeľné, priechodnosť a rozloženie overiť pre dvoch hráčov. Rozmery zatiaľ neurčené.
+## Návrhové ciele (nie pevné záväzky)
+15 min otvorenie, 45 min rozbeh, 2 h rozšírenie, 5 h profesionálny podnik, 10 h prémium, 20 h hlavná línia. 40+ receptov, 15+ zariadení, 12 typov priestorov, 8 profesií, 60+ vylepšení, 20+ zákazníckych typov, 30+ udalostí. Vyvážiť podľa hrania, nie časovými bariérami. Voľné rozmiestňovanie, opotrebovanie a údržba sú kandidáti na detailný návrh.
+## Zákazy
+Žiadny click-only manažment, povinné prepínanie avatara, sivé nákupné bloky, umelé čakanie, nútené reklamy, kopírovanie cudzích assetov, reset progresu. CO-OP nie je dodatočná funkcia. Trvalý hostless svet vyžaduje samostatnú serverovú architektúru.
