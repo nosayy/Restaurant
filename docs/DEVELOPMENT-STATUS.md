@@ -1,3 +1,3 @@
 # Stav vývoja
 
-Prvé dva bloky CI success. IndexedDB blok CI pri poslednej kontrole queued. Štvrtý blok: vizuálne trasy cez uličky pre hostí a čašníka, odchod hostí, kĺbové procedurálne animácie rúk a nôh, jedenie a varenie. Trasy sú pevné pre štartovací pôdorys, nie všeobecný A*; simulácia zatiaľ nečaká na fyzický príchod. Browser a výkon neoverené. Ďalej reálny browser test, korekcie trás a prepojenie časovania simulácie.
+Commit c9ddfbe: CI success, syntax a jednotkové testy. Nový blok pridáva Playwright Chromium WebGL test: mobilný viewport, dvaja obslúžení hostia, nákup, uloženie, reload, zoom, konzolové chyby a screenshoty. Výsledok nového browser jobu zatiaľ neznámy. Pevné trasy a procedurálne animácie zostávajú prototypové; všeobecný pathfinding, synchronizácia príchodu, detailné modely, reálny mobilný výkon a Pages nasadenie ešte chýbajú. Ďalší krok: vyhodnotiť browser CI a opraviť zistené chyby.
