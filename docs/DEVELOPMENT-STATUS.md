@@ -85,3 +85,5 @@ Added permanent progression milestones, one-time rewards, city score and ranking
 Added pause/main menu, continue, four-step skippable onboarding, manual save request and three persisted graphics quality presets. Menu pauses simulation; browser QA will need to click continue/tutorial skip. No full QA run.
 
 Added experimental PeerJS host-authoritative co-op, up to three guests, state snapshots, sequenced commands and remote simulation suppression. Not persistent without host; no authentication, reconnection, remote save or multiplayer QA yet. Existing renderer assumes monotonic world expansions; joining different local layouts needs further integration.
+
+CO-OP reconnect attempts every 2.5 seconds after disconnect, session epoch/revision filtering, per-client command sequence retention across reconnect and player count. Commands while disconnected are rejected, not replayed. Host restart persistence, authentication and real multiplayer verification remain outstanding.
