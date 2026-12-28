@@ -1,0 +1,13 @@
+export const recipes=Object.freeze([{id:'burger',price:1200,cost:350,time:12},{id:'fries',price:500,cost:120,time:8},{id:'coffee',price:400,cost:80,time:5}]);
+export function createState(){return {version:1,tick:0,cash:500000,stock:100,served:0,revenue:0,expenses:0,nextId:1,open:true,tables:[0,1,2].map(id=>({id,guest:null})),guests:[],cook:null,waiter:null};}
+export function command(s,c){if(c.type==='open'&&typeof c.value==='boolean'){s.open=c.value;return true;}if(c.type==='restock'&&s.cash>=3500&&s.stock<=990){s.cash-=3500;s.expenses+=3500;s.stock+=10;return true;}return false;}
+export function step(s){s.tick++;
+if(s.open&&s.tick%8===0){const t=s.tables.find(t=>t.guest===null);if(t){const id=s.nextId++;t.guest=id;s.guests.push({id,table:t.id,recipe:(id-1)%recipes.length,phase:'order',left:0});}}
+for(const g of s.guests){if(g.phase==='eat'&&--g.left<=0){g.phase='pay';}}
+if(s.cook!==null){const g=s.guests.find(g=>g.id===s.cook);if(--g.left<=0){g.phase='ready';s.cook=null;}}
+if(s.waiter!==null){const g=s.guests.find(g=>g.id===s.waiter);if(--g.left<=0){if(g.phase==='ordering')g.phase='queued';else if(g.phase==='serving'){g.phase='eat';g.left=10;}else if(g.phase==='cleaning'){s.tables[g.table].guest=null;s.guests=s.guests.filter(x=>x.id!==g.id);}s.waiter=null;}}
+for(const g of s.guests){if(g.phase==='pay'){const p=recipes[g.recipe].price;s.cash+=p;s.revenue+=p;s.served++;g.phase='dirty';}}
+if(s.cook===null&&s.stock>0){const g=s.guests.find(g=>g.phase==='queued');if(g){s.stock--;g.phase='cook';g.left=recipes[g.recipe].time;s.cook=g.id;}}
+if(s.waiter===null){const g=s.guests.find(g=>g.phase==='ready')||s.guests.find(g=>g.phase==='dirty')||s.guests.find(g=>g.phase==='order');if(g){g.phase={ready:'serving',dirty:'cleaning',order:'ordering'}[g.phase];g.left=3;s.waiter=g.id;}}
+if(s.stock===0){for(const g of s.guests.filter(g=>g.phase==='queued')){g.phase='dirty';}}
+return s;}
