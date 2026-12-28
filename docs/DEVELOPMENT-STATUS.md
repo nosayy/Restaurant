@@ -15,3 +15,5 @@ Stage implementation: investment panel, three upgrade categories with three leve
 Added purchasable two additional table slots, persistent variable table count, visual outdoor tables and service targets. Fixed-slot prototype; terrace placement intersects existing road and requires layout correction before acceptance. No stage test awaited.
 
 Added hireable cook/waiter assistants, recurring wages, productivity modifiers, visual assistant characters and moved road beyond terrace. Assistants are productivity bonuses, not independent task agents yet. Stage tests pending.
+
+Added adjustable menu prices with bounded commands and price locked at guest arrival; food props appear during eating. Demand does not yet respond to prices; visuals are primitive. Stage test not awaited.
