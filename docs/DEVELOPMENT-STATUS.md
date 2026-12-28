@@ -113,3 +113,5 @@ Dynamic fictional competitors accumulate visitors and changing reputation/score,
 Hybrid gameplay foundation: playable owner, camera follow, joystick/WASD, contextual order/serve/clean/cook assistance and management toggle. Local collision uses existing grid; manual action authority proximity and multiplayer avatars not yet implemented. Full QA deferred.
 
 New worlds start owner-operated: manual order/serve/clean and kitchen start, staff hiring unlocks automatic work; legacy saves preserve previous automatic operation. Owner cooking uses primary slot; wage baseline removed for new worlds. Staffing counts and visual assistant mapping require follow-up normalization; full QA deferred.
+
+Manual food transport: pick up ready order at kitchen, reserve it in carried phase, show tray on owner, serve only matching table, or return to kitchen. Automatic waiters ignore carried orders. Shared carry slot is temporary until per-player authority; proximity is client-side, visual QA deferred.
