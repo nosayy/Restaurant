@@ -83,3 +83,5 @@ Added manager hiring, recurring wages, optional automatic ingredient purchasing 
 Added permanent progression milestones, one-time rewards, city score and ranking against five fictional fixed-score competitors. Awards tracked separately from sales revenue. Competitors are benchmarks, not independently simulated restaurants. Full QA deferred.
 
 Added pause/main menu, continue, four-step skippable onboarding, manual save request and three persisted graphics quality presets. Menu pauses simulation; browser QA will need to click continue/tutorial skip. No full QA run.
+
+Added experimental PeerJS host-authoritative co-op, up to three guests, state snapshots, sequenced commands and remote simulation suppression. Not persistent without host; no authentication, reconnection, remote save or multiplayer QA yet. Existing renderer assumes monotonic world expansions; joining different local layouts needs further integration.
