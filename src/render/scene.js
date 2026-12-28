@@ -16,6 +16,12 @@ for(const x of [-4.8,-1.6,1.6]){for(const dx of [-.35,.35])box(.25,.035,.28,x+dx
 box(.7,.48,.55,2.8,1.54,-1.7,0x465b56);box(.55,.08,.42,2.8,1.25,-1.25,0xc3b29a);
 for(const x of [-4.5,0,4.5]){box(.8,.12,.32,x,1.65,-4.75,0x956e4e);for(const dx of [-.24,0,.24])box(.16,.27,.16,x+dx,1.85,-4.75,0xe8e2d2);}
 for(const x of [-5.3,5.3]){box(.48,.5,.48,x,.5,4.35,0xc28b60);box(.55,.55,.55,x,1.02,4.35,0x52855a);}
+// Exterior identity and pedestrian approach.
+box(3.4,.12,1.3,0,.24,5.65,0xd4b89a);
+for(const x of [-2.1,2.1]){box(.14,2.3,.14,x,1.4,5.1,0x76513b);}
+box(4.5,.23,.95,0,2.55,5.15,0x366e59);
+const signCanvas=document.createElement('canvas');signCanvas.width=512;signCanvas.height=128;const ctx=signCanvas.getContext('2d');ctx.fillStyle='#285746';ctx.fillRect(0,0,512,128);ctx.fillStyle='#fff0cc';ctx.font='bold 54px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('RESTAURANT',256,64);const signTexture=new T.CanvasTexture(signCanvas);signTexture.colorSpace=T.SRGBColorSpace;const sign=new T.Mesh(new T.PlaneGeometry(4.1,.85),new T.MeshBasicMaterial({map:signTexture}));sign.position.set(0,2.95,5.13);scene.add(sign);
+for(const x of [-4.6,4.6]){box(1.1,.13,.45,x,.31,5.7,0xb98a58);box(.1,.45,.1,x-.4,.15,5.7,0x53635a);box(.1,.45,.1,x+.4,.15,5.7,0x53635a);}
 const seats=[];for(let i=0;i<3;i++){const x=-3.6+i*3.6;box(1.65,.12,1.1,x,1,2,0xb77f4b);for(const dx of [-.65,.65])for(const dz of [-.4,.4])box(.13,.75,.13,x+dx,.61,2+dz,0x775438);for(const z of [.95,3.05]){box(.65,.12,.65,x,.64,z,0x548b75);box(.65,.65,.1,x,.95,z+(z>2?.28:-.28),0x548b75);for(const dx of [-.24,.24])box(.09,.4,.09,x+dx,.4,z,0x775438);}seats.push(new T.Vector3(x,.66,3.05));}
 for(const x of [-8,8])for(const z of [-3,3]){box(.3,1.5,.3,x,.75,z,0x88664a);const m=new T.Mesh(new T.IcosahedronGeometry(1.1,1),new T.MeshStandardMaterial({color:0x5b9767}));m.position.set(x,2,z);m.castShadow=true;scene.add(m);}
 function person(color){const g=new T.Group();scene.add(g);box(.48,.62,.32,0,.65,0,color,g);box(.36,.36,.34,0,1.13,0,0xe9b58e,g);box(.4,.13,.37,0,1.35,0,0x574332,g);g.userData.legs=[];g.userData.arms=[];for(const x of [-.13,.13]){const limb=new T.Group();limb.position.set(x,.35,0);g.add(limb);box(.17,.35,.2,0,-.17,0,0x384b55,limb);g.userData.legs.push(limb);}for(const x of [-.32,.32]){const limb=new T.Group();limb.position.set(x,.86,0);g.add(limb);box(.15,.43,.16,0,-.18,0,color,limb);g.userData.arms.push(limb);}return g;}
