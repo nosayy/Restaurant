@@ -19,3 +19,5 @@ Added hireable cook/waiter assistants, recurring wages, productivity modifiers, 
 Added adjustable menu prices with bounded commands and price locked at guest arrival; food props appear during eating. Demand does not yet respond to prices; visuals are primitive. Stage test not awaited.
 
 Added price-sensitive demand interval and reputation changes for completed service, expensive meals and stock shortages; displayed reputation and arrival interval in management. Balance provisional; stage validation pending.
+
+Supply orders now reserve cash immediately and deliver after 12 simulation ticks, one pending delivery at a time; HUD countdown and basic van visualization. Existing browser save test still checks expense; full logistics and stock receipt checks to be added at stage gate. No CI wait.
