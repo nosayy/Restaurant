@@ -11,3 +11,5 @@ Block 9: arrival phase 9 ticks and waiter task budget 10 ticks. Timing approxima
 Run 52282021689: accelerated browser and simulation passed. Added explicit paid departure interval before cleaning; rendering still needs departure phase integration.
 
 Stage implementation: investment panel, three upgrade categories with three levels, cash accounting, persistent optional upgrade fields, visible upgrade markers and departure animation. Not full construction or hiring; stage remains open. CI not awaited between implementation commits.
+
+Added purchasable two additional table slots, persistent variable table count, visual outdoor tables and service targets. Fixed-slot prototype; terrace placement intersects existing road and requires layout correction before acceptance. No stage test awaited.
