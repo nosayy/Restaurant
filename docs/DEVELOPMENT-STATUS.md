@@ -53,3 +53,5 @@ Added optional per-recipe ingredient stock, targeted delivery orders priced by r
 Separated ingredient orders into Stock tab, low-stock indicators and stock consistency validation. Existing quick restock button now opens stock management; browser test must be updated to order via new UI before stage acceptance.
 
 Expanded browser acceptance to buy annex and both tables, expand kitchen, hire all assistants, order each ingredient, serve 20 customers, drain, save and reload. Localhost-only QA funding isolates expansion tests from economy grind. Normal progression affordability remains separate. Awaiting CI result.
+
+Run 52286985120 simulation passed, browser timed out. Added named wait diagnostics with full state and page errors; removed unnecessary waiter intermediate waypoint and consume reached movement nodes immediately. Root cause not yet confirmed; rerun required.
