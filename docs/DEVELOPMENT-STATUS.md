@@ -99,3 +99,5 @@ Art pass: clock-driven sky and lighting, warm interior lights, illuminated stree
 Art detail pass: cached rounded furniture/body geometry, tableware for expanded tables, chef hats/aprons, waiter uniforms, hands and shoes, layered tree canopies and oven fronts. No browser or performance QA yet.
 
 City detail pass: eight animated sidewalk pedestrians, parking occupancy visualization linked to restaurant guests, and three fictional competitor storefront signs. Pedestrians and parked cars are decorative, not independent economic agents. Visual/performance QA deferred.
+
+Finance dashboard with daily and cumulative net results, table and staff occupancy, external queue and seven-day revenue/expense history. Responsive management panel and scrollable footer. Historical days begin tracking after update; no fabricated past data. Full QA deferred.
