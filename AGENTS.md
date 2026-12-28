@@ -12,3 +12,6 @@ Android-first, čisté HTML/CSS/JS, modulárny 3D engine, GitHub Pages. Najprv f
 Vývoj po ucelených etapách: priebežné commity neblokujú ďalšiu implementáciu; komplexné testy a opravy až po dokončení funkčného celku. Nečakať na CI po každej drobnosti.
 
 QA: run focused deterministic tests before full browser journeys. Browser waits must be bounded and report state and errors on failure; customer throughput checks must detect lack of progress rather than wait for the entire target. Do not repeatedly rerun unchanged failing scenarios.
+
+## Záväzný režim dokončenia hry
+Najprv implementovať všetky schválené herné systémy v ucelených blokoch. CI je manuálne spúšťané; počas implementácie iba lokálne kontroly syntaxe a integrácie. Po dokončení vykonať jeden komplexný QA cyklus, zhromaždiť chyby, opraviť ich hromadne a vykonať záverečný regresný cyklus. Nezastavovať vývoj čakaním na jednotlivé testy. Neoverené mechaniky označiť ako implementované, nie ako akceptované.

@@ -61,3 +61,5 @@ Reduced browser wait ceiling to 60 seconds and changed throughput acceptance to 
 Fixed arriving guest route retry after path failure and prevented failed paths from triggering seated animation. Restored already-seated guests directly to their seats on reload. Prepared on separate branch to avoid cancelling main CI. Root cause of expansion throughput timeout remains unconfirmed.
 
 Run 52288049358 served 22 customers with zero JS errors; guest 7 at table 6 remained arriving. Narrowed table grid obstacle to actual table half-width and added annex side aisle waypoint. Includes guest retry and reload fix. Verification pending.
+
+Owner-directed workflow: full implementation first, consolidated QA then batch fixes and final regression. CI now manual dispatch only. Existing tests retained. No new test launched by this change.
