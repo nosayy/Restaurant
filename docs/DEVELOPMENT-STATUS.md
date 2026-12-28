@@ -31,3 +31,5 @@ Added surrounding city block geometry, windows, storefront entrances, street lam
 Terrace is now a separate permanent construction investment (900 EUR), unlocking two table purchases. Added continuous deck, side railings and planters. Existing saves with extra tables retain access. Fixed placement and provisional prices; stage validation pending.
 
 Management UI split into construction, staff, menu and finance tabs; reputation in HUD; rounded character heads and facial details. Visual verification pending. Next gate: consolidate tests for entire starter restaurant stage.
+
+Stage QA gate: added construction, delivery, price and 15,000-tick stress tests; browser journey covers purchases, staff, menu, delivery, 20 customers, reload and screenshots/trace. QA snapshot hook restricted to localhost. Results pending.
