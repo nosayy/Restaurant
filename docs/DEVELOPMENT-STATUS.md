@@ -105,3 +105,5 @@ Finance dashboard with daily and cumulative net results, table and staff occupan
 Added optional synthesized original background melody, sale/delivery/warning sounds, persisted sound toggles and transient stock/delivery/order notifications. Audio starts after user gesture; no external audio assets. Full QA deferred.
 
 Customer patience for waiting/queued guests by profile, unpaid departures with reputation penalty, rolling 30 reviews based on price and service duration, dashboard average and lost guests. Group seating and reservations remain pending. Thresholds provisional; full QA deferred.
+
+Two-person groups share a table and same dish, consume and pay for two portions, count both served; companion follows lead actor visually. Automatic reservations unlock at reputation 65, reserve free tables until arrival or expiration, dashboard count. No independent companion navigation or individual dish choice. Full QA deferred.
